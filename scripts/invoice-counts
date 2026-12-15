@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Demand-test counts, internal rows excluded. Needs ~/.tvc/supabase-reelfarm-dburl.
+set -euo pipefail
+d="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+psql "$(tr -d '[:space:]' < /home/user/.tvc/supabase-reelfarm-dburl)" -f "$d/sql/counts.sql"

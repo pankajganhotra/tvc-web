@@ -1,0 +1,18 @@
+import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+
+const title = "Free Invoice Generator — No Signup, PDF Download";
+const description = "Make a clean PDF invoice in your browser. No signup, nothing uploaded, no watermark. Add line items, pick a currency, download.";
+export const metadata: Metadata = {
+  metadataBase: new URL("https://invoice.thevibecoder.co.in"),
+  title, description,
+  alternates: { canonical: "/" },
+  openGraph: { images: ["/opengraph-image"], title, description, url: "/", type: "website", siteName: "Invoice" },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"], title, description },
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default function Root({ children }: { children: React.ReactNode }) {
+  return (<html lang="en"><body>{children}<Analytics /></body></html>);
+}

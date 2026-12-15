@@ -1,0 +1,31 @@
+import Generator from "@/components/Generator";
+import Waitlist from "@/components/Waitlist";
+
+const faq = [
+  ["Do I need to sign up?", "No. Fill in the form and download the PDF. There is no account."],
+  ["Is my invoice sent anywhere?", "No. The PDF is built in your browser and the invoice details are never uploaded."],
+  ["Can I add my logo?", "Yes. It is read in your browser and is not stored or uploaded."],
+  ["Which currencies can I use?", "Pick USD, EUR, GBP, INR, AUD or CAD, or type any other currency code."],
+  ["Is it free?", "Yes, the generator is free to use. A paid Pro version is only an idea for now; join the waitlist to tell us if you want it."],
+];
+
+export default function Page() {
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return (
+    <main>
+      <header className="hero">
+        <h1>Free Invoice Generator — No Signup, PDF Download</h1>
+        <p>Fill in the details, download a clean PDF. It all happens in your browser.</p>
+      </header>
+      <Generator />
+      <Waitlist id="wl" />
+      <section className="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">FAQ</h2>
+        {faq.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+      </section>
+      <footer><a href="/privacy">Privacy</a></footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    </main>
+  );
+}

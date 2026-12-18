@@ -36,7 +36,7 @@ export default function Page() {
       {hasVideo && (
         <section className="block" aria-label="Real recording">
           <div className="video"><video src="/spike.mp4" controls muted playsInline preload="metadata" aria-label="20 second recording of the live pill running on an Android device" /></div>
-          <p className="muted small">Real 20 s recording of the early prototype.</p>
+          <p className="muted small">Real 20 s recording of the early prototype in Firebase Test Lab. The cricket score is a test notification.</p>
         </section>
       )}
       <section className="block" aria-labelledby="th-h">

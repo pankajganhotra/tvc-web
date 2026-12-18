@@ -1,5 +1,6 @@
 import Generator from "@/components/Generator";
 import Waitlist from "@/components/Waitlist";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const faq = [
   ["Do I need to sign up?", "No. Fill in the form and download the PDF. There is no account."],
@@ -14,15 +15,16 @@ export default function Page() {
     mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <main>
+      <div className="top"><span className="brand"><i aria-hidden="true" />Invoice</span><a className="link" href="#wl">Pro waitlist</a></div>
       <header className="hero">
         <h1>Free Invoice Generator — No Signup, PDF Download</h1>
-        <p>Fill in the details, download a clean PDF. It all happens in your browser.</p>
+        <p>Fill in the details, watch the invoice take shape, download the PDF. It all happens in your browser.</p>
       </header>
       <Generator />
       <Waitlist id="wl" />
       <section className="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">FAQ</h2>
-        {faq.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+        <Accordion type="single" collapsible>{faq.map(([q, a]) => (<AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>))}</Accordion>
       </section>
       <footer><a href="/privacy">Privacy</a></footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

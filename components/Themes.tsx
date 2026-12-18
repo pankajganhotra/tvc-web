@@ -1,33 +1,40 @@
 "use client";
 import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
+import PillPreview from "@/components/PillPreview";
+import { THEMES, WIDGETS, type Widget } from "@/lib/themes";
 
-export type Theme = { file: string; name: string; tier: string };
-
-export default function Themes({ themes }: { themes: Theme[] }) {
-  const [i, setI] = useState(0);
-  const t = themes[i];
+export default function Themes() {
+  const [i, setI] = useState(1);
+  const [w, setW] = useState<Widget>("upi");
+  const t = THEMES[i];
   return (
     <MotionConfig reducedMotion="user">
       <div className="picker">
         <Tabs value={String(i)} onValueChange={(v) => setI(Number(v))} orientation="vertical">
           <TabsList className="chips" aria-label="Themes">
-            {themes.map((x, n) => (
-              <TabsTrigger key={x.file} value={String(n)} className="chip">
+            {THEMES.map((x, n) => (
+              <TabsTrigger key={x.id} value={String(n)} className="chip">
                 {i === n && <motion.span layoutId="chipsel" className="sel" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-                <span>{x.name}</span><small>{x.tier}</small>
+                <span className="sw" aria-hidden="true" style={{ background: `linear-gradient(135deg, ${x.pill} 50%, ${x.accent} 50%)` }} />
+                <span className="nm">{x.name}</span><small>{x.tier}</small>
               </TabsTrigger>
             ))}
           </TabsList>
         </Tabs>
         <div className="stage">
-          <div className="phone">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img key={t.file} src={`/${t.file}`} alt={`${t.name} live pill theme preview`} width={1400} height={1540}
-                initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} />
-            </AnimatePresence>
-          </div>
+          <PillPreview theme={t} widget={w} label={`${t.name} theme, ${w} widget preview`} />
+          <Tabs value={w} onValueChange={(v) => setW(v as Widget)}>
+            <TabsList className="seg" aria-label="Widget">
+              {WIDGETS.map((x) => (
+                <TabsTrigger key={x.id} value={x.id} className="segbtn">
+                  {w === x.id && <motion.span layoutId="segsel" className="sel" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                  <span>{x.label}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
       </div>
     </MotionConfig>

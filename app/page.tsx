@@ -1,17 +1,11 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Waitlist from "@/components/Waitlist";
 import Themes from "@/components/Themes";
+import PillPreview from "@/components/PillPreview";
+import { THEMES } from "@/lib/themes";
 import fs from "node:fs";
 import path from "node:path";
 
-const themes = [
-  { file: "theme-1-obsidian.png", name: "Obsidian", tier: "Free" },
-  { file: "theme-2-chai.png", name: "Chai", tier: "Free" },
-  { file: "theme-3-monsoon.png", name: "Monsoon", tier: "Free" },
-  { file: "theme-4-mint.png", name: "Mint Glass", tier: "Free" },
-  { file: "theme-5-gulal.png", name: "Gulal", tier: "Paid pack" },
-  { file: "theme-6-arcade.png", name: "Neon Arcade", tier: "Paid pack" },
-];
 const faq = [
   ["Is it free?", "Yes. The free version has 4 themes. Pro is ₹199 once, for life, and unlocks everything."],
   ["Is there a subscription or ads?", "No subscription and no ads."],
@@ -31,7 +25,7 @@ export default function Page() {
           <a className="btn" href="#join">Join the waitlist</a>
           <div className="facts"><span>Free with 4 themes</span><span>Pro ₹199 lifetime</span><span>No subscription, no ads</span></div>
         </div>
-        <div className="phone"><img src="/theme-1-obsidian.png" alt="Live pill around the camera notch, Obsidian theme preview" width={1400} height={1540} /></div>
+        <div className="hero-phone"><PillPreview theme={THEMES[0]} widget="cricket" label="Live pill wrapped around the camera notch, showing a cricket score in the Obsidian theme" /></div>
       </header>
       {hasVideo && (
         <section className="block" aria-label="Real recording">
@@ -42,7 +36,7 @@ export default function Page() {
       <section className="block" aria-labelledby="th-h">
         <h2 id="th-h">Themes <span className="badge">preview</span></h2>
         <p className="muted">Design previews, not final screenshots.</p>
-        <Themes themes={themes} />
+        <Themes />
       </section>
       <Waitlist />
       <section className="faq" aria-labelledby="faq-h">

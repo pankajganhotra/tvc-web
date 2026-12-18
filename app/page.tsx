@@ -1,14 +1,16 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Waitlist from "@/components/Waitlist";
+import Themes from "@/components/Themes";
 import fs from "node:fs";
 import path from "node:path";
 
-const themes: [string, string, string][] = [
-  ["theme-1-obsidian.png", "Obsidian", "Free"],
-  ["theme-2-chai.png", "Chai", "Free"],
-  ["theme-3-monsoon.png", "Monsoon", "Free"],
-  ["theme-4-mint.png", "Mint Glass", "Free"],
-  ["theme-5-gulal.png", "Gulal", "Paid pack"],
-  ["theme-6-arcade.png", "Neon Arcade", "Paid pack"],
+const themes = [
+  { file: "theme-1-obsidian.png", name: "Obsidian", tier: "Free" },
+  { file: "theme-2-chai.png", name: "Chai", tier: "Free" },
+  { file: "theme-3-monsoon.png", name: "Monsoon", tier: "Free" },
+  { file: "theme-4-mint.png", name: "Mint Glass", tier: "Free" },
+  { file: "theme-5-gulal.png", name: "Gulal", tier: "Paid pack" },
+  { file: "theme-6-arcade.png", name: "Neon Arcade", tier: "Paid pack" },
 ];
 const faq = [
   ["Is it free?", "Yes. The free version has 4 themes. Pro is ₹199 once, for life, and unlocks everything."],
@@ -21,32 +23,33 @@ export default function Page() {
   const hasVideo = fs.existsSync(path.join(process.cwd(), "public", "spike.mp4"));
   return (
     <main>
+      <div className="top"><span className="brand"><i aria-hidden="true" />Live pill</span><a className="link" href="#join">Waitlist</a></div>
       <header className="hero">
-        <h1>A live pill for your Android notch</h1>
-        <p>Cricket scores, UPI, train status and festival themes, right at the top of your screen. Free with 4 themes. Pro ₹199 lifetime. No subscription. No ads.</p>
-        <p><a className="btn" href="#join">Join the waitlist</a></p>
+        <div>
+          <h1>A live pill for your Android notch</h1>
+          <p>Cricket scores, UPI, train status and festival themes, right at the top of your screen.</p>
+          <a className="btn" href="#join">Join the waitlist</a>
+          <div className="facts"><span>Free with 4 themes</span><span>Pro ₹199 lifetime</span><span>No subscription, no ads</span></div>
+        </div>
+        <div className="phone"><img src="/theme-1-obsidian.png" alt="Live pill around the camera notch, Obsidian theme preview" width={1400} height={1540} /></div>
       </header>
       {hasVideo && (
-        <section className="card" aria-label="Real recording">
-          <video src="/spike.mp4" controls muted playsInline preload="metadata" aria-label="20 second recording of the live pill running on an Android device" />
+        <section className="block" aria-label="Real recording">
+          <div className="video"><video src="/spike.mp4" controls muted playsInline preload="metadata" aria-label="20 second recording of the live pill running on an Android device" /></div>
           <p className="muted small">Real 20 s recording of the early prototype.</p>
         </section>
       )}
-      <section className="card" aria-labelledby="th-h">
+      <section className="block" aria-labelledby="th-h">
         <h2 id="th-h">Themes <span className="badge">preview</span></h2>
         <p className="muted">Design previews, not final screenshots.</p>
-        <div className="themes">
-          {themes.map(([f, n, t]) => (
-            <figure key={f}><img src={`/${f}`} alt={`${n} live pill theme preview`} loading="lazy" /><figcaption>{n} · {t} · preview</figcaption></figure>
-          ))}
-        </div>
+        <Themes themes={themes} />
       </section>
       <Waitlist />
       <section className="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">FAQ</h2>
-        {faq.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+        <Accordion type="single" collapsible>{faq.map(([q, a]) => (<AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>))}</Accordion>
       </section>
-      <p className="muted small">Notifications are read on-device only and never uploaded. <a href="/privacy">Privacy</a></p>
+      <footer className="small">Notifications are read on-device only and never uploaded. <a href="/privacy">Privacy</a></footer>
     </main>
   );
 }

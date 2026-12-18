@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import { captureUtm, joinWaitlist } from "@/lib/track";
 
 const packs: [string, string][] = [
@@ -23,20 +25,22 @@ export default function Waitlist() {
     setState((await joinWaitlist(email, pack, f.get("tester") === "on")) ? "ok" : "err");
   }
   return (
-    <section className="card wl" id="join" aria-labelledby="join-h">
+    <section className="panel" id="join" aria-labelledby="join-h">
       <h2 id="join-h">Get early access</h2>
       <p className="muted">Not built yet. Join the waitlist and we&apos;ll email you when it&apos;s ready.</p>
       {state === "ok" ? <p className="ok" role="status">Thanks, you&apos;re on the list.</p> : (
         <form onSubmit={submit}>
-          <label>Email<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+          <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
           <fieldset>
             <legend>Which pack would you buy for ₹199?</legend>
-            {packs.map(([v, l]) => (
-              <label key={v} className="radio"><input type="radio" name="pack" value={v} required /> {l}</label>
-            ))}
+            <RadioGroup name="pack" required aria-label="Pack">
+              {packs.map(([v, l]) => (
+                <label key={v} className="opt"><RadioGroupItem value={v} /> {l}</label>
+              ))}
+            </RadioGroup>
           </fieldset>
-          <label className="radio chk"><input type="checkbox" name="tester" /> I&apos;ll test early builds on my Android phone (need a Gmail)</label>
+          <label className="opt"><Checkbox name="tester" /> I&apos;ll test early builds on my Android phone (need a Gmail)</label>
           <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Join the waitlist"}</button>
           {state === "err" && <p className="err" role="alert">Couldn&apos;t save that. Please try again.</p>}
         </form>

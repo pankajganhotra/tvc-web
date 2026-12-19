@@ -136,14 +136,13 @@ export default function Generator() {
           </motion.div>
           <div className="actions">
             <motion.button whileTap={{ scale: 0.98 }} className="btn big" onClick={download} disabled={busy}>
-              {busy ? "Building PDF…" : done ? "Downloaded — download again" : "Download PDF"}
+              {busy ? "Building PDF…" : done ? "Downloaded. Download again" : "Download PDF"}
             </motion.button>
             <p className="muted small">Your invoice is built in this browser. Nothing is uploaded.</p>
           </div>
         </div>
 
         <aside className="preview" aria-label="Invoice preview">
-          <p className="preview-label">Live preview</p>
           <div className="paper">
             <header>
               <div>{logo && /* eslint-disable-next-line @next/next/no-img-element */ <img className="logo" src={logo} alt="Your logo" />}</div>

@@ -17,9 +17,9 @@ export default function Waitlist({ id }: { id?: string }) {
   }
   return (
     <section className="panel wl" id={id} aria-labelledby={`${id || "wl"}-h`}>
-      <h2 id={`${id || "wl"}-h`}>Invoice Pro: saved clients, recurring invoices, one-tap time tracker — $4/mo</h2>
+      <h2 id={`${id || "wl"}-h`}>Invoice Pro: saved clients, recurring invoices, a one-tap time tracker for $4/mo</h2>
       <p className="muted">Not built yet. Tell us if you&apos;d want it and we&apos;ll email you when it is.</p>
-      {state === "ok" ? <p className="ok" role="status">Thanks — you&apos;re on the list.</p> : (
+      {state === "ok" ? <p className="ok" role="status">Thanks, you&apos;re on the list.</p> : (
         <form onSubmit={submit}>
           <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />

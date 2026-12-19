@@ -17,7 +17,7 @@ export default function Page() {
     <main>
       <div className="top"><span className="brand"><i aria-hidden="true" />Invoice</span><a className="link" href="#wl">Pro waitlist</a></div>
       <header className="hero">
-        <h1>Free Invoice Generator — No Signup, PDF Download</h1>
+        <h1>Free invoice generator: no signup, PDF download</h1>
         <p>Fill in the details, watch the invoice take shape, download the PDF. It all happens in your browser.</p>
       </header>
       <Generator />

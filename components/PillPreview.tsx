@@ -9,7 +9,7 @@ function Body({ w }: { w: Widget }) {
   if (w === "cricket")
     return (
       <>
-        <div className="pp-row"><span className="pp-kicker">Live · IND vs AUS</span><span className="pp-mut">17.2 ov</span></div>
+        <div className="pp-row"><span className="pp-kicker">Live: IND vs AUS</span><span className="pp-mut">17.2 ov</span></div>
         <div className="pp-row pp-main"><strong className="pp-big">142/3</strong><span className="pp-side">Kohli 61*<br />Pant 34*</span></div>
         <div className="pp-bar" aria-hidden="true"><i style={{ width: "72%" }} /></div>
         <div className="pp-row"><span className="pp-mut">Need 41 off 16</span>
@@ -19,14 +19,14 @@ function Body({ w }: { w: Widget }) {
   if (w === "upi")
     return (
       <>
-        <div className="pp-row"><span className="pp-kicker">UPI · Payment received</span><span className="pp-mut">just now</span></div>
+        <div className="pp-row"><span className="pp-kicker">UPI payment received</span><span className="pp-mut">just now</span></div>
         <div className="pp-row pp-main"><strong className="pp-big pp-good">+ ₹2,500</strong><span className="pp-chip">Received</span></div>
-        <div className="pp-mut">from Aarav Sharma · aarav@okhdfc</div>
+        <div className="pp-mut">from Aarav Sharma (aarav@okhdfc)</div>
       </>
     );
   return (
     <>
-      <div className="pp-row"><span className="pp-kicker">Train 12951 · Mumbai Rajdhani</span></div>
+      <div className="pp-row"><span className="pp-kicker">12951 Mumbai Rajdhani</span></div>
       <div className="pp-row pp-main"><strong className="pp-mid">Running 12 min late</strong><span className="pp-acc">Plat 4</span></div>
       <div className="pp-track" aria-hidden="true"><i style={{ width: "50%" }} /><b style={{ left: 0 }} /><b style={{ left: "50%" }} /><b className="o" style={{ left: "100%" }} /></div>
       <div className="pp-row pp-mut"><span>Vadodara 14:05</span><span className="pp-now">Kota 18:42</span><span>Delhi 22:10</span></div>

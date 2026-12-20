@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { needsOwner, plain, summarize, type Issue } from "@/lib/tracker";
+import { needsOwner, plain, progressOf, STAGES, summarize, type Issue } from "@/lib/tracker";
 import { accountLabel, budgetPct, budgetTone, tokens, usd, type TokenSummary } from "@/lib/tokens";
 import { pathState, plural, publishedLine, rupees, type Status } from "@/lib/status";
 import { Card, Pill, day, stamp } from "../ui";
@@ -22,12 +22,42 @@ async function load(): Promise<{ issues: Issue[]; tokens?: TokenSummary | null; 
   }
 }
 
-function Line({ i, extra }: { i: Issue; extra?: string }) {
+const PRIORITY: Record<string, string> = { urgent: "Urgent", high: "High", medium: "Medium", low: "Low" };
+
+function TaskCard({ i, all }: { i: Issue; all: Issue[] }) {
+  const p = progressOf(i, all);
+  const state = p.stuck ? (i.blocked_on === "OWNER" ? "Waiting on you" : "Stuck") : STAGES[p.stage];
+  const note = p.stuck ? (i.blocked_action ?? i.last_comment) : i.last_comment;
   return (
-    <li className="py-1.5">
-      <span className="font-medium">{plain(i.title)}</span>
-      {i.assignee && <span className="text-muted"> · {i.assignee}</span>}
-      {extra && <span className="block text-muted">{extra}</span>}
+    <li className="rounded-xl border border-surface-2 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 font-medium">{plain(i.title)}</p>
+        <Pill tone={p.stuck ? "neg" : undefined}>{state}</Pill>
+      </div>
+      <p className="mt-0.5 text-faint">
+        {[i.identifier, i.assignee, i.priority ? PRIORITY[i.priority] ?? i.priority : null].filter(Boolean).join(" · ")}
+      </p>
+      <ol className="mt-3 grid grid-cols-4 gap-1" aria-label={`Stage: ${state}`}>
+        {STAGES.map((s, n) => (
+          <li key={s}>
+            <div className={`h-1.5 rounded-full ${n < p.stage ? "bg-data" : n === p.stage ? (p.stuck ? "bg-bad" : "bg-accent") : "bg-surface-2"}`} />
+            <span className={`mt-1 block text-[13px] ${n === p.stage ? "font-medium" : "text-faint"}`}>{s}</span>
+          </li>
+        ))}
+      </ol>
+      {p.subTotal > 0 && (
+        <div className="mt-3">
+          <div className="flex justify-between text-[13px] text-muted">
+            <span>Sub-tasks</span>
+            <span>{p.subDone} of {p.subTotal} done</span>
+          </div>
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={`${p.subDone} of ${p.subTotal} sub-tasks done`}>
+            <div className="h-full bg-data" style={{ width: `${(p.subDone / p.subTotal) * 100}%` }} />
+          </div>
+        </div>
+      )}
+      {note && <p className="mt-3 line-clamp-3 text-muted">{plain(note)}</p>}
+      <p className="mt-2 text-[13px] text-faint">Updated {stamp(i.issue_updated_at)}</p>
     </li>
   );
 }
@@ -71,25 +101,12 @@ export default async function ProjectsPage() {
             <div className="h-2 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={`${g.done} of ${g.total} done`}>
               <div className="h-full bg-data" style={{ width: `${g.total ? (g.done / g.total) * 100 : 0}%` }} />
             </div>
-            {g.moving.length + g.inReview.length > 0 && (
+            {g.moving.length + g.inReview.length + g.blocked.length > 0 && (
               <>
-                <h3 className="mt-4 font-semibold">Moving</h3>
-                <ul>
-                  {g.moving.map((i) => <Line key={i.identifier} i={i} extra={i.last_comment ?? undefined} />)}
-                  {g.inReview.map((i) => <Line key={i.identifier} i={i} extra={i.last_comment ?? "Waiting for review"} />)}
-                </ul>
-              </>
-            )}
-            {g.blocked.length > 0 && (
-              <>
-                <h3 className="mt-4 font-semibold">Stuck</h3>
-                <ul>
-                  {g.blocked.map((i) => (
-                    <li key={i.identifier} className="py-1.5">
-                      <span className="font-medium">{plain(i.title)}</span>{" "}
-                      <Pill tone={i.blocked_on === "OWNER" ? "neg" : undefined}>{i.blocked_on === "OWNER" ? "You" : (i.blocked_on ?? "Someone")}</Pill>
-                      {i.blocked_action && <span className="block text-muted">{plain(i.blocked_action)}</span>}
-                    </li>
+                <h3 className="mt-4 font-semibold">Ongoing</h3>
+                <ul className="mt-2 grid gap-3">
+                  {[...g.blocked.filter((i) => i.blocked_on === "OWNER"), ...g.moving, ...g.inReview, ...g.blocked.filter((i) => i.blocked_on !== "OWNER")].map((i) => (
+                    <TaskCard key={i.identifier} i={i} all={issues} />
                   ))}
                 </ul>
               </>

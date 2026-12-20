@@ -8,6 +8,7 @@ export type Issue = {
   blocked_action: string | null;
   last_comment: string | null;
   parent_identifier: string | null;
+  priority?: string | null;
   issue_updated_at: string;
 };
 
@@ -60,3 +61,12 @@ export function summarize(issues: Issue[]): Summary[] {
 export const needsOwner = (issues: Issue[]) =>
   issues.filter((i) => i.status === "blocked" && i.blocked_on === "OWNER").sort((a, b) => b.issue_updated_at.localeCompare(a.issue_updated_at));
 
+
+// Owner 2026-12-20: each ongoing task shows as a card with a stage tracker and sub-task progress.
+export const STAGES = ["Queued", "Working", "Review", "Done"] as const;
+
+export function progressOf(i: Issue, all: Issue[]) {
+  const stage = i.status === "done" ? 3 : i.status === "in_review" ? 2 : i.status === "in_progress" || i.status === "blocked" ? 1 : 0;
+  const subs = all.filter((x) => x.parent_identifier === i.identifier && x.status !== "cancelled");
+  return { stage, stuck: i.status === "blocked", subDone: subs.filter((x) => x.status === "done").length, subTotal: subs.length };
+}

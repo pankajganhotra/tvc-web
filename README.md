@@ -12,8 +12,8 @@ Vercel project, so a push to `main` deploys only the sites it changed.
 | `openpace` | openpace-site | openpace.thevibecoder.co.in |
 | `kafila-run` | kafila-run-site | kafila-run.thevibecoder.co.in |
 | `brick-blocker` | brick-blocker-site | brickblocker.thevibecoder.co.in |
-| `kyc-track` | kyc-track-site | kyc-track-site.vercel.app |
-| `drape` | drape-site | drape-site-eight.vercel.app |
+| `kyc-track` | kyc-track-site | kyc-track.thevibecoder.co.in |
+| `drape` | drape-site | drape.thevibecoder.co.in |
 | `pill` | pill-site | pill.thevibecoder.co.in |
 | `invoice` | invoice-site | invoice.thevibecoder.co.in |
 | `share-tools` | tvc-share-tools | share.thevibecoder.co.in |

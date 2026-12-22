@@ -6,7 +6,7 @@ const Warn = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.5v4M8 11v.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
 );
 
-// Lifafa Invites waitlist. Posts to /api/waitlist with the page's UTM tags.
+// Shagun Lifafa invites waitlist. Posts to /api/waitlist with the page's UTM tags.
 // Without JS the form posts and the route redirects back with ?joined=.
 export default function Waitlist() {
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
@@ -31,7 +31,7 @@ export default function Waitlist() {
     return (
       <div className="signup-ok" role="status">
         <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M14 25l7 7 13-15" /></svg>
-        <p>You&rsquo;re on the waitlist. We&rsquo;ll get in touch before your wedding month.</p>
+        <p>You&rsquo;re on the list. We&rsquo;ll open invites to you before your wedding month.</p>
       </div>
     );
   return (
@@ -78,9 +78,9 @@ export default function Waitlist() {
         <label className="r"><input type="radio" name="pay" value="maybe" /> Maybe</label>
         <label className="r"><input type="radio" name="pay" value="no" /> No</label>
       </fieldset>
-      <button className="btn p" type="submit" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Join the waitlist"}</button>
+      <button className="btn p" type="submit" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Get invites first"}</button>
       <small className="signup-hint bad-wrap" role={state === "err" ? "alert" : undefined} style={{display:"block"}}>
-        {state === "err" ? <span className="signup-hint bad"><Warn />{msg || "That didn't go through. Check your details and try again."}</span> : "We only contact you about Lifafa Invites. No spam, no payment today."}
+        {state === "err" ? <span className="signup-hint bad"><Warn />{msg || "That didn't go through. Check your details and try again."}</span> : "We only contact you about Shagun Lifafa. No spam, no payment today."}
       </small>
     </form>
   );

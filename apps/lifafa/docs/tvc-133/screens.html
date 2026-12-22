@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDFB;--blush:#FBEEF3;--line:#EADCE3;--ink:#2A1230;--ink-2:#5C4860;--rani:#B0155A;--rani-hi:#8C0F47;--genda:#F2A516;--leaf:#1C6A46;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#EFE7EC;font:400 16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+h1,h2,.d{font-family:"Rozha One",serif;font-weight:400;margin:0}
+.ph{width:390px;height:844px;background:var(--paper);border-radius:28px;overflow:hidden;position:relative;box-shadow:0 20px 50px -20px rgba(42,18,48,.4);display:flex;flex-direction:column}
+.bar{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:18px;flex:none}
+.bar .bk{width:48px;height:48px;display:grid;place-items:center;margin-left:-12px;font-size:22px}
+.body{padding:16px;min-width:0;display:grid;gap:12px;align-content:start;overflow:hidden;flex:1}
+.card{overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mut{color:var(--ink-2)}
+.btn{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:var(--rani);color:#fff;font-weight:600;font-size:17px}
+.btn.ink{background:var(--ink)}.btn.s{background:var(--white);color:var(--rani);border:1.5px solid var(--rani)}
+.foot{padding:12px 16px 20px;border-top:1px solid var(--line);flex:none;display:grid;gap:8px;background:var(--paper)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:16px;padding:4px 10px;border-radius:999px;background:#EEF7F2;color:var(--leaf)}
+.st.dr{background:var(--blush);color:var(--rani)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);display:inline-flex;align-items:center;font-weight:500;background:var(--white)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{display:grid;gap:6px;font-weight:600}.inp{min-height:52px;border:1.5px solid #D9C8D2;border-radius:12px;padding:0 14px;display:flex;align-items:center;font-weight:400;background:var(--white)}
+.steps{display:flex;gap:6px;padding:12px 16px 0;flex:none}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--rani)}
+.step{display:inline-flex;align-items:center;gap:12px}.step i{font-style:normal;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:20px;background:var(--white)}.step b{min-width:16px;text-align:center}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none}.tabs span{flex:1;text-align:center;min-height:52px;display:grid;place-items:center;font-weight:600;color:var(--ink-2)}.tabs .on{color:var(--rani);box-shadow:inset 0 -3px 0 var(--rani)}
+.inv{background:#FFF1CF;color:#3B2206;border-radius:16px;padding:22px 16px;text-align:center;display:grid;gap:4px}.inv .d{font-size:40px;color:#9E450A;line-height:1.1}
+.tot{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;align-items:center}.tot b{font-variant-numeric:tabular-nums;text-align:right}
+.g{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.blur{filter:blur(5px);opacity:.7}
+.lock{position:absolute;left:16px;right:16px;bottom:100px;background:var(--ink);color:#fff;border-radius:16px;padding:16px;display:grid;gap:10px}
+.lock .btn{background:var(--genda);color:var(--ink)}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tpl div{height:120px;border-radius:12px;display:grid;place-items:center;font-family:"Rozha One";font-size:22px;border:1.5px solid var(--line)}
+.tpl .on{outline:3px solid var(--rani);outline-offset:2px}
+.lbl{position:absolute;top:-30px;left:0;font-weight:700}
+.wrap{position:relative;margin-top:30px}
+</style></head><body>
+
+<!-- G1 guest page, top -->
+<div class="wrap" id="g1"><span class="lbl">G1 Guest page: invite + functions</span><div class="ph">
+ <div class="body">
+  <div class="inv"><svg viewBox="0 0 240 28" style="width:100%;height:26px;color:#E8900C"><path d="M4 4 Q120 40 236 4" fill="none" stroke="currentColor"/><g fill="currentColor"><circle cx="25" cy="11" r="5"/><circle cx="67" cy="19" r="4"/><circle cx="109" cy="22" r="5"/><circle cx="151" cy="21" r="4"/><circle cx="193" cy="16" r="5"/><circle cx="226" cy="7" r="4"/></g></svg>
+   <span>With the blessings of Meera and Sanjay Mehta</span><span class="d">Aisha &amp; Kabir</span><span>invite you to their wedding</span><b style="margin-top:6px">Saturday 13 February 2027, Jaipur</b></div>
+  <p class="mut" style="padding:0 4px">Together with our families, we would love you with us for every function.</p>
+  <div class="card" style="display:grid;gap:14px">
+   <b style="font-size:18px">Functions</b>
+   <div class="row"><div><b>Haldi</b><div class="mut">Fri 12 Feb, 10 am<br>Home, Malviya Nagar</div></div><span class="chip">Maps</span></div>
+   <div class="row"><div><b>Sangeet</b><div class="mut">Fri 12 Feb, 8 pm<br>Rose Garden Lawns</div></div><span class="chip">Maps</span></div>
+   <div class="row"><div><b>Wedding</b><div class="mut">Sat 13 Feb, 7 pm<br>Rose Garden Lawns</div></div><span class="chip">Maps</span></div>
+  </div>
+ </div></div></div>
+
+<!-- G2 guest RSVP + shagun -->
+<div class="wrap" id="g2"><span class="lbl">G2 Guest page: RSVP, then shagun</span><div class="ph">
+ <div class="body">
+  <div class="card" style="display:grid;gap:14px">
+   <b style="font-size:18px">Will you come?</b><span class="mut" style="margin-top:-10px">Please reply by 31 January</span>
+   <div class="field">Your name<div class="inp">Neha Sharma</div></div>
+   <div class="field">Phone (optional)<div class="inp mut">98xxxxxxxx</div></div>
+   <div class="row"><span>Haldi</span><span class="step"><i>−</i><b>0</b><i>+</i></span></div>
+   <div class="row"><span>Sangeet</span><span class="step"><i>−</i><b>3</b><i>+</i></span></div>
+   <div class="row"><span>Wedding</span><span class="step"><i>−</i><b>3</b><i>+</i></span></div>
+   <div class="btn ink">Send RSVP</div>
+  </div>
+  <div class="card" style="display:grid;gap:10px"><b style="font-size:18px">Shagun</b><span class="mut">Goes from your UPI app straight to Kabir. Same give form as today.</span><div class="btn">Give shagun with UPI</div></div>
+ </div></div></div>
+
+<!-- G3 RSVP sent state -->
+<div class="wrap" id="g3"><span class="lbl">G3 RSVP sent (inline, shagun stays in view)</span><div class="ph">
+ <div class="body">
+  <div class="card" style="display:grid;gap:10px;border-color:#B9D8C8;background:#F4FAF6">
+   <span class="st">✓ RSVP sent</span><b style="font-size:20px">Thanks, Neha. See you there.</b>
+   <span class="mut">Sangeet: 3 of you. Wedding: 3 of you. Not coming to haldi.</span>
+   <span style="color:var(--rani);font-weight:600;min-height:48px;display:flex;align-items:center">Change my reply</span>
+  </div>
+  <div class="card" style="display:grid;gap:12px"><b style="font-size:18px">Shagun</b>
+   <div class="chips"><span class="chip">Honeymoon</span><span class="chip on">First home</span><span class="chip">Wherever it helps</span></div>
+   <div class="chips"><span class="chip">₹501</span><span class="chip on">₹1,100</span><span class="chip">₹2,100</span><span class="chip">Other</span></div>
+   <div class="btn">Pay ₹1,100 with UPI</div><span class="mut">Shagun Lifafa never holds money.</span></div>
+  <p class="mut" style="text-align:center"><u>Made with Shagun Lifafa</u></p>
+ </div></div></div>
+
+<!-- H1 home -->
+<div class="wrap" id="h1"><span class="lbl">H1 Host home</span><div class="ph">
+ <div class="bar"><span class="d" style="font-size:22px">Shagun Lifafa</span></div>
+ <div class="body">
+  <div class="card" style="display:grid;gap:8px"><div class="row"><b style="font-size:18px">Aisha &amp; Kabir</b><span class="st">Live</span></div>
+   <span class="mut">Wedding, 13 Feb 2027. 3 functions</span>
+   <div class="row" style="border-top:1px solid var(--line);padding-top:10px"><span>RSVPs</span><b>24 families, 71 guests</b></div>
+   <div class="row"><span>Shagun claims to confirm</span><b>3</b></div></div>
+  <div class="card" style="display:grid;gap:8px"><div class="row"><b style="font-size:18px">Roka, Aisha &amp; Kabir</b><span class="st dr">Draft</span></div><span class="mut">Add functions and a design to go live.</span></div>
+ </div>
+ <div class="foot"><div class="btn">New event</div></div></div></div>
+
+<!-- H2 wizard functions -->
+<div class="wrap" id="h2"><span class="lbl">H2 New event, step 2 of 4: functions</span><div class="ph">
+ <div class="bar"><span class="bk">←</span>Functions<span style="margin-left:auto;color:var(--rani)">Skip</span></div>
+ <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+ <div class="body">
+  <span class="mut">Tap to add. You can change everything later.</span>
+  <div class="chips"><span class="chip on">✓ Haldi</span><span class="chip">Mehendi</span><span class="chip on">✓ Sangeet</span><span class="chip on">✓ Wedding</span><span class="chip">Reception</span><span class="chip">+ Other</span></div>
+  <div class="card" style="display:grid;gap:10px"><b>Sangeet</b>
+   <div class="row" style="gap:10px"><div class="inp" style="flex:1">Fri 12 Feb</div><div class="inp" style="width:120px">8:00 pm</div></div>
+   <div class="field">Venue<div class="inp">Rose Garden Lawns, Jaipur</div></div>
+   <div class="field">Google Maps link (optional)<div class="inp mut">Paste a link</div></div></div>
+ </div>
+ <div class="foot"><div class="btn">Next: design</div></div></div></div>
+
+<!-- H3 design -->
+<div class="wrap" id="h3"><span class="lbl">H3 New event, step 3 of 4: design</span><div class="ph">
+ <div class="bar"><span class="bk">←</span>Design</div>
+ <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="body">
+  <div class="tpl"><div class="on" style="background:#FFF1CF;color:#9E450A">Genda</div><div style="background:#FBF7EE;color:#74551F;box-shadow:inset 0 0 0 6px #FBF7EE,inset 0 0 0 7px #B8964F">Haathi daant</div><div style="background:#0E3A3B;color:#E7C06A;border-color:#0E3A3B">Mor</div><div style="background:#fff;color:#B0155A">Saada</div></div>
+  <div class="field">Invite message<div class="inp" style="min-height:96px;align-items:flex-start;padding-top:14px">Together with our families, we would love you with us for every function.</div></div>
+  <span class="mut">The guest page preview updates as you pick.</span>
+ </div>
+ <div class="foot"><div class="btn s">Preview guest page</div><div class="btn">Next: shagun</div></div></div></div>
+
+<!-- H4 guests tab -->
+<div class="wrap" id="h4"><span class="lbl">H4 Event: Guests tab (free plan, 31+ blurred)</span><div class="ph">
+ <div class="bar"><span class="bk">←</span>Aisha &amp; Kabir</div>
+ <div class="tabs"><span>Invite</span><span class="on">Guests</span><span>Shagun</span></div>
+ <div class="body">
+  <div class="card tot"><span class="mut">Function</span><span class="mut">Families</span><span class="mut">Guests</span>
+   <span>Haldi</span><b>12</b><b>31</b><span>Sangeet</span><b>29</b><b>88</b><span>Wedding</span><b>34</b><b>112</b></div>
+  <div class="row"><b>34 replies</b><span style="color:var(--rani);font-weight:600">Export CSV</span></div>
+  <div style="padding:0 4px">
+   <div class="g"><b>Neha Sharma</b><span class="mut">Sangeet 3, Wedding 3, not at haldi</span></div>
+   <div class="g"><b>Verma family</b><span class="mut">All functions, 4 each</span></div>
+   <div class="g blur"><b>Rohit Gupta</b><span class="mut">Wedding 2</span></div>
+   <div class="g blur"><b>Iyer family</b><span class="mut">Sangeet 2, Wedding 5</span></div>
+  </div>
+ </div>
+ <div class="lock"><b>4 more families replied</b><span style="color:#E6DCE7">Free shows 30 families. Every reply is saved.</span><div class="btn">Unlock all guests, ₹499 once</div></div></div></div>
+
+<!-- H5 share -->
+<div class="wrap" id="h5"><span class="lbl">H5 Share</span><div class="ph">
+ <div class="bar"><span class="bk">←</span>Share your link</div>
+ <div class="body">
+  <div class="card" style="display:grid;gap:10px;background:#E7F6EC;border-color:#CDE8D6"><span class="mut">WhatsApp message</span><span>Aisha &amp; Kabir invite you to their wedding on 13 February 2027. Invite, RSVP and shagun: www.thevibecoder.co.in/lifafa/K7Q2M9WD</span></div>
+  <div class="card row"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">thevibecoder.co.in/lifafa/K7Q2M9WD</span><b style="color:var(--rani)">Copy</b></div>
+  <span class="mut">No amounts in the message, ever.</span>
+ </div>
+ <div class="foot"><div class="btn" style="background:var(--leaf)">Send on WhatsApp</div><div class="btn s">Share another way</div></div></div></div>
+</body></html>

@@ -42,7 +42,8 @@
       }
     ],
     "updatedAt": "2026-12-17",
-    "order": 1
+    "order": 1,
+    "icon": "/projects/icons/reelfarm.png"
   },
   {
     "slug": "lifafa-invites",
@@ -60,7 +61,8 @@
       "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send shagun by UPI straight to you."
     ],
     "updatedAt": "2026-12-17",
-    "order": 2
+    "order": 2,
+    "icon": "/projects/icons/lifafa-invites.png"
   },
   {
     "slug": "invoice-generator",
@@ -78,7 +80,8 @@
       "Fill in who it is from and who it is for, add the lines, and download a PDF. Nothing is uploaded: it all happens in your browser."
     ],
     "updatedAt": "2026-12-17",
-    "order": 3
+    "order": 3,
+    "icon": "/projects/icons/invoice-generator.png"
   },
   {
     "slug": "throwback-collage",
@@ -96,7 +99,8 @@
       "Pick up to nine photos, choose a year and a layout, and get a retro collage to share. No login, no watermark, and your photos never leave your device."
     ],
     "updatedAt": "2026-12-17",
-    "order": 4
+    "order": 4,
+    "icon": "/projects/icons/throwback-collage.png"
   },
   {
     "slug": "live-pill",
@@ -115,7 +119,8 @@
       "Free with four themes. Pro is a one-time ₹199, with no subscription and no ads."
     ],
     "updatedAt": "2026-12-17",
-    "order": 60
+    "order": 60,
+    "icon": "/projects/icons/live-pill.png"
   },
   {
     "slug": "ecommerce-template",
@@ -196,7 +201,8 @@
       "A store for Divine Leaf's organic henna, with product pages, a cart and how-to-use guides."
     ],
     "updatedAt": "2026-12-17",
-    "order": 1
+    "order": 1,
+    "icon": "/projects/icons/divine-leaf.svg"
   },
   {
     "slug": "perfect-homes",

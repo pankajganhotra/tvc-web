@@ -3,7 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import projectsJson from "@/content/projects.json";
-import { projectFileSchema, sortProjects, type Project } from "./projects";
+import { showcase } from "@/content/showcase";
+import { getPublicApps } from "./registry";
+import { getProjects, projectFileSchema, sortProjects, type Project } from "./projects";
 
 const p = (slug: string, status: Project["status"], group: Project["group"] = "app", order = 50, updatedAt = "2026-01-01"): Project => ({
   slug, name: slug, tagline: "", status, group, featured: false, screenshots: [], updatedAt, order, detailHref: "/",
@@ -24,6 +26,18 @@ test("every cover and gallery image exists in public/", () => {
     for (const src of [x.cover, ...x.screenshots, ...x.gallery.map((g) => g.src)].filter(Boolean) as string[]) {
       assert.ok(fs.existsSync(path.join("public", src)), `${x.slug}: missing ${src}`);
     }
+  }
+});
+
+test("every project on /work has a preview, an icon and one card", { skip: getPublicApps().length === 0 }, () => {
+  const all = getProjects();
+  assert.equal(new Set(all.map((x) => x.slug)).size, all.length);
+  for (const x of all) {
+    assert.ok(x.cover || x.screenshots.length > 0, `${x.slug}: blank preview, add it to showcase.ts or projects.json`);
+    assert.ok(x.icon, `${x.slug}: no icon`);
+  }
+  for (const [slug, s] of Object.entries(showcase)) {
+    for (const src of [s.cover, ...(s.screenshots ?? [])].filter(Boolean) as string[]) assert.ok(fs.existsSync(path.join("public", src)), `${slug}: missing ${src}`);
   }
 });
 

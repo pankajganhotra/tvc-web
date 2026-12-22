@@ -8,7 +8,6 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-body", dis
 export const metadata: Metadata = {
   title: "Brick Blocker - one-thumb brick breaker",
   description: "Drag the paddle, bounce the ball, break every brick. A one-thumb brick breaker with no ads, no accounts and no purchases.",
-  icons: { icon: "/icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

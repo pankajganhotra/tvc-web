@@ -8,7 +8,6 @@ const f1 = Figtree({ weight:["400","600"], subsets: ["latin"], variable: "--font
 export const metadata: Metadata = {
   title: "Kafila Run - one-thumb endless runner",
   description: "Swipe three lanes, hop barricades, dodge officers. A one-thumb endless runner with no ads, no accounts and no data collected.",
-  icons: { icon: "/img/icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -102,7 +102,8 @@ export function getProjects(): Project[] {
   const files = getFileProjects().map(({ slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order }): Project => ({
     slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order, detailHref: `/work/${slug}`,
   }));
-  const apps = getPublicApps().map((app): Project => {
+  // An app that is also in projects.json (Reelfarm) shows once, as that product.
+  const apps = getPublicApps().filter((app) => !files.some((p) => p.slug === app.slug)).map((app): Project => {
     const show = showcase[app.slug] ?? {};
     return {
       slug: app.slug,
@@ -112,6 +113,7 @@ export function getProjects(): Project[] {
       group: "app",
       category: app.category || "Android",
       featured: show.featured ?? false,
+      cover: show.cover,
       screenshots: show.screenshots ?? [],
       icon: hasIcon(app.slug) ? `/app-icons/${app.slug}.png` : undefined,
       updatedAt: gitDate(path.join(path.dirname(iconPath(app.slug)), "app.json")),

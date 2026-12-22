@@ -19,7 +19,8 @@ export const Utensils = mk(<path d="M6 3v7a2 2 0 002 2v9M10 3v7a2 2 0 01-2 2M17 
 export const Android = mk(<><path d="M5 10h14v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7zM7 10a5 5 0 0110 0M9 5L7.500 3M15 5l1.500-2" /><path d="M9.500 7.500h.01M14.500 7.500h.01" /></>);
 export const Mark = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <rect width="32" height="32" rx="9" fill="#C8F08F" />
-    <path d="M9 12h11l-3-3M23 20H12l3 3" fill="none" stroke="#0D0D0D" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" />
+    <rect width="32" height="32" rx="9" fill="#1D222B" />
+    <path d="M14.800 6.100a8.750 8.750 0 000 17.500z" fill="#7C9EFF" />
+    <path d="M17.200 8.400a8.750 8.750 0 010 17.500z" fill="#7FE3A8" />
   </svg>
 );

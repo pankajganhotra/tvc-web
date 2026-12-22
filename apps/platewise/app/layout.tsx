@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "PlateWise: snap your plate, know your calories",
   description:
     "A calorie and diet tracker that understands regional home cooking, from dal and rotis to pasta and stir-fries. Snap a photo, get dishes, portions and calories in seconds.",
-  icons: { icon: "/icon-512.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

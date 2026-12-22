@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ebe7dd" };
 
 export default function Root({ children }: { children: React.ReactNode }) {
-  return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>{children}<Analytics /></body></html>);
+  return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>{children}{process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}</body></html>);
 }

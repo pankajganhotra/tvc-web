@@ -46,4 +46,6 @@ var tl=document.getElementById('tl');
 if(rm||!('IntersectionObserver' in window))tl.classList.add('in');else new IntersectionObserver(function(e,o){if(e[0].isIntersecting){tl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(tl)})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)}</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body></html>

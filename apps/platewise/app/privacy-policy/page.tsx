@@ -19,12 +19,12 @@ export default function Privacy() {
       <ul>
         <li>No advertising and no ad identifiers.</li>
         <li>No tracking cookies, no cross-site tracking and no crash-reporting services.</li>
-        <li>Anonymous page views only: see &quot;Website and app visits&quot; below.</li>
+        <li>Anonymous page views and page speed only: see &quot;Website and app visits&quot; below.</li>
         <li>No sale of your data and no purchases in the app.</li>
         <li>The app is not directed at children and is intended for people aged 18 and over.</li>
       </ul>
       <h2>Website and app visits</h2>
-      <p>We count anonymous page views, using cookieless Vercel Web Analytics and a simple counter that stores the page, the referring website and any campaign tag (such as utm_source) in our own database, so we can see which links bring visitors. There are no cookies, no cross-site tracking and no personal identifier, and no data is sold.</p>
+      <p>We count anonymous page views, using cookieless Vercel Web Analytics and a simple counter that stores the page, the referring website and any campaign tag (such as utm_source) in our own database, so we can see which links bring visitors. Vercel Speed Insights also measures how fast pages load. There are no cookies, no cross-site tracking and no personal identifier, and no data is sold.</p>
       <h2>Service providers</h2>
       <p>We use Google Firebase (Authentication, Firestore database, App Check and AI Logic) and Google Sign-In to run the service. Your account, measurements and food log are stored in Firestore and are accessible only to your account.</p>
       <h2>Deleting your data</h2>

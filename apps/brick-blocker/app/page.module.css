@@ -1,0 +1,45 @@
+.nav{position:sticky;top:0;z-index:10;background:var(--night);border-bottom:4px solid var(--cyan);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;flex-wrap:wrap}
+.brand{font-family:var(--font-pixel);font-size:1rem;color:var(--yellow);text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand img{image-rendering:pixelated;border:2px solid var(--cyan)}
+.navLinks{display:flex;gap:20px;font-size:1rem;list-style:none;margin:0;padding:0}
+.navLinks a{color:var(--text);text-decoration:none;padding:8px 0;display:inline-block}
+.navLinks a:hover{color:var(--cyan)}
+.hero{position:relative;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:80px 24px;border-bottom:4px solid var(--magenta)}
+.canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroInner{position:relative;background:rgba(10,8,32,.82);border:4px solid var(--text);box-shadow:8px 8px 0 var(--magenta);padding:40px 32px;max-width:760px}
+.hero h1{font-size:clamp(28px,5.5vw,56px);color:var(--text)}
+.hero h1 span{color:var(--cyan)}
+.lead{margin:24px auto;max-width:560px}
+.hud{font-family:var(--font-body),system-ui,sans-serif;font-weight:700;font-size:1rem;color:var(--yellow);margin:0 0 20px;display:flex;justify-content:space-between;gap:12px}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--font-body),system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.5;padding:16px 20px;background:var(--yellow);color:var(--night);border:4px solid var(--night);outline:4px solid var(--yellow);text-decoration:none;box-shadow:4px 4px 0 var(--magenta);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#ffe27a}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--magenta)}
+.note{font-size:1rem;line-height:24px;color:var(--muted);margin:20px 0 0}
+.section{max-width:1120px;margin:0 auto;padding:88px 24px}
+.section h2{font-size:clamp(20px,3.2vw,32px);margin-bottom:12px;color:var(--yellow)}
+.sub{color:var(--muted);margin:0 0 40px;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;list-style:none;padding:0;margin:0}
+.tile{background:var(--panel);border:4px solid var(--cyan);padding:24px;box-shadow:6px 6px 0 var(--cyan)}
+.tile:nth-child(2){border-color:var(--magenta);box-shadow:6px 6px 0 var(--magenta)}
+.tile:nth-child(3){border-color:var(--yellow);box-shadow:6px 6px 0 var(--yellow)}
+.num{font-family:var(--font-body),system-ui,sans-serif;font-weight:700;font-size:28px;color:var(--cyan);display:block;margin-bottom:16px}
+.tile:nth-child(2) .num{color:var(--magenta)}
+.tile:nth-child(3) .num{color:var(--yellow)}
+.tile h3{font-size:16px;margin-bottom:12px}
+.tile p{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{background:var(--panel);border:4px solid var(--text);padding:20px}
+.card h3{font-size:1rem;margin:16px 0 8px;line-height:1.6}
+.card p{margin:0;font-size:16px;line-height:24px;color:var(--muted)}
+.swatch{display:flex;gap:4px;height:36px}
+.swatch i{flex:1;border:2px solid var(--night)}
+.band{background:var(--panel);border-block:4px solid var(--yellow);text-align:center;padding:80px 24px}
+.band h2{font-size:clamp(20px,3.5vw,36px);color:var(--yellow);margin-bottom:16px}
+.band p{max-width:520px;margin:0 auto 32px}
+.facts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 32px}
+.facts li{border:4px solid var(--cyan);padding:6px 12px;font-size:1rem;line-height:24px}
+.footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:1rem}
+.footer nav{display:flex;gap:24px;justify-content:center;margin-bottom:16px}
+.footer a{padding:8px 0}
+@media(max-width:600px){.hero{min-height:560px;padding:48px 16px}.heroInner{padding:24px 16px;box-shadow:6px 6px 0 var(--magenta)}.section{padding:64px 16px}.hud{font-size:1rem}.btn{font-size:1rem}}

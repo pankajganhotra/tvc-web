@@ -16,7 +16,7 @@ function drawCover(ctx: CanvasRenderingContext2D, img: Source, x: number, y: num
   ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
 }
 
-export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout: Layout, year: number): void {
+export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout: Layout, year: number, font = "system-ui, sans-serif"): void {
   const { w, h, cols, rows } = LAYOUTS[layout];
   canvas.width = w;
   canvas.height = h;
@@ -55,9 +55,9 @@ export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout:
   if (story) {
     ctx.fillStyle = "#2a2118";
     ctx.textAlign = "center";
-    ctx.font = "700 110px system-ui, sans-serif";
+    ctx.font = `400 120px ${font}`;
     ctx.fillText(`Throwback ${year}`, w / 2, 135);
-    ctx.font = "500 44px system-ui, sans-serif";
+    ctx.font = `400 48px ${font}`;
     ctx.fillText("the good old days", w / 2, h - 110);
   } else {
     // year badge in the centre tile
@@ -69,7 +69,7 @@ export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout:
     ctx.fillRect(bx, by, bw, bh);
     ctx.fillStyle = "#2a2118";
     ctx.textAlign = "center";
-    ctx.font = "800 84px system-ui, sans-serif";
+    ctx.font = `400 92px ${font}`;
     ctx.fillText(String(year), w / 2, by + 85);
   }
 }

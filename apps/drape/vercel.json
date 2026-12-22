@@ -1,2 +1,13 @@
-{"git": {"deploymentEnabled": {"**": false, "main": true}},
-  "cleanUrls":false,"trailingSlash":true}
+{
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "."
+}

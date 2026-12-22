@@ -7,13 +7,12 @@ on:
 
 jobs:
   policy-links:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production') && endsWith(github.event.deployment.environment, 'tvc-site')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          repository: pankajganhotra/${{ vars.TVC_CORE_REPO || 'tvc-core' }}
-          token: ${{ secrets.TVC_CORE_TOKEN }}
+          repository: pankajganhotra/tvc-core
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

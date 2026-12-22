@@ -1,0 +1,58 @@
+# Builds only the apps a change touches (pnpm "...[ref]" = changed apps and their dependents).
+# Deploys come from Vercel: one project per app, root apps/<name>, unaffected projects skipped.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  affected:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - id: list
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # First push or force push: the base commit is missing, so build everything.
+          git cat-file -e "$BASE^{commit}" 2>/dev/null && filter="...[$BASE]" || filter="./apps/*"
+          apps=$(pnpm ls -r --depth -1 --json --filter "$filter" | jq -c '[.[].name | select(. != "tvc-web")]')
+          echo "apps=${apps:-[]}" | tee -a "$GITHUB_OUTPUT"
+  build:
+    needs: affected
+    if: needs.affected.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.affected.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "$APP"
+        env:
+          APP: ${{ matrix.app }}
+      - name: Fetch registry (tvc-core)
+        if: matrix.app == 'tvc-site'
+        working-directory: apps/tvc-site
+        run: bash scripts/fetch-registry.sh && pnpm check
+        env:
+          TVC_CORE_TOKEN: ${{ github.token }} # tvc-core is public
+      - name: Lint, typecheck, test, build (whichever the app has)
+        env:
+          APP: ${{ matrix.app }}
+        run: for s in lint typecheck test build; do pnpm --filter "$APP" run --if-present "$s"; done

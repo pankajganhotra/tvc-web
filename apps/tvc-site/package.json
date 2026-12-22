@@ -1,5 +1,5 @@
 {
-  "name": "thevibecoder-co-in",
+  "name": "tvc-site",
   "version": "0.1.0",
   "private": true,
   "description": "TVC - TheVibeCoder apps console: website, policy pages, signing keys, Play Console and KPIs for every app.",
@@ -37,6 +37,5 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"
-  },
-  "packageManager": "pnpm@11.1.2"
+  }
 }

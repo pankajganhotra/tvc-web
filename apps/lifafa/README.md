@@ -1,2 +1,2 @@
 # lifafa-site
-Next.js marketing site. `npm ci && npm run build`. Screenshots in docs/. Contact: support@thevibecoder.co.in
+Shagun Lifafa landing page (Next.js). Design: DESIGN.md. Screenshots and app screen designs in docs/tvc-133. Contact: support@thevibecoder.co.in

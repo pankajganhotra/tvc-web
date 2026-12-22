@@ -1,9 +1,110 @@
-:root{--night:#0A0820;--panel:#15123A;--cyan:#22E6F2;--magenta:#FF3DA8;--yellow:#FFD23F;--text:#F4F2FF;--muted:#9A96C9;}
+/* Hallmark · shape: landing · genre: game · theme: toy cabinet (cabinet red shell, navy screen, glossy candy bricks) · posture: committed · hero: playable brick breaker set into the cabinet · nav: top bar · footer: Kenney credit and legal links · redesign: full */
+:root{
+  --cabinet:#B92B1A;--cabinet-2:#9E2314;
+  --screen:#13213C;--paper:#FFF6EC;--ink:#1C1712;--ink-2:#5A4E45;
+  --yellow:#FFC93C;--yellow-dk:#C98A0C;--red:#E8412C;--red-dk:#A82A1A;--green:#3DBB5A;--green-dk:#23863B;--blue:#3BA7E0;--blue-dk:#1F74A8;--steel:#9AA3B5;--steel-dk:#5E6779;
+  --on-red:#FFF8F2;--on-red-2:#FFE1D8;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--text);font-family:var(--font-body),system-ui,sans-serif;font-size:17px;line-height:28px}
-h1{font-family:var(--font-pixel),monospace;font-weight:400;line-height:1.4;margin:0}
-h2,h3{font-family:var(--font-body),system-ui,sans-serif;font-weight:700;line-height:1.4;margin:0}
-a{color:var(--cyan)}
-:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font-body),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display),system-ui,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:12px;font:600 17px/1 var(--font-body),system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .14s var(--ease),box-shadow .14s var(--ease)}
+.btn.go{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 var(--yellow-dk)}
+.btn.go:active{transform:translateY(4px);box-shadow:0 0 0 var(--yellow-dk)}
+.btn.ghost{color:var(--on-red);box-shadow:inset 0 0 0 2px var(--on-red-2)}
+.btn.ghost:active{transform:scale(.97)}
+
+/* cabinet hero */
+.cabinet{background:var(--cabinet);color:var(--on-red);padding-bottom:88px;border-bottom:12px solid var(--cabinet-2)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:80px}
+.nav div{display:flex;gap:4px}
+.nav div a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none;color:var(--on-red-2);font-weight:500}
+.nav div a:hover{color:var(--on-red)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display),sans-serif;font-size:24px;text-decoration:none}
+.brand img{border-radius:10px}
+.heroin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:28px}
+.kicker{color:var(--on-red-2);font-weight:500;margin-bottom:20px}
+.cabinet h1{font-size:clamp(52px,7vw,104px);letter-spacing:.005em}
+.lead{font-size:19px;color:var(--on-red-2);max-width:38ch;margin-top:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.small{font-size:16px;color:var(--on-red-2);margin-top:16px;max-width:44ch}
+.play{width:min(420px,100%);justify-self:center}
+.cap{font-size:16px;color:var(--on-red-2);margin-top:16px;text-align:center}
+
+/* the playable screen, set into the cabinet */
+.screen{position:relative;aspect-ratio:2/3;border-radius:20px;overflow:hidden;background:var(--screen);box-shadow:0 0 0 12px var(--cabinet-2),0 0 0 14px var(--ink),0 28px 48px -16px var(--ink)}
+.screen canvas{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
+.screen.run canvas{touch-action:none;cursor:none}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;margin:0;color:var(--on-red-2);font-size:16px;font-variant-numeric:tabular-nums;pointer-events:none}
+.hud b{color:var(--yellow);font-weight:700}
+.veil{position:absolute;inset:auto 0 0 0;padding:32px 24px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:linear-gradient(transparent,var(--screen) 40%)}
+.idle .veil{bottom:18%;background:none;padding:0 24px}
+.idle .keys{background:var(--screen);padding:4px 12px;border-radius:8px}
+.veil.full{inset:0;justify-content:center;background:color-mix(in srgb,var(--screen) 86%,transparent)}
+.keys{font-size:16px;color:var(--on-red-2);max-width:30ch}
+.big{font-family:var(--font-display),sans-serif;font-size:40px}
+.final{color:var(--on-red-2)}
+.final b{display:block;font-family:var(--font-display),sans-serif;font-size:64px;line-height:1;color:var(--yellow)}
+.best{color:var(--on-red-2);margin-bottom:8px}
+
+/* instruction leaflet */
+section{padding:104px 0}
+h2{font-size:clamp(40px,5vw,64px)}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);border-top:3px solid var(--ink)}
+.steps li{padding:32px 32px 36px 0;position:relative}
+.steps li+li{padding-left:32px;border-left:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--font-display),sans-serif;font-size:24px;margin-bottom:20px}
+.steps h3{font-size:28px;margin-bottom:12px}
+.steps p{color:var(--ink-2);max-width:40ch}
+.angles{width:100%;max-width:320px;margin-top:24px}
+.angles .ray{stroke:var(--red);stroke-width:3;stroke-dasharray:6 8;fill:none}
+.angles .pad{fill:var(--blue)}
+.angles .dot{fill:var(--ink)}
+
+/* brick legend */
+.bricks{background:var(--screen);color:var(--on-red)}
+.legend{margin-top:48px;display:grid;gap:24px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.row p{margin-left:12px;font-size:19px;color:var(--on-red-2)}
+.row b{color:var(--on-red)}
+.b{width:88px;height:36px;border-radius:8px;position:relative;box-shadow:inset 0 -6px 0 var(--d)}
+.b::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--on-red) 35%,transparent)}
+.b.r{background:var(--red);--d:var(--red-dk)}
+.b.y{background:var(--yellow);--d:var(--yellow-dk)}
+.b.g{background:var(--green);--d:var(--green-dk)}
+.b.u{background:var(--blue);--d:var(--blue-dk)}
+.b.a{background:var(--steel);--d:var(--steel-dk)}
+.b.cracked{background:linear-gradient(115deg,transparent 46%,var(--steel-dk) 47% 50%,transparent 51%),var(--steel)}
+.facts{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid color-mix(in srgb,var(--on-red) 25%,transparent)}
+.facts li{padding:24px 28px 0 0;color:var(--on-red-2)}
+.facts b{display:block;font-family:var(--font-display),sans-serif;font-weight:400;font-size:28px;color:var(--yellow);margin-bottom:4px}
+
+/* get it */
+.get{text-align:center}
+.plain{font-size:20px;color:var(--ink-2);max-width:40ch;margin:20px auto 36px}
+.get .small{color:var(--ink-2);margin:16px auto 0}
+
+.foot{background:var(--ink);color:var(--paper);padding:28px 0 36px;font-size:16px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;gap:4px}
+.foot nav a,.foot p a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px}
+.foot p a{padding:0 4px}
+
+@media (max-width:900px){
+  .heroin{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:12px}
+  .steps,.facts{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li+li{padding:28px 0;border-left:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+  section{padding:80px 0}
+  .row p{margin-left:0;flex-basis:100%}
+  .b{width:72px}
+}
+@media (max-width:480px){.nav div a:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

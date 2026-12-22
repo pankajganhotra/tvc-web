@@ -1,4 +1,6 @@
-.wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}
-.wrap h1{font-size:clamp(20px,4vw,32px);color:var(--yellow);margin:24px 0}
-.wrap h2{font-size:1rem;color:var(--cyan);margin:40px 0 12px}
-.back{font-family:var(--font-body),system-ui,sans-serif;font-size:16px;display:inline-block;padding:8px 0}
+.wrap{max-width:720px;margin:0 auto;padding:48px 24px 88px}
+.wrap h1{font-size:clamp(36px,6vw,52px);color:var(--cabinet);margin:24px 0}
+.wrap h2{font-size:28px;margin:40px 0 12px}
+.wrap p{margin-bottom:12px}
+.wrap a{font-weight:600}
+.back{display:inline-flex;align-items:center;min-height:48px}

@@ -45,4 +45,5 @@ if(rm)tw.forEach(function(w){w.classList.add('ticked')});else go();
 var tl=document.getElementById('tl');
 if(rm||!('IntersectionObserver' in window))tl.classList.add('in');else new IntersectionObserver(function(e,o){if(e[0].isIntersecting){tl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(tl)})();
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KYC Track: know exactly where every KYC stands</title>
+<meta name="description" content="Documents, deadlines and status for every client, in one clear list.">
+<meta property="og:title" content="KYC Track"><meta property="og:description" content="Documents, deadlines and status for every client, in one clear list."><meta name="theme-color" content="#F5F7FA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2312263F%27/%3E%3Cpath d=%27M9 17l5 5 9-11%27 stroke=%27%23fff%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css">
+</head><body>
+<header><div class="wrap"><a class="logo" href="/"><i><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3"/></svg></i>KYC Track</a><nav><a href="#expiry">Reminders</a><a href="#states">States</a><a href="#privacy">Privacy</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><p class="eyebrow">Compliance desk</p><h1>Know exactly where every KYC stands.</h1>
+<p class="sub">Documents, deadlines and status for every client, in one clear list.</p>
+<span class="soon">Coming soon to Google Play</span><p class="small">Not yet listed on Google Play.</p></div>
+<div class="card board" id="board" role="img" aria-label="Sample status board showing people, documents, expiry dates and status"><div class="bar">Client documents<span>SAMPLE DATA</span></div><div class="row fade" style="--i:0"><div><b style="font-weight:600">Amelia Ward</b></div><div class="doc">Passport<small>P-48213907</small></div><div class="d">12 Mar 2029</div><div class="chipcell"><span class="tickwrap" data-tick="0"><span class="chip s-pend t-p"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.5V6l1.8 1"/></svg>Pending</span><span class="chip s-ok t-v"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Verified</span></span></div></div>
+<div class="row fade" style="--i:1"><div><b style="font-weight:600">Noah Fischer</b></div><div class="doc">Proof of address<small>A-20931</small></div><div class="d">30 Jan 2027</div><div class="chipcell"><span class="tickwrap" data-tick="1"><span class="chip s-pend t-p"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.5V6l1.8 1"/></svg>Pending</span><span class="chip s-ok t-v"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Verified</span></span></div></div>
+<div class="row fade" style="--i:2"><div><b style="font-weight:600">Priya Nair</b></div><div class="doc">Photo<small>PH-7712</small></div><div class="d">—</div><div class="chipcell"><span class="tickwrap" data-tick="2"><span class="chip s-pend t-p"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.5V6l1.8 1"/></svg>Pending</span><span class="chip s-ok t-v"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Verified</span></span></div></div>
+<div class="row fade" style="--i:3"><div><b style="font-weight:600">Lucas Meyer</b></div><div class="doc">Passport<small>P-33018842</small></div><div class="d">02 Jan 2027</div><div class="chipcell"><span class="chip s-pend"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.5V6l1.8 1"/></svg>Expiring</span></div></div>
+<div class="row fade" style="--i:4"><div><b style="font-weight:600">Sofia Rossi</b></div><div class="doc">Proof of address<small>A-11840</small></div><div class="d">expired 14 Nov</div><div class="chipcell"><span class="chip s-bad"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg>Expired</span></div></div>
+</div>
+</div></section>
+<section id="expiry" style="padding-top:0"><div class="wrap two">
+<div><p class="eyebrow">Reminders</p><h2>Never miss an expiry.</h2><p class="lead">Every document carries a date. KYC Track lists what is coming up so you can ask for a renewal before it lapses.</p></div>
+<div class="card" style="padding:28px"><div class="tl" id="tl"><span class="line"><b></b></span>
+<div class="ev"><span class="d">T-60 days</span><strong>Renewal reminder</strong>Document appears in the expiring list.</div>
+<div class="ev w"><span class="d">T-30 days</span><strong>Follow-up</strong>Still outstanding, flagged as expiring.</div>
+<div class="ev"><span class="d">EXPIRY DATE</span><strong>Marked expired</strong>Status changes so it cannot be missed.</div></div></div>
+</div></section>
+<section id="states" style="padding-top:0"><div class="wrap"><p class="eyebrow">Document states</p><h2>Four states, always colour, icon and word.</h2><div class="grid4"><div class="card"><span class="chip s-miss"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"><circle cx="6" cy="6" r="4.5"/></svg>Missing</span><h3>Not received yet</h3><p>You still need this document from the client.</p></div><div class="card"><span class="chip s-pend"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.5V6l1.8 1"/></svg>Submitted</span><h3>Waiting on review</h3><p>Received and logged, with the date you got it.</p></div><div class="card"><span class="chip s-ok"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Verified</span><h3>Marked as checked</h3><p>Your own record that the document has been checked.</p></div><div class="card"><span class="chip s-pend"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 1.5l5 9H1z"/><path d="M6 5v2.5"/></svg>Expiring</span><h3>Renew before the date</h3><p>Flagged ahead of the expiry date so nothing lapses.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><p class="eyebrow">Checklist templates</p><h2>Start from a checklist.</h2><div class="strip"><div class="card"><h3>ID</h3><ul><li>Document type</li><li>Document number</li><li>Expiry date</li></ul></div><div class="card"><h3>Address proof</h3><ul><li>Document type</li><li>Issue date</li><li>Next review date</li></ul></div><div class="card"><h3>Photo</h3><ul><li>Photo received</li><li>Date received</li><li>Renewal date</li></ul></div></div></div></section>
+<section id="privacy" class="sec"><div class="wrap"><p class="eyebrow">Security and privacy</p><h2>You stay in control of your records.</h2>
+<div class="grid3"><div><h3>What is stored</h3><p>Status, document type, reference and dates. KYC Track is a tracker; it does not perform legal KYC verification.</p></div><div><h3>On-device vs cloud</h3><p>Details of where records live will be published in the privacy policy before the app is listed.</p></div><div><h3>No sharing without consent</h3><p>Documents are never shared with anyone unless you choose to.</p></div></div></div></section>
+<section><div class="wrap"><p class="eyebrow">How it works</p><h2>Three steps.</h2>
+<div class="steps"><div class="card"><b>01</b><h3>Add a person</h3><p>Create a client or person to track.</p></div><div class="card"><b>02</b><h3>Pick a checklist</h3><p>Choose ID, address proof or photo.</p></div><div class="card"><b>03</b><h3>Track status</h3><p>Record dates and watch what is due.</p></div></div></div></section>
+<section class="cta" style="padding-top:0"><div class="wrap"><div class="box"><div><h2>Track every KYC in one place.</h2><p class="small">Not yet listed on Google Play.</p></div><span class="soon">Coming soon to Google Play</span></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 KYC Track by TVC</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></span></div></footer>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tw=document.querySelectorAll('[data-tick]');
+function go(){tw.forEach(function(w,i){setTimeout(function(){w.classList.add('ticked')},400+i*250)})}
+if(rm)tw.forEach(function(w){w.classList.add('ticked')});else go();
+var tl=document.getElementById('tl');
+if(rm||!('IntersectionObserver' in window))tl.classList.add('in');else new IntersectionObserver(function(e,o){if(e[0].isIntersecting){tl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(tl)})();
+</script>
+</body></html>

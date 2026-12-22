@@ -1,5 +1,6 @@
 {
   "name": "settle-up",
+  "vercelProject": "settle-up-site",
   "version": "0.1.0",
   "private": true,
   "scripts": {

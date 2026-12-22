@@ -1,4 +1,5 @@
 {
   "name": "kyc-track",
+  "vercelProject": "kyc-track-site",
   "private": true
 }

@@ -1,5 +1,6 @@
 {
   "name": "share-tools",
+  "vercelProject": "tvc-share-tools",
   "version": "0.1.0",
   "private": true,
   "scripts": {

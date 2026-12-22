@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/*
+ * TVC design tokens.
+ * :root holds the base tokens and the legacy names. The live site, the apps pages and the
+ * console (admin) all sit inside .live (below), which sets the real palette: a midnight
+ * ground, one cobalt accent, Space Grotesk for display, Inter for text, JetBrains Mono for small labels.
+ */
+:root {
+  /* ground, surfaces, ink */
+  --bg: #141210;
+  --surface: #1e1b17;
+  --surface-2: #282420;
+  --ink: #efeeea;
+  --muted: #b3afa8;
+
+  /* the one accent: the mark's red dot. --accent fills the action; --accent-text is red set as text on the ground. */
+  --accent: #c22b2f;
+  --accent-ink: #fafafa;
+  --accent-text: #f0646a;
+
+  /* whole fields of colour, each with its own ink */
+  --field-paper: #ecebe7;
+  --field-paper-ink: #141210;
+  --field-paper-muted: #5c5a55;
+  --field-red: #c22b2f;
+  --field-red-ink: #fafafa;
+
+  /* status */
+  --ok: #6fbf8e;
+  --bad: #f0646a;
+
+  /* console (admin): the one data hue is Android green, which is also positive; bad is the mark's red */
+  --data: #3ddc84;
+  --faint: #9c978f;
+  --pill-pos-bg: #16271c;
+  --pill-neg-bg: #2c1a1b;
+
+  /* type: five steps */
+  --step-small: 1rem;
+  --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(3.5rem, 10.5vw, 10.5rem);
+
+  /* frame */
+  --margin: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --section-gap: clamp(6rem, 4rem + 6vw, 10rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-quick: 160ms;
+  --dur-move: 500ms;
+  --reveal-distance: 16px;
+
+  /*
+   * Legacy names used by pages not yet restyled (apps pages, admin, policies).
+   * They point at the new palette so those pages stay readable until their own branches.
+   */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --line: var(--surface-2);
+  --card: var(--surface);
+  --navy: var(--surface);
+  --navy-2: var(--surface-2);
+  --navy-line: var(--surface-2);
+  --navy-text: var(--ink);
+  --navy-muted: var(--muted);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-paper: var(--field-paper);
+  --color-paper-ink: var(--field-paper-ink);
+  --color-paper-muted: var(--field-paper-muted);
+  --color-red: var(--field-red);
+  --color-red-ink: var(--field-red-ink);
+  --color-ok: var(--ok);
+  --color-data: var(--data);
+  --color-faint: var(--faint);
+  --color-pill-pos: var(--pill-pos-bg);
+  --color-pill-neg: var(--pill-neg-bg);
+  --color-bad: var(--bad);
+
+  /* legacy */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-signal: var(--accent-text);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-line: var(--navy-line);
+  --color-navy-text: var(--navy-text);
+  --color-navy-muted: var(--navy-muted);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  /* Mono: code, plus small index and label text (eyebrows, chips). */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-small: var(--step-small);
+  --text-body: var(--step-body);
+  --text-lead: var(--step-lead);
+  --text-head: var(--step-head);
+  --text-title: var(--step-title);
+  --text-display: var(--step-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Pill buttons and links respond to a press, not only to hover. */
+a[class*="rounded-full"],
+a[class*="rounded-lg"],
+button {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+a[class*="rounded-full"]:active,
+a[class*="rounded-lg"]:active,
+button:active {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Entrance helper: visible by default; the script hides an element (.rise-armed) only just before it arrives. */
+.rise {
+  transition:
+    opacity var(--dur-move) var(--ease-out),
+    transform var(--dur-move) var(--ease-out);
+}
+.rise.rise-armed:not(.is-in) {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .rise.rise-armed:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  a[class*="rounded-full"],
+  a[class*="rounded-lg"],
+  button {
+    transition: none;
+  }
+}
+
+/* Long-form policy text (privacy, terms, support, deletion). Hairline tables, 68ch measure from the shell. */
+.policy {
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.policy h2 {
+  @apply mt-12 mb-3 text-[1.5rem] leading-tight font-semibold;
+  scroll-margin-top: 2rem;
+}
+.policy p,
+.policy li {
+  line-height: 1.7;
+}
+.policy p {
+  @apply my-3;
+}
+.policy ul {
+  @apply my-3 list-disc pl-6;
+}
+.policy a {
+  @apply text-accent-text underline underline-offset-2;
+}
+.policy table {
+  @apply my-4 w-full border-collapse text-left text-small;
+}
+.policy th,
+.policy td {
+  @apply border-b border-[var(--glass-line)] py-2 pr-4 align-top;
+}
+.policy-toc a {
+  min-height: 2.75rem;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    color-scheme: light;
+  }
+  .live.live {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #000;
+    --faint: #000;
+    --accent-text: #000;
+    --line: #999;
+  }
+  .live.live {
+    background: #fff;
+    color: #000;
+    color-scheme: light;
+  }
+  .policy-toc,
+  .live > header,
+  footer,
+  .policy-layout nav {
+    display: none !important;
+  }
+  .policy-layout {
+    display: block !important;
+  }
+  .policy a {
+    color: #000;
+  }
+  .rise,
+  .rise.rise-armed:not(.is-in) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/*
+ * .live: the dark theme for the site, the apps pages and the App Studio console.
+ * Midnight-blue ground (never flat black), flat surfaces with a hairline, and one cobalt accent.
+ * The only glow is a single static radial behind the hero.
+ */
+.live {
+  --bg: #080b16;
+  --surface: #10162a;
+  --surface-2: #1b2340;
+  --ink: #edf0fa;
+  --muted: #a3abc4;
+  --faint: #737c98;
+  --accent: #3a63f5;
+  --accent-ink: #ffffff;
+  --accent-text: #8aa4ff;
+  --glass: rgb(255 255 255 / 0.045);
+  --glass-line: rgb(255 255 255 / 0.09);
+  --line-hover: rgb(255 255 255 / 0.18);
+  --pill-pos-bg: #0f2a22;
+  --pill-neg-bg: #2e1621;
+
+  /* type scale (Space Grotesk display, Inter body, JetBrains Mono labels): display / head / title / lead / body / small */
+  --step-display: clamp(2.75rem, 2.1rem + 4.6vw, 5.5rem);
+  --step-head: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --step-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --step-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
+  --step-small: 1rem;
+
+  /* spacing: 8px base */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  /* frame and cards */
+  --frame-max: 1280px;
+  --radius-card: 20px;
+
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: var(--step-body);
+}
+.live :focus-visible {
+  outline-color: var(--accent-text);
+}
+.live ::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Pages on the dark theme paint the whole canvas, so overscroll and smooth-scroll never flash the old ground. */
+html:has(.live),
+html:has(.live) body {
+  background: #080b16;
+}
+
+/* Card surface: one flat level, a hairline, no blur. Border brightens on hover. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--glass-line);
+  transition: border-color 150ms var(--ease-out);
+}
+.glass:hover {
+  border-color: var(--line-hover);
+}
+/* The first tile of a group: same flat surface and hairline, no tint. */
+.tile-accent {
+  background: var(--surface);
+  border: 1px solid var(--glass-line);
+}
+/* The primary action: a flat cobalt fill. Hover is a touch lighter. */
+.btn-glow {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-glow:hover {
+  background: color-mix(in srgb, var(--accent) 92%, white);
+}
+/* Hero light: one static cobalt radial behind the top of the page. No grid, no drift. */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.aurora::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -240px -10% auto -10%;
+  height: 1100px;
+  background: radial-gradient(45% 50% at 50% 35%, rgb(58 99 245 / 0.32), transparent 70%);
+}
+
+/* The hero wall: real app screens and reel frames drifting up in columns at different speeds. */
+@keyframes drift-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.drift {
+  animation: drift-up var(--drift, 60s) linear infinite;
+}
+.drift-col:hover .drift {
+  animation-play-state: paused;
+}
+
+/* The live dot: one soft pulse, the only ambient motion outside the wall. */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.live-dot {
+  animation: pulse-ring 1.8s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .live-dot {
+    animation: none;
+  }
+}
+.live h1,
+.live h2,
+.live h3,
+.live .font-display {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+.live .font-sans {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Mono label: eyebrows, indexes, chips. 12px floor, uppercase, wide tracking. */
+.mono {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Section eyebrow: a short rule, the section number, the name ("01 — Services"). */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--faint);
+}
+.eyebrow b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Headline that fades from full ink to muted down its lines (hero only). */
+.fade-text {
+  background: linear-gradient(180deg, var(--ink) 25%, color-mix(in srgb, var(--ink) 48%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Joined cells: one rounded frame, hairlines between cells (no gaps, no per-cell boxes). */
+.cells {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: var(--glass-line);
+}
+.cells > * {
+  background: var(--bg);
+  min-width: 0;
+}
+.cells > *:hover {
+  background: var(--surface);
+}
+.cells > * {
+  transition: background-color 150ms var(--ease-out);
+}
+
+/* /work: the glow behind phone screens and app icons in a project preview */
+.stage-phones {
+  background: radial-gradient(120% 90% at 50% 115%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 65%), var(--surface-2);
+}

@@ -37,8 +37,9 @@ export function Collage() {
   }, [font]);
 
   useEffect(() => {
-    if (canvasRef.current && photos.length) drawCollage(canvasRef.current, photos, layout, year, fontReady ? font : undefined);
-  }, [photos, year, layout, font, fontReady]);
+    // One draw, once the display face is in; the sample preview renders at half size to keep the main thread free.
+    if (canvasRef.current && photos.length && fontReady) drawCollage(canvasRef.current, photos, layout, year, font, sample ? 0.5 : 1);
+  }, [photos, year, layout, font, fontReady, sample]);
 
   const onFiles = useCallback(async (list: FileList | null) => {
     if (!list || !list.length) return;
@@ -143,7 +144,7 @@ export function Collage() {
         </div>
         <figure className={`print ${layout}`}>
           <motion.div className="sheet" key={`${layout}-${year}`} initial={{ opacity: 0.55, filter: "saturate(0.2) brightness(1.15)" }} animate={{ opacity: 1, filter: "saturate(1) brightness(1)" }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-            <canvas ref={canvasRef} aria-label={`Collage preview, ${year} look, ${LAYOUT_NAME[layout]}`} />
+            <canvas ref={canvasRef} width={1080} height={1080} aria-label={`Collage preview, ${year} look, ${LAYOUT_NAME[layout]}`} />
           </motion.div>
           <figcaption>{sample ? "Sample photos from Unsplash. Add yours to make your own." : `Your ${year} print, ${LAYOUTS[layout].w} × ${LAYOUTS[layout].h} px.`}</figcaption>
         </figure>

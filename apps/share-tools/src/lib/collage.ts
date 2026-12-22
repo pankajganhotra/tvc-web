@@ -16,12 +16,13 @@ function drawCover(ctx: CanvasRenderingContext2D, img: Source, x: number, y: num
   ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
 }
 
-export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout: Layout, year: number, font = "system-ui, sans-serif"): void {
+export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout: Layout, year: number, font = "system-ui, sans-serif", scale = 1): void {
   const { w, h, cols, rows } = LAYOUTS[layout];
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0); // draw in 1080-wide units; scale < 1 only for the sample preview
   const look = lookFor(year);
   const story = layout === "story";
   const gap = story ? 12 : 6;
@@ -32,25 +33,27 @@ export function drawCollage(canvas: HTMLCanvasElement, photos: Source[], layout:
   ctx.fillRect(0, 0, w, h);
   const tw = Math.floor((w - padX * 2 - gap * (cols - 1)) / cols);
   const th = Math.floor((h - padTop - padBottom - gap * (rows - 1)) / rows);
+  const pw = Math.round(tw * scale);
+  const ph = Math.round(th * scale);
   const tile = document.createElement("canvas");
-  tile.width = tw;
-  tile.height = th;
+  tile.width = pw;
+  tile.height = ph;
   const tctx = tile.getContext("2d", { willReadFrequently: true });
   if (!tctx) return;
   for (let i = 0; i < cols * rows; i++) {
     const c = i % cols;
     const r = Math.floor(i / cols);
-    tctx.clearRect(0, 0, tw, th);
+    tctx.clearRect(0, 0, pw, ph);
     if (photos.length) {
-      drawCover(tctx, photos[i % photos.length], 0, 0, tw, th);
+      drawCover(tctx, photos[i % photos.length], 0, 0, pw, ph);
     } else {
       tctx.fillStyle = "#ccc";
-      tctx.fillRect(0, 0, tw, th);
+      tctx.fillRect(0, 0, pw, ph);
     }
-    const data = tctx.getImageData(0, 0, tw, th);
-    applyLook(data.data, tw, th, look);
+    const data = tctx.getImageData(0, 0, pw, ph);
+    applyLook(data.data, pw, ph, look);
     tctx.putImageData(data, 0, 0);
-    ctx.drawImage(tile, padX + c * (tw + gap), padTop + r * (th + gap));
+    ctx.drawImage(tile, padX + c * (tw + gap), padTop + r * (th + gap), tw, th);
   }
   if (story) {
     ctx.fillStyle = "#2a2118";

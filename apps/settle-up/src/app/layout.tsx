@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { VisitCounter } from '@/components/Tracking';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><style>{'.rv{opacity:1!important;transform:none!important}'}</style></noscript>
         <a className="skip" href="#main">Skip to content</a>
         {children}
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}
         <VisitCounter />
       </body>
     </html>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { VisitCounter } from "@/components/Tracking";
 import "./globals.css";
 
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
         {children}
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}
         <VisitCounter />
       </body>
     </html>

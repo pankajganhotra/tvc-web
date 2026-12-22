@@ -21,7 +21,7 @@ export default function Page() {
       <h2>Stored on your device</h2>
       <p>The game saves one number, your highest score, in the app&apos;s private storage. It is never sent anywhere. Clear the app&apos;s storage or uninstall the game to delete it.</p>
       <h2>Network, ads and third parties</h2>
-      <p>The game works entirely offline and contains no advertising, analytics or crash-reporting code. Google Play handles downloads, updates and reviews under <a href="https://policies.google.com/privacy" rel="noopener">Google&apos;s Privacy Policy</a>. This website (not the game) counts anonymous page views with Vercel Web Analytics, without cookies; see below for the optional test signup.</p>
+      <p>The game works entirely offline and contains no advertising, analytics or crash-reporting code. Google Play handles downloads, updates and reviews under <a href="https://policies.google.com/privacy" rel="noopener">Google&apos;s Privacy Policy</a>. This website (not the game) counts anonymous page views and measures page speed with Vercel, without cookies; see below for the optional test signup.</p>
       <h2>Test signups on this website</h2>
       <p>If you join the Android test on this website, we keep the email you enter, the date and which button you used, only to send you the Google Play test invite and launch news for Kafila Run. It is stored in Google Firebase, never sold or shared, and is not linked to the game. To have it deleted, email us from that address.</p>
       <h2>Children</h2>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const f0 = Cormorant_Garamond({ weight:["600","700"],style:["normal","italic"], subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${f0.variable} ${f1.variable}`}>
-      <body>{children}<Analytics /></body>
+      <body>{children}{process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}</body>
     </html>
   );
 }

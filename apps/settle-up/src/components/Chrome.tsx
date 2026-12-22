@@ -14,12 +14,11 @@ export function Header() {
       <div className="wrap nav-in">
         <Logo />
         <nav aria-label="Primary" className="nav-links">
-          <Link href="/#features">Features</Link>
-          <Link href="/#how">How it works</Link>
-          <Link href="/privacy-policy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
+          <Link href="/#untangle">How it splits</Link>
+          <Link href="/#screens">Screens</Link>
+          <Link href="/#features">What it does</Link>
         </nav>
-        <AppLink className="btn btn-sm" href={APP_URL}>Open web app</AppLink>
+        <AppLink className="btn btn-sm" href={APP_URL}>Open the web app</AppLink>
       </div>
     </header>
   );
@@ -31,13 +30,13 @@ export function Footer() {
       <div className="wrap foot-in">
         <div>
           <Logo />
-          <p className="foot-tag">Less stress when sharing expenses with anyone.</p>
+          <p className="foot-tag">Shared expenses, worked out. Free on the web.</p>
         </div>
         <nav aria-label="Footer" className="foot-cols">
           <div>
             <h2 className="label">Product</h2>
-            <Link href="/#features">Features</Link>
-            <Link href="/#how">How it works</Link>
+            <Link href="/#untangle">How it splits</Link>
+            <Link href="/#features">What it does</Link>
             <AppLink href={APP_URL}>Open web app <Arrow size={14} /></AppLink>
           </div>
           <div>

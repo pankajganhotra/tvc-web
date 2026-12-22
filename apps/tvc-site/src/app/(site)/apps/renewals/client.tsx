@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Analytics } from "@vercel/analytics/next";
 
 const field = "mt-2 min-h-12 w-full rounded-xl border border-[var(--glass-line)] bg-surface px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
 
@@ -10,12 +9,12 @@ function utm() {
   return { utm_source: q.get("utm_source") ?? "", utm_medium: q.get("utm_medium") ?? "", utm_campaign: q.get("utm_campaign") ?? "" };
 }
 
-/** Records one anonymous visit (UTM only, no cookies) and mounts Vercel Web Analytics. */
+/** Records one anonymous visit (UTM only, no cookies). */
 export function VisitBeacon() {
   useEffect(() => {
     void fetch("/api/renewals/visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(utm()), keepalive: true });
   }, []);
-  return <Analytics />;
+  return null;
 }
 
 export function WaitlistForm() {

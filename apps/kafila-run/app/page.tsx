@@ -82,8 +82,8 @@ export default function Home() {
             <dl>
               <div><dt>Offline</dt><dd>Runs need no signal. Ads load only when you&apos;re online.</dd></div>
               <div><dt>Ads</dt><dd>A banner on the main menu, an occasional ad after a run, and an optional video if you want to continue a run.</dd></div>
-              <div><dt>No account</dt><dd>Open it and run. No sign-up and no in-app purchases.</dd></div>
-              <div><dt>Your data</dt><dd>Your best score stays on your phone. Ads are served by Google AdMob; the <a href="/privacy-policy">privacy policy</a> has the details.</dd></div>
+              <div><dt>No account</dt><dd>Open it and run. No sign-up and no in-app purchases. Google Play Games sign-in for the leaderboard is optional.</dd></div>
+              <div><dt>Your data</dt><dd>Your best score stays on your phone; if you sign in to Play Games, run distances go to Google&apos;s leaderboard. Ads are served by Google AdMob; the <a href="/privacy-policy">privacy policy</a> has the details.</dd></div>
             </dl>
           </div>
         </section>

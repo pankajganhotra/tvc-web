@@ -3,5 +3,19 @@
     "deploymentEnabled": {
       "main": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "shagun-lifafa.thevibecoder.co.in" }],
+      "destination": "https://lifafa.thevibecoder.co.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/((?!$)(?!api(?:/|$))(?!_next(?:/|$))(?!_vercel(?:/|$))(?!privacy-policy(?:/|$))(?!terms(?:/|$))(?!.*\\.[A-Za-z0-9]+$).+)",
+      "has": [{ "type": "host", "value": "lifafa.thevibecoder.co.in" }],
+      "destination": "https://app.lifafa.thevibecoder.co.in/$1",
+      "permanent": false
+    }
+  ]
 }

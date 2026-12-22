@@ -1,4 +1,4 @@
-# tvc-web
+# TVC web
 
 Every TVC website and web tool in one repo. Each folder in `apps/` is its own site with its own
 Vercel project, so a push to `main` deploys only the sites it changed, after their CI build passes.

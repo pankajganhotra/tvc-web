@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const TYPES = ["Mobile app", "Web product", "Audit / rescue", "Other"];
-const BUDGETS = ["Under $5k", "$5–15k", "$15k+", "Not sure"];
+const BUDGETS = ["Under $5k", "$5k to $15k", "$15k+", "Not sure"];
 const TIMELINES = ["As soon as possible", "Within 3 months", "Later this year", "Just exploring"];
 
 const PACKAGES: Record<string, string> = {

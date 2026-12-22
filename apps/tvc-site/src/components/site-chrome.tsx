@@ -12,12 +12,12 @@ export const button =
 export const textLink =
   "text-accent-text underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-ink";
 
-/** Section opener: mono eyebrow ("01 — Services"), the h2, optional lede. Rises in once. */
+/** Section opener: mono eyebrow ("01 Services"), the h2, optional lede. Rises in once. */
 export function SectionHead({ n, label, title, lede, id }: { n: string; label: string; title: string; lede?: string; id?: string }) {
   return (
     <div>
       <p className="eyebrow mono rise">
-        <b>{n}</b> — {label}
+        <b>{n}</b> {label}
       </p>
       <h2 id={id} className="rise mt-5 max-w-[22ch] text-head leading-[1] font-semibold tracking-[-0.04em]" data-step={1}>{title}</h2>
       {lede && <p className="rise mt-5 max-w-[52ch] text-muted" data-step={2}>{lede}</p>}
@@ -44,13 +44,13 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
           </Link>
         ))}
         <Link href="/#contact" className={`${button} btn-glow rounded-full px-5 text-small`}>
-          Start a project <span aria-hidden className="ml-2">→</span>
+          Start a project
         </Link>
         <details className="sm:hidden">
-          <summary className="flex min-h-12 min-w-12 px-4 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <summary className="flex min-h-12 min-w-12 px-4 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--glass-line)] text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
             Menu
           </summary>
-          <ul className="absolute inset-x-[var(--margin)] z-10 mt-2 sm:inset-x-auto rounded-[var(--radius-card)] bg-surface p-2 shadow-lg">
+          <ul className="absolute inset-x-[var(--margin)] z-10 mt-2 sm:inset-x-auto rounded-[var(--radius-card)] border border-[var(--glass-line)] bg-surface p-2 shadow-lg">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-12 items-center px-4 hover:text-accent-text">{l.label}</Link>
@@ -67,7 +67,7 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
 export function SiteFooter() {
   const { developer } = getShared();
   return (
-    <footer className="mt-[var(--section-gap)] border-t border-[var(--glass-line)] bg-[var(--glass)]">
+    <footer className="ink-block mt-[var(--section-gap)]">
       <div className={`${frame} grid gap-8 py-16 grid-cols-[minmax(0,1fr)] md:grid-cols-12`}>
         <div className="md:col-span-6">
           <Wordmark />

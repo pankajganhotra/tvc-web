@@ -67,7 +67,7 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
               width={180}
               height={320}
               loading={loading}
-              className="h-[112%] w-auto rounded-t-[18px] border border-white/10 object-cover object-top shadow-[0_24px_48px_-16px_rgb(0_0_0/0.7)] transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:-translate-y-[3%] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+              className="h-[112%] w-auto rounded-t-[18px] border border-white/10 object-cover object-top shadow-[var(--shadow-shot)] transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:-translate-y-[3%] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
             />
           ))}
         </div>

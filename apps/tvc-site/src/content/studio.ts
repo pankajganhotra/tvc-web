@@ -138,7 +138,7 @@ export const engagements = [
   {
     id: "sprint",
     name: "Sprint",
-    cadence: "1–3 weeks",
+    cadence: "1 to 3 weeks",
     bestFor: "A specific surface, audit or rescue.",
     includes: ["Daily async update", "One weekly call", "Written memo at close", "Code, infra or both"],
     starts: "from $4.5k",
@@ -146,8 +146,8 @@ export const engagements = [
   {
     id: "embed",
     name: "Embed",
-    cadence: "1–3 months",
-    bestFor: "A 0→1 product, or shipping a feature line.",
+    cadence: "1 to 3 months",
+    bestFor: "A new product from zero, or shipping a feature line.",
     includes: ["Full-stack ownership", "Architecture and implementation", "Pairing with your engineers", "On-call in an agreed window"],
     starts: "from $14k / month",
   },
@@ -156,7 +156,7 @@ export const engagements = [
     name: "Fractional lead",
     cadence: "Ongoing",
     bestFor: "Teams without a senior engineering anchor.",
-    includes: ["2–3 days a week", "Roadmap, hiring, code review", "Architecture decisions", "Technical voice with stakeholders"],
+    includes: ["2 or 3 days a week", "Roadmap, hiring, code review", "Architecture decisions", "Technical voice with stakeholders"],
     starts: "from $9k / month",
   },
 ];

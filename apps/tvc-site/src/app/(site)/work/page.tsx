@@ -49,6 +49,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <h1 className="text-[clamp(3rem,3rem+5vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]">Our work</h1>
       <p className="mt-6 max-w-[48ch] text-lead leading-[1.45] text-muted">Products, apps and templates we build and run, and sites we make for clients. Open any of them to see it working.</p>
 
+      <h2 className="sr-only">Projects</h2>
       <WorkGrid projects={getProjects()} tabs={GROUPS.map((g) => ({ id: g.id, label: g.label }))} initial={initial} />
 
       <section id="packages" className="mt-16 scroll-mt-6">

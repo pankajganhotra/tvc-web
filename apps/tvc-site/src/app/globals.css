@@ -36,6 +36,35 @@
   --pill-pos-bg: #16271c;
   --pill-neg-bg: #2c1a1b;
 
+  /* .site and .ink-block palettes (applied below) */
+  --site--bg: #f1f1ee;
+  --site--surface: #fafaf8;
+  --site--surface-2: #e5e4df;
+  --site--ink: #141310;
+  --site--muted: #55534d;
+  --site--faint: #6b6963;
+  --site--accent: #c22b2f;
+  --site--accent-ink: #ffffff;
+  --site--accent-text: #a3262a;
+  --site--glass: rgb(20 19 16 / 0.03);
+  --site--glass-line: rgb(20 19 16 / 0.13);
+  --site--line: rgb(20 19 16 / 0.13);
+  --site--line-hover: rgb(20 19 16 / 0.32);
+  --site--ok: #1e6b43;
+  --site--bad: #a3262a;
+  --site--pill-pos-bg: #dcebe1;
+  --site--pill-neg-bg: #f4dede;
+  --ink--bg: #141310;
+  --ink--surface: #1e1c18;
+  --ink--surface-2: #2a2722;
+  --ink--ink: #f1f1ee;
+  --ink--muted: #b8b4ac;
+  --ink--faint: #9c978f;
+  --ink--accent-text: #f0767b;
+  --ink--glass-line: rgb(255 255 255 / 0.14);
+  --ink--line-hover: rgb(255 255 255 / 0.3);
+  --shadow-shot: 0 18px 40px -20px rgb(20 19 16 / 0.45);
+
   /* type: five steps */
   --step-small: 1rem;
   --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
@@ -115,11 +144,13 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   color-scheme: dark;
 }
 
 body {
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-size: var(--step-body);
@@ -468,4 +499,114 @@ html:has(.live) body {
 /* /work: the glow behind phone screens and app icons in a project preview */
 .stage-phones {
   background: radial-gradient(120% 90% at 50% 115%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 65%), var(--surface-2);
+}
+
+/*
+ * .site: the public site (home, /work, /apps, policies). TVC's own brand, not the console's midnight:
+ * cool paper ground, near-black ink, the wordmark's red dot as the one accent. Space Grotesk display, Inter text.
+ * .ink-block flips a section to the brand's dark ground (#141310) with the same names.
+ * The console keeps .live above, unchanged.
+ */
+.site {
+  --bg: var(--site--bg);
+  --surface: var(--site--surface);
+  --surface-2: var(--site--surface-2);
+  --ink: var(--site--ink);
+  --muted: var(--site--muted);
+  --faint: var(--site--faint);
+  --accent: var(--site--accent);
+  --accent-ink: var(--site--accent-ink);
+  --accent-text: var(--site--accent-text);
+  --glass: var(--site--glass);
+  --glass-line: var(--site--glass-line);
+  --line: var(--site--line);
+  --line-hover: var(--site--line-hover);
+  --ok: var(--site--ok);
+  --bad: var(--site--bad);
+  --pill-pos-bg: var(--site--pill-pos-bg);
+  --pill-neg-bg: var(--site--pill-neg-bg);
+  --step-display: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);
+  --step-head: clamp(2.125rem, 1.5rem + 2.6vw, 4rem);
+  --step-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --step-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+  --step-small: 1rem;
+  --frame-max: 1280px;
+  --radius-card: 14px;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.6;
+}
+.site .ink-block {
+  --bg: var(--ink--bg);
+  --surface: var(--ink--surface);
+  --surface-2: var(--ink--surface-2);
+  --ink: var(--ink--ink);
+  --muted: var(--ink--muted);
+  --faint: var(--ink--faint);
+  --accent-text: var(--ink--accent-text);
+  --glass-line: var(--ink--glass-line);
+  --line-hover: var(--ink--line-hover);
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+}
+html:has(.site),
+html:has(.site) body {
+  background: var(--site--bg);
+  color-scheme: light;
+}
+.site h1,
+.site h2,
+.site h3,
+.site .font-display {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+.site ::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+.site :focus-visible {
+  outline-color: var(--accent-text);
+}
+.site .glass:hover {
+  border-color: var(--line-hover);
+}
+.site .stage-phones {
+  background: var(--surface-2);
+}
+.site .eyebrow::before {
+  background: var(--accent);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+/* Hero product index: the preview frame crossfades between real screens; rows mark the one shown. */
+.desk-shot {
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.desk-shot[data-on="false"] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+}
+.desk-row[aria-current="true"] .desk-bar {
+  transform: scaleX(1);
+}
+.desk-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-shot,
+  .desk-bar {
+    transition: none;
+  }
+  .desk-shot[data-on="false"] {
+    transform: none;
+  }
 }

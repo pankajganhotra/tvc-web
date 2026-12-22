@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
 import { SectionHead, button, chip, textLink } from "@/components/site-chrome";
-import { appMedia, appScreens } from "@/content/media";
+import { appAccent, appMedia, appScreens } from "@/content/media";
 import { appUrls, getApp, getReleases, isTesting, playStoreUrl, supportEmail, testPagePath } from "@/lib/registry";
 import { appStaticParams, loadApp } from "./shared";
 
@@ -51,8 +51,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const hasPhone = Boolean(heroShot || media?.kind === "video");
   const pill = `${chip} inline-flex items-center gap-2 text-muted`;
 
+  const accent = appAccent[app.slug];
+  const tint = accent ? ({ "--accent": accent, "--accent-text": accent } as React.CSSProperties) : undefined;
+
   return (
-    <>
+    <div style={tint}>
       <section className={hasPhone ? "grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-12 md:items-center" : ""}>
         <div className={`flex flex-col gap-8 ${hasPhone ? "md:col-span-7" : "md:flex-row md:items-center md:gap-12"}`}>
           {!hasPhone && <AppIcon app={app} size={160} />}
@@ -65,7 +68,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
             {app.tagline && <p className="rise mt-8 max-w-[34ch] text-lead leading-[1.45]">{app.tagline}</p>}
             {last && (
               <p className="mt-4 text-small text-muted">
-                Build {last.versionCode} · {dateFmt.format(new Date(last.at))}
+                Build {last.versionCode}, {dateFmt.format(new Date(last.at))}
               </p>
             )}
             <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" data-step={2}>
@@ -179,7 +182,6 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               <dd className="mt-1 text-lead">{dateFmt.format(new Date(last.at))}</dd>
             </div>
           </dl>
-          {last.notes && <p className="mt-6 max-w-[62ch] text-muted">{last.notes}</p>}
         </section>
       )}
 
@@ -215,6 +217,6 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           <li><a className={`${textLink} inline-block break-all py-2`} href={`mailto:${supportEmail()}`}>{supportEmail()}</a></li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }

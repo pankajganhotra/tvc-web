@@ -14,8 +14,34 @@ export const appMedia: Record<string, Media> = {
   brickblocker: { kind: "image", src: "/studio/bb-play.jpg", alt: "Brick Blocker gameplay: glossy bricks, the ball and the paddle" },
 };
 
-/** Gameplay screens per app. */
+/**
+ * Each app page takes its app's own colour for actions and links, so no two app pages share the studio red.
+ * Every value passes AA with white text and on the page ground (4.5:1 or better).
+ */
+export const appAccent: Record<string, string> = {
+  "settle-up": "#2f55d4",
+  hisaab: "#1f5e46",
+  lifafa: "#8c1d2a",
+  "kafila-run": "#a8460b",
+  platewise: "#1e6b43",
+  brickblocker: "#25347a",
+};
+
+/** Real app screens per app (from the store listings and test builds). */
 export const appScreens: Record<string, Screen[]> = {
+  "settle-up": [
+    { src: "/studio/su-groups.jpg", alt: "Settle Up Groups screen: Office lunch, Flat 402 and Goa trip with who owes whom", caption: "Groups and balances" },
+    { src: "/studio/su-friends.jpg", alt: "Settle Up Friends screen: each friend with what they owe you", caption: "Friends" },
+    { src: "/studio/su-activity.jpg", alt: "Settle Up Activity screen: expenses by date with who paid", caption: "Activity" },
+  ],
+  hisaab: [
+    { src: "/studio/hs-safe.jpg", alt: "Hisaab: income, fixed payments and savings give a safe-to-spend amount for today", caption: "Safe to spend today" },
+    { src: "/studio/hs-tight.jpg", alt: "Hisaab with a tighter month: a smaller allowance and daily amount", caption: "A tighter month" },
+  ],
+  lifafa: [
+    { src: "/studio/lf-share.jpg", alt: "Shagun Lifafa Share screen: the invite card with a QR code to send shagun", caption: "Share the invite" },
+    { src: "/studio/lf-wishlist.jpg", alt: "Shagun Lifafa Wishlist: what the couple is saving for, with progress", caption: "The wishlist" },
+  ],
   "kafila-run": [
     { src: "/studio/kr-hop.jpg", alt: "Kafila Run: the leader hops a striped barricade while the march follows", caption: "Hopping a barricade" },
     { src: "/studio/kr-barricades.jpg", alt: "Kafila Run: the march walks up a three-lane street towards barricades", caption: "Three lanes" },

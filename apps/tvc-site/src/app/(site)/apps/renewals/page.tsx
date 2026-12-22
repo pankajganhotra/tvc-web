@@ -18,7 +18,7 @@ function Phone({ label, children }: { label: string; children: React.ReactNode }
   return (
     <figure className="w-full max-w-[300px]">
       <div className="rounded-[2rem] border border-[var(--glass-line)] bg-surface p-4">{children}</div>
-      <figcaption className="mono mt-3 text-small text-muted">{label} · Concept, not the final app</figcaption>
+      <figcaption className="mono mt-3 text-small text-muted">{label}, concept, not the final app</figcaption>
     </figure>
   );
 }
@@ -27,7 +27,7 @@ export default function RenewalsPage() {
   return (
     <div className="pb-24">
       <VisitBeacon />
-      <p className="mono text-small text-accent-text">Concept · waitlist</p>
+      <p className="mono text-small text-accent-text">Concept, waitlist</p>
       <h1 className="mt-4 max-w-4xl text-[length:var(--step-head)] leading-[1.02]">See every renewal before it charges you.</h1>
       <p className="mt-6 max-w-2xl text-lead text-muted">
         No account, no bank link. Your list stays on your phone. ₹199 / $2.99 once, no subscription.

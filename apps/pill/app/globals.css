@@ -1,12 +1,14 @@
+/* Hallmark · checked: 2026-12-22 · genre: product-launch · shape: landing page
+ * floor: 0 FAIL · built: the project · redesign: full · v2.0.0 */
 /* Live pill: "Lock-screen daylight". Pale sky ground; the black pill (and the black buttons that echo it) are the only dark objects. */
 @import "tailwindcss";
 @import "tw-animate-css";
 
 :root{
-  --sky:#dfe8ef;--haze:#f2f6f9;--ink:#10151b;--slate:#46525e;--pill:#050608;--on-pill:#ffffff;--signal:#ff5a3c;
-  --line:#bccbd7;--line-soft:#d3dee7;--ok:#13663b;--err:#a4271b;--sel:#ffffff;
+  --sky:#dfe8ef;--haze:#f2f6f9;--ink:#10151b;--slate:#46525e;--pill:#050608;--on-pill:#f7fafc;--signal:#ff5a3c;
+  --line:#bccbd7;--line-soft:#d3dee7;--ok:#13663b;--err:#a4271b;--sel:#fbfdfe;
   --bezel:#10151b;--bezel-edge:#2a323b;--shadow-phone:rgba(16,21,27,.35);--shadow-pill:rgba(0,0,0,.35);--cam:#000;--cam-ring:rgba(127,127,127,.3);
-  --swatch-line:rgba(16,21,27,.2);--display:var(--font-display),var(--font-inter),system-ui,sans-serif;
+  --swatch-line:rgba(16,21,27,.2);--swatch-line-on:rgba(255,255,255,.4);--mask:#000;--display:var(--font-display),var(--font-inter),system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -36,7 +38,7 @@ h1{font-size:clamp(2.75rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-.035em
 .facts li{display:flex;align-items:center;gap:8px}
 .facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .hero-art{position:relative;display:flex;flex-direction:column;align-items:center}
-.hero-phone{height:440px;overflow:hidden;width:100%;display:flex;justify-content:center;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.hero-phone{height:440px;overflow:hidden;width:100%;display:flex;justify-content:center;-webkit-mask-image:linear-gradient(var(--mask) 75%,transparent);mask-image:linear-gradient(var(--mask) 75%,transparent)}
 .hero-phone .pp{width:400px;max-width:none;zoom:1.3;border-bottom:0;border-radius:52px 52px 0 0;flex:none}
 .hero-phone .pp-pill{margin:10px 14px 0}
 .hero-phone .pp-lock,.hero-phone .pp-home{display:none}
@@ -60,7 +62,7 @@ h1{font-size:clamp(2.75rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-.035em
 .chip span,.chip small{position:relative}
 .chip small{font-weight:500;font-size:.875rem;opacity:.85}
 .chip .sw{width:20px;height:20px;border-radius:50%;border:1px solid var(--swatch-line);flex:0 0 auto}
-.chip[data-state=active] .sw{border-color:rgba(255,255,255,.4)}
+.chip[data-state=active] .sw{border-color:var(--swatch-line-on)}
 .chip .nm{flex:1}
 .stage{display:flex;flex-direction:column;align-items:center;gap:20px}
 .stage .pp{width:min(360px,100%)}

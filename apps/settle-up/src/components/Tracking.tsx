@@ -4,7 +4,6 @@ import { useEffect, useState, type ComponentProps } from "react";
 const KEYS = ["utm_source", "utm_campaign", "ref"] as const;
 // Anonymous page-view counter (TVC-9): host, path, utm_source, utm_campaign, ref, referrer host, server time.
 // No cookies, no storage, no visitor id. Create-only Firestore `visits` collection; see platewise/scripts/visits.py.
-const KEY = "AIzaSyBaiySGA8QLRcZtjaZlp8EKVLg7jezffMw";
 const DB = "projects/tvc-platewise/databases/(default)/documents";
 
 /** Link to the web app that carries utm_source / utm_campaign / ref from the current visit. */
@@ -34,7 +33,7 @@ export function VisitCounter() {
     if (rh === h) rh = "";
     const c = (v: string | null) => ({ stringValue: (v || "").slice(0, 100) });
     const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, "0")).join("");
-    fetch(`https://firestore.googleapis.com/v1/${DB}:commit?key=${KEY}`, {
+    fetch(`https://firestore.googleapis.com/v1/${DB}:commit`, {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json" },

@@ -1,3 +1,5 @@
+/* Hallmark · checked: 2026-12-22 · genre: editorial-utility · shape: app screen
+ * floor: 0 FAIL · built: the project · redesign: full · v2.0.0 */
 /* Invoice: "Ledger desk". Paper on a warm grey desk, one ledger-green accent, figures in IBM Plex Mono. */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -53,7 +55,8 @@ input:hover,textarea:hover{border-color:var(--faint)}
 input:focus,textarea:focus{outline:0;border-color:var(--ledger);box-shadow:0 0 0 3px var(--ring)}
 input[type=number],input[type=date]{font-family:var(--mono)}
 .mt{margin-top:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3 .field:first-child{grid-column:1/-1}
 .grid3 .field{min-width:0}
 
 .items{display:flex;flex-direction:column}
@@ -66,7 +69,7 @@ input[type=number],input[type=date]{font-family:var(--mono)}
 .iconbtn{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:var(--graphite);border-radius:var(--r);cursor:pointer}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:hover:not(:disabled){background:var(--paper);color:var(--err)}
-.iconbtn:disabled{opacity:.35;cursor:default}
+.iconbtn:disabled{background:none;color:var(--rule);cursor:not-allowed}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r);background:var(--ledger);color:var(--paper);font:inherit;font-weight:600;cursor:pointer;transition:background-color .15s,transform .1s}
 .btn svg{width:18px;height:18px}

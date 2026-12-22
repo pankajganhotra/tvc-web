@@ -74,14 +74,14 @@ export default function Generator() {
           <Tabs value={tab} onValueChange={(v) => setTab(v as (typeof TABS)[number])}>
             <TabsList className="tabs" aria-label="Invoice sections">
               {TABS.map((t, n) => (
-                <TabsTrigger key={t} value={t} className="tab">
+                <TabsTrigger key={t} value={t} className="tab" aria-controls="invoice-pane">
                   {tab === t && <motion.span layoutId="tabmark" className="mark" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
                   <span><small>{n + 1}</small>{t}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
           </Tabs>
-          <motion.div key={tab} id={`pane-${tab}`} role="tabpanel" aria-label={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
+          <motion.div key={tab} id="invoice-pane" role="tabpanel" aria-label={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
             {tab === "Parties" && (<>
               <fieldset className="sect"><legend>From</legend>
                 {F("Your name or business", "fromName", "text", { autoComplete: "organization" })}

@@ -17,6 +17,7 @@ Vercel project, so a push to `main` deploys only the sites it changed, after the
 | [`pill`](apps/pill) | pill-site | [pill.thevibecoder.co.in](https://pill.thevibecoder.co.in) |
 | [`invoice`](apps/invoice) | invoice-site | [invoice.thevibecoder.co.in](https://invoice.thevibecoder.co.in) |
 | [`share-tools`](apps/share-tools) | tvc-share-tools | [share.thevibecoder.co.in](https://share.thevibecoder.co.in) |
+| [`hisaab`](apps/hisaab) | hisaab-site | [hisaab.thevibecoder.co.in](https://hisaab.thevibecoder.co.in) |
 
 ```sh
 pnpm install

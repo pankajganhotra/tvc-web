@@ -15,18 +15,23 @@ export default function Page() {
     mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <main>
-      <div className="top"><span className="brand"><i aria-hidden="true" />Invoice</span><a className="link" href="#wl">Pro waitlist</a></div>
+      <nav className="top" aria-label="Site">
+        <a className="brand" href="/"><i aria-hidden="true" />Invoice</a>
+        <a className="link" href="#wl">Pro waitlist</a>
+      </nav>
       <header className="hero">
-        <h1>Free invoice generator: no signup, PDF download</h1>
-        <p>Fill in the details, watch the invoice take shape, download the PDF. It all happens in your browser.</p>
+        <h1>Write the invoice. Download the PDF.</h1>
+        <p>A free invoice generator that works in your browser. No signup, no watermark, and nothing you type is uploaded.</p>
       </header>
       <Generator />
-      <Waitlist id="wl" />
-      <section className="faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">FAQ</h2>
-        <Accordion type="single" collapsible>{faq.map(([q, a]) => (<AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>))}</Accordion>
-      </section>
-      <footer><a href="/privacy">Privacy</a></footer>
+      <div className="lower">
+        <Waitlist id="wl" />
+        <section className="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">Questions</h2>
+          <Accordion type="single" collapsible>{faq.map(([q, a]) => (<AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>))}</Accordion>
+        </section>
+      </div>
+      <footer><span>Made by <a href="https://www.thevibecoder.co.in">TheVibeCoder</a></span><a href="/privacy">Privacy</a></footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </main>
   );

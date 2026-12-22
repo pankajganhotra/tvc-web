@@ -16,6 +16,7 @@ export async function buildPdf(inv: Invoice, logo: string | null) {
   const d = new jsPDF({ unit: "pt", format: "a4" });
   const W = 595, M = 48, R = W - M;
   let y = 56;
+  d.setFillColor(30, 91, 58); d.rect(0, 0, W, 6, "F"); // ledger-green top rule, as on the page
   d.setFont("helvetica", "bold"); d.setFontSize(26); d.text("INVOICE", R, y, { align: "right" });
   if (logo) { try { d.addImage(logo, M, 40, 90, 50, undefined, "FAST"); } catch {} }
   d.setFontSize(10); d.setFont("helvetica", "normal"); d.setTextColor(90);
@@ -57,8 +58,9 @@ export async function buildPdf(inv: Invoice, logo: string | null) {
   }
   y += 10;
   if (y > 720) { d.addPage(); y = 60; }
-  d.setFont("helvetica", "bold"); d.setFontSize(12);
-  d.text("Total", 380, y, { align: "right" });
+  d.setDrawColor(30, 91, 58); d.setLineWidth(1.5); d.line(320, y - 14, R, y - 14); d.setLineWidth(0.2);
+  d.setFont("helvetica", "bold"); d.setFontSize(12); d.setTextColor(30, 91, 58);
+  d.text("Total due", 380, y, { align: "right" });
   d.text(`${inv.currency} ${money(total(inv.items))}`, R - 6, y, { align: "right" });
   if (inv.notes.trim()) {
     y += 40; if (y > 740) { d.addPage(); y = 60; }

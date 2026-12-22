@@ -1,15 +1,16 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Barlow_Condensed, Barlow } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 
-const f0 = Barlow_Condensed({ weight:["600","700"], subsets: ["latin"], variable: "--font-cond", display: "swap" });
-const f1 = Barlow({ weight:["400","500"], subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Archivo condensed (wdth 75) for display, like the lettering on a race map; Inter for reading.
+const f0 = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-disp", display: "swap" });
+const f1 = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "OpenPace: every feature, zero subscription",
-  description: "Track, analyse and share your runs and rides. Free.",
+  title: "OpenPace: a free run and ride tracker, in development",
+  description: "OpenPace is a run and ride tracker in development for Android, with no subscription planned. Sketch a route, then join the waitlist.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

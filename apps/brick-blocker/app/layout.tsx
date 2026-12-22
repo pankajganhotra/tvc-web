@@ -1,20 +1,20 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Press_Start_2P, Space_Grotesk } from "next/font/google";
+import { Inter, Lilita_One } from "next/font/google";
 import "./globals.css";
 
-const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Lilita_One({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Brick Blocker - one-thumb brick breaker",
-  description: "Drag the paddle, bounce the ball, break every brick. A one-thumb brick breaker with no ads, no accounts and no purchases.",
+  description: "Drag the paddle, bounce the ball, break every brick. Play a round in your browser, then join the Google Play test. No ads, no accounts, no purchases.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${pixel.variable} ${grotesk.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>{children}{process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}</body>
     </html>
   );

@@ -9,9 +9,9 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio.thevibecoder.co.in"),
-  title: "Pankaj Ganhotra: full-stack engineer, founder of TheVibeCoder",
-  description: "Six years shipping web platforms, realtime systems and Android apps. A small robot walks you down the résumé.",
-  openGraph: { title: "Pankaj Ganhotra", description: "Full-stack engineer and founder of TheVibeCoder. Apps, web work and experience." },
+  title: "Pankaj Ganhotra: full stack engineer, founder of TheVibeCoder",
+  description: "Senior full stack engineer in New Delhi. Seven years of React, Next.js and NestJS products, and the TheVibeCoder studio. A small robot walks you down the résumé.",
+  openGraph: { title: "Pankaj Ganhotra", description: "Senior full stack engineer and founder of TheVibeCoder. Walk through the résumé with a guide." },
 };
 export const viewport: Viewport = { themeColor: "#F6F7F4", colorScheme: "light" };
 

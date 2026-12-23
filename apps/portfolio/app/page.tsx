@@ -26,8 +26,8 @@ export default function Home() {
         <Stop i={0} className="hello">
           <h1 id="hello-h">{person.name}</h1>
           <p className="lede">
-            {person.role}. {person.years} years shipping web platforms, realtime systems and Android apps. I run{" "}
-            <a href={person.studio.url}>{person.studio.name}</a>, an independent studio, and work remotely from India.
+            {person.role} in {person.location}. {person.years} years with React, Next.js, Node.js, NestJS and TypeScript, shipping real-time and data-heavy products in healthcare and analytics. I also run{" "}
+            <a href={person.studio.url}>{person.studio.name}</a>, my own studio.
           </p>
           <dl className="facts">
             <div><dt>Own apps</dt><dd>{apps.length}</dd></div>
@@ -36,7 +36,7 @@ export default function Home() {
           </dl>
           <p className="actions">
             <a className="btn" href="#apps">Start the walk</a>
-            <a className="link" href={`mailto:${person.email}?subject=Hello%20Pankaj`}>{person.email}</a>
+            <a className="link" href={person.linkedin} {...ext}>LinkedIn</a>
           </p>
         </Stop>
 
@@ -61,7 +61,7 @@ export default function Home() {
 
         <Stop i={2}>
           <h2 id="web-h">Web work</h2>
-          <p className="intro">Live sites and tools. Some for clients, some for TVC itself.</p>
+          <p className="intro">Live sites and tools from the studio. Some for clients, some for TVC itself.</p>
           <ul className="shots">
             {web.map((w, n) => (
               <li key={w.name}>
@@ -81,12 +81,12 @@ export default function Home() {
           <h2 id="experience-h">Experience</h2>
           <ol className="timeline">
             {experience.map((e) => (
-              <li key={e.title}>
+              <li key={e.years}>
                 <p className="yrs">{e.years}</p>
                 <div>
-                  <h3>{e.title} <span className="sector">{e.sector}</span></h3>
-                  <p>{e.outcome}</p>
-                  <p className="tags">{e.stack.join(", ")}</p>
+                  <h3>{e.title}</h3>
+                  <p className="sector">{e.place}</p>
+                  {e.points.length > 0 && <ul className="points">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>}
                 </div>
               </li>
             ))}
@@ -107,10 +107,11 @@ export default function Home() {
 
         <Stop i={5} className="contact">
           <h2 id="contact-h">Have something to build?</h2>
-          <p className="intro">Tell me what it is and when you need it. I reply within two working days.</p>
+          <p className="intro">Tell me what it is and when you need it.</p>
           <p className="actions">
-            <a className="btn" href={`mailto:${person.email}?subject=Project%20for%20Pankaj`}>Email {person.email}</a>
-            <a className="link" href={person.studio.url}>Visit {person.studio.name}</a>
+            <a className="btn" href={`mailto:${person.email}`}>Email me</a>
+            <a className="link" href={person.linkedin} {...ext}>LinkedIn</a>
+            <a className="link" href={person.github} {...ext}>GitHub</a>
           </p>
         </Stop>
 

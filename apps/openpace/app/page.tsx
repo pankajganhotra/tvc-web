@@ -1,48 +1,85 @@
-import Effects from "./effects";
 import Signup from "./signup";
+import Sketcher from "./sketcher";
+
+const PLAN = [
+  { f: "GPS tracking for runs and rides", d: "Live pace, distance, time and elevation." },
+  { f: "Heart rate", d: "From a Bluetooth chest strap." },
+  { f: "Routes", d: "Plan a line on the map and follow it." },
+  { f: "Stats and history", d: "Every run and ride, kilometre by kilometre." },
+  { f: "Privacy zones", d: "Hide where you start and finish." },
+];
 
 export default function Home() {
   return (
     <>
+      <header>
+        <div className="wrap">
+          <a className="logo disp" href="/">OpenPace</a>
+          <nav aria-label="Main"><a href="#plan">What&apos;s planned</a><a href="#join">Join the list</a></nav>
+        </div>
+      </header>
+      <main>
+        <section className="hero">
+          <div className="wrap">
+            <div className="pitch">
+              <p className="status"><span className="chip">In development</span> Android. Not on Google Play yet.</p>
+              <h1 className="disp">Track every run and ride. Pay nothing.</h1>
+              <p className="lead">OpenPace is a run and ride tracker we&apos;re building for Android. The features other apps keep behind a subscription are planned free. Join the list and we&apos;ll email you when the test opens.</p>
+              <div className="ctas">
+                <a className="btn go" href="#join">Join the waitlist</a>
+                <a className="btn line" href="#sketch">Sketch a route</a>
+              </div>
+            </div>
+            <figure className="mapcard" id="sketch">
+              <Sketcher />
+              <figcaption>Tap the map to plot a route. The map is made up; the maths is real.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-<header><div className="wrap"><a className="logo disp" href="/">Open<b>Pace</b></a><nav><a href="#free">Free features</a><a href="#routes">Routes</a><a href="#privacy">Privacy</a><a href="#join">Join the test</a></nav></div></header>
-<main>
-<div className="hero"><div className="wrap">
-<div><h1 className="disp">Every feature.<br /><span>Zero subscription.</span></h1>
-<p className="sub">Track, analyse and share your runs and rides. Free.</p>
-<a className="soon" href="#join">Join the Android test</a>
-<p className="small">Not yet listed on Google Play. Testers get it first.</p></div>
-<div className="phone"><span className="tag disp num">No. 001</span><div className="screen">
-<svg viewBox="0 0 260 200" aria-label="Sample route map"><path d="M0 150 L260 120 M0 60 L260 90 M70 0 L90 200 M180 0 L160 200" stroke="#33373f" strokeWidth="8" fill="none"/>
-<path className="route" pathLength="1" d="M30 160 C50 110 70 130 90 90 S140 40 170 80 S210 130 230 50"/></svg>
-<div className="live num"><div><small>Pace</small><b>5:12</b></div><div><small>Distance</small><b data-n="8.4" data-d="1">8.4</b></div><div><small>Elevation</small><b>112 m</b></div><div><small>Heart rate</small><b>151</b></div></div>
-</div></div></div></div>
-<div className="strip" aria-hidden="true"><div className="track">
-<span>Pace</span><span>Distance</span><span>Elevation</span><span>Heart rate</span><span>Routes</span><span>Stats</span><span>Pace</span><span>Distance</span><span>Elevation</span><span>Heart rate</span><span>Routes</span><span>Stats</span>
-<span>Pace</span><span>Distance</span><span>Elevation</span><span>Heart rate</span><span>Routes</span><span>Stats</span><span>Pace</span><span>Distance</span><span>Elevation</span><span>Heart rate</span><span>Routes</span><span>Stats</span></div></div>
-<div className="wrap bibs num">
-<div className="bib"><small>Pace</small><b className="disp">min/km</b></div>
-<div className="bib"><small>Distance</small><b className="disp">km</b></div>
-<div className="bib"><small>Elevation</small><b className="disp">m</b></div>
-<div className="bib"><small>Heart rate</small><b className="disp">bpm</b></div></div>
-<section id="free"><div className="wrap"><h2 className="disp">What others charge for, free</h2>
-<table><thead><tr><th>Feature</th><th>OpenPace</th></tr></thead><tbody>
-<tr><td>Run and ride tracking</td><td className="yes">&#10003; Free</td></tr>
-<tr><td>Routes</td><td className="yes">&#10003; Free</td></tr>
-<tr><td>Stats and analysis</td><td className="yes">&#10003; Free</td></tr>
-<tr><td>Subscription</td><td className="yes">&#10003; None</td></tr>
-</tbody></table>
-<p className="small">The list grows only as features ship; anything unfinished will be marked "soon".</p></div></section>
-<section id="routes" className="dark"><div className="wrap">
-<div><h2 className="disp">Your route, <span className="pr">your line</span></h2><p>Plan and follow routes, then look back at every kilometre of the run or ride you tracked.</p></div>
-<svg viewBox="0 0 600 340" aria-label="Sample GPS line"><path className="route" pathLength="1" style={{"stroke": "#2F6BFF"}} d="M40 280 C100 200 140 260 200 170 S300 60 380 150 S500 250 560 60"/></svg></div></section>
-<section id="privacy"><div className="wrap"><div className="callout"><h2 className="disp">Privacy zones</h2><p>Hide where you start and finish, so home stays home.</p></div></div></section>
-<section className="cta" id="join"><div className="wrap"><h2 className="disp">Run free.<br />Ride free.</h2><p className="cta-sub">Join the Android test. We email you the Google Play invite when testing opens.</p><Signup source="cta" button="Join the test" done="You're in. Watch your inbox for the Google Play test invite." hint="Use the Google account on your Android phone. Invite and launch news only." btnClass="soon" /></div></section>
-</main>
-<footer><div className="wrap"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a>&copy; OpenPace</div></footer>
+        <section id="plan" aria-labelledby="plan-h">
+          <div className="wrap split">
+            <div>
+              <h2 id="plan-h" className="disp">What&apos;s planned for the first test</h2>
+              <p className="note">Nothing below is finished yet. Each line changes to &ldquo;Ready&rdquo; only when it ships to testers.</p>
+            </div>
+            <table>
+              <caption className="sr">Planned OpenPace features and their status</caption>
+              <thead><tr><th scope="col">Feature</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                {PLAN.map((p) => (
+                  <tr key={p.f}><td><b>{p.f}</b><span>{p.d}</span></td><td><span className="chip">Planned</span></td></tr>
+                ))}
+                <tr className="price"><td><b>Subscription</b><span>The plan: no subscription and no paywalled features.</span></td><td><span className="chip solid">None</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
+        <section className="zone-s" aria-labelledby="zone-h">
+          <div className="wrap split">
+            <svg viewBox="0 0 320 200" aria-hidden="true" className="zonefig">
+              <defs><pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" className="zhatch" /></pattern></defs>
+              <path className="course" d="M60 150 C110 120 120 60 180 70 S260 140 280 60" />
+              <circle cx="60" cy="150" r="40" className="zone" fill="url(#h2)" />
+              <circle cx="60" cy="150" r="6" className="home" />
+            </svg>
+            <div>
+              <h2 id="zone-h" className="disp">Home stays home</h2>
+              <p>A privacy zone trims the first and last stretch of every shared route, so nobody can trace a run back to your door. Try it on the map above: the hatched circles cover 200 m.</p>
+            </div>
+          </div>
+        </section>
 
-      <Effects />
+        <section className="join" id="join" aria-labelledby="join-h">
+          <div className="wrap">
+            <h2 id="join-h" className="disp">Be first on the start line</h2>
+            <p>Leave your email. We&apos;ll send the Google Play test invite when testing opens, and launch news. Nothing else.</p>
+            <Signup source="join" button="Join the waitlist" done="You're on the list. Watch your inbox for the Google Play test invite." hint="Use the Google account on your Android phone." btnClass="btn go" />
+          </div>
+        </section>
+      </main>
+      <footer><div className="wrap"><span>OpenPace, made by TVC - TheVibeCoder.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
     </>
   );
 }

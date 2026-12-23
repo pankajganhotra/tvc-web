@@ -1,97 +1,106 @@
-import Image from "next/image";
 import Link from "next/link";
-import HeroCanvas from "../components/HeroCanvas";
-import s from "./page.module.css";
+import Game from "../components/Game";
 
 const PLAY =
   "https://play.google.com/apps/test/RQ9O55epIbI/ahAO29uNTwnTWNLpYxxgIxZ6GewoKjKV_5E9Fpi54sJP_qhKf4IUF4Tf7SgRu9h_RusLJyzDLCTbgoKHm-_5H7TzZ1";
 
-const steps = [
-  { n: "01", t: "Drag", d: "Slide a finger anywhere on the screen to move the paddle. Your thumb never covers the action." },
-  { n: "02", t: "Launch", d: "Tap to launch the ball. Where it hits the paddle sets its angle, so aim your shots." },
-  { n: "03", t: "Smash", d: "Break every brick to clear the wall. Each level is a little faster than the last." },
-];
-
-const gallery = [
-  { t: "Glossy bricks", d: "Colourful bricks that go down in one hit, with sparks.", c: ["#22E6F2", "#FF3DA8", "#FFD23F"] },
-  { t: "Armoured bricks", d: "Grey bricks take two hits. Plan your angles.", c: ["#6b6894", "#6b6894", "#6b6894"] },
-  { t: "Six layouts", d: "Hand-made walls that get harder each time round.", c: ["#FF3DA8", "#22E6F2", "#FF3DA8"] },
-  { t: "Retro sound", d: "Crunchy effects and 8-bit jingles.", c: ["#FFD23F", "#FFD23F", "#22E6F2"] },
-  { t: "Three lives", d: "Three lives per run. Your best score is saved on your phone.", c: ["#FF3DA8", "#FF3DA8", "#FF3DA8"] },
-];
-
 export default function Home() {
   return (
     <>
-      <header className={s.nav}>
-        <a href="#top" className={s.brand}>
-          <Image src="/icon.png" alt="" width={36} height={36} />
-          BRICK BLOCKER
-        </a>
-        <nav aria-label="Main">
-          <ul className={s.navLinks}>
-            <li><a href="#how">How to play</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#play">Get it</a></li>
-          </ul>
+      <header className="cabinet">
+        <nav className="nav wrap" aria-label="Main">
+          <a className="brand" href="#top"><img src="/icon.png" alt="" width="40" height="40" />Brick Blocker</a>
+          <div>
+            <a href="#how">How to play</a>
+            <a href="#get">Get it</a>
+          </div>
         </nav>
-      </header>
-      <main id="top">
-        <section className={s.hero}>
-          <HeroCanvas />
-          <div className={s.heroInner}>
-            <h1>Drag. Launch. <span>Smash.</span></h1>
-            <p className={s.lead}>A classic brick breaker made for one thumb. No ads, no accounts, no in-app purchases, and it works fully offline.</p>
-            <div className={s.ctas}>
-              <a className={s.btn} href={PLAY} target="_blank" rel="noopener noreferrer">Join Google Play test</a>
+        <div className="wrap heroin" id="top">
+          <div className="pitch">
+            <p className="kicker">Android game, in closed testing on Google Play</p>
+            <h1>Break every brick with one thumb.</h1>
+            <p className="lead">A classic brick breaker made for one thumb. Slide the paddle, aim off its edges and clear the wall. The round on this page plays by the same rules as the app.</p>
+            <div className="ctas">
+              <a className="btn go" href={PLAY} target="_blank" rel="noopener noreferrer">Join the Google Play test</a>
+              <a className="btn ghost" href="#play">Play a round here</a>
             </div>
-            <p className={s.note}>Brick Blocker is in closed testing on Google Play for Android. Open the link on your phone to join.</p>
+            <p className="small">Open the test link on your Android phone, accept, then install from Google Play.</p>
+          </div>
+          <div className="play" id="play">
+            <Game />
+            <p className="cap">Browser version. The app adds sound, sparks, haptics and six hand-made walls.</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="manual" id="how" aria-labelledby="how-h">
+          <div className="wrap">
+            <h2 id="how-h">How to play</h2>
+            <ol className="steps">
+              <li>
+                <span className="n" aria-hidden="true">1</span>
+                <h3>Drag anywhere</h3>
+                <p>Slide a finger anywhere on the screen and the paddle follows. Your thumb never covers the ball.</p>
+              </li>
+              <li className="wide">
+                <span className="n" aria-hidden="true">2</span>
+                <h3>Tap to launch, then aim</h3>
+                <p>Where the ball meets the paddle sets its angle. Catch it near an edge to send it sideways into the gaps.</p>
+                <svg viewBox="0 0 320 120" aria-hidden="true" className="angles">
+                  <path className="ray" d="M160 96 L60 12" /><path className="ray" d="M160 96 L160 8" /><path className="ray" d="M160 96 L260 12" />
+                  <rect className="pad" x="100" y="100" width="120" height="12" rx="6" />
+                  <circle className="dot" cx="112" cy="94" r="6" /><circle className="dot" cx="160" cy="94" r="6" /><circle className="dot" cx="208" cy="94" r="6" />
+                </svg>
+              </li>
+              <li>
+                <span className="n" aria-hidden="true">3</span>
+                <h3>Clear the wall</h3>
+                <p>Break every brick to reach the next level. Each one is a little faster than the last.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
-        <section id="how" className={s.section} aria-labelledby="how-h">
-          <h2 id="how-h">HOW TO PLAY</h2>
-          <p className={s.sub}>Three moves. That is the whole game.</p>
-          <ol className={s.grid}>
-            {steps.map((x) => (
-              <li key={x.n} className={s.tile}>
-                <span className={s.num} aria-hidden="true">{x.n}</span>
-                <h3>{x.t}</h3>
-                <p>{x.d}</p>
-              </li>
-            ))}
-          </ol>
+        <section className="bricks" aria-labelledby="bricks-h">
+          <div className="wrap">
+            <h2 id="bricks-h">Know your bricks</h2>
+            <div className="legend">
+              <div className="row">
+                <span className="b r" /><span className="b y" /><span className="b g" /><span className="b u" />
+                <p><b>Glossy bricks</b> go down in one hit.</p>
+              </div>
+              <div className="row">
+                <span className="b a" /><span className="b a cracked" />
+                <p><b>Armoured bricks</b> take two. Plan your angles.</p>
+              </div>
+            </div>
+            <ul className="facts">
+              <li><b>Six layouts</b> Hand-made walls that get harder each time round.</li>
+              <li><b>Three lives</b> A run lasts three lives, and your best score is saved on your phone.</li>
+              <li><b>Retro sound</b> Crunchy effects and 8-bit jingles by Kenney.</li>
+            </ul>
+          </div>
         </section>
 
-        <section id="features" className={s.section} aria-labelledby="f-h" style={{ paddingTop: 0 }}>
-          <h2 id="f-h">WHY YOU&apos;LL KEEP PLAYING</h2>
-          <p className={s.sub}>Small, fast and polished.</p>
-          <ul className={s.gallery}>
-            {gallery.map((g) => (
-              <li key={g.t} className={s.card}>
-                <div className={s.swatch} aria-hidden="true">{g.c.map((c, i) => <i key={i} style={{ background: c }} />)}</div>
-                <h3>{g.t}</h3>
-                <p>{g.d}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="play" className={s.band} aria-labelledby="p-h">
-          <h2 id="p-h">BEAT YOUR HIGH SCORE</h2>
-          <ul className={s.facts}>
-            <li>No ads</li><li>No accounts</li><li>No purchases</li><li>Offline</li>
-          </ul>
-          <p>Brick Blocker is available to testers on Android through Google Play closed testing.</p>
-          <a className={s.btn} href={PLAY} target="_blank" rel="noopener noreferrer">Join Google Play test</a>
+        <section className="get" id="get" aria-labelledby="get-h">
+          <div className="wrap">
+            <h2 id="get-h">Beat your best on your phone</h2>
+            <p className="plain">No ads. No accounts. No purchases. Works offline and collects no personal data.</p>
+            <a className="btn go" href={PLAY} target="_blank" rel="noopener noreferrer">Join the Google Play test</a>
+            <p className="small">Android only, through Google Play closed testing.</p>
+          </div>
         </section>
       </main>
-      <footer className={s.footer}>
-        <nav aria-label="Legal">
-          <Link href="/privacy-policy">Privacy policy</Link>
-          <Link href="/terms">Terms</Link>
-        </nav>
-        <p>Made by TVC - TheVibeCoder. Art and sound effects by <a href="https://kenney.nl">Kenney</a> (CC0).</p>
+
+      <footer className="foot">
+        <div className="wrap">
+          <p>Made by TVC - TheVibeCoder. Art and sound effects by <a href="https://kenney.nl">Kenney</a> (CC0).</p>
+          <nav aria-label="Legal">
+            <Link href="/privacy-policy">Privacy policy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
+        </div>
       </footer>
     </>
   );

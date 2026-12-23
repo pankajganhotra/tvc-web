@@ -1,6 +1,8 @@
-# kyc-track-site
+# kyc-track
 
-Live at https://kyc-track.thevibecoder.co.in
-Static homepage for KYC Track. Deploys from CI when this folder changes.
+Live at https://kyc-track.thevibecoder.co.in. Next.js landing page, privacy policy and terms for KYC Track (Android app, in development). Deploys from CI when this folder changes.
 
-Plain HTML/CSS/JS, no build. IBM Plex Sans + Mono via Google Fonts. The status board is an illustrative mock with sample data, not a real app screen. Google Play button is "Coming soon" until the app is listed. Copy says "track", never "verify".
+- `pnpm --filter kyc-track dev` (port 3108).
+- The register in the hero is a design preview with sample clients and a sample date, built from the TVC-78 app spec (statuses, Needs action / Done). It is not an app screenshot.
+- Copy says "track", never "verify": the app records your own checks, it does not verify identity.
+- Early access is a mailto to support@thevibecoder.co.in until the app is on Google Play.

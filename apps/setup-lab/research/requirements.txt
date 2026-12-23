@@ -1,0 +1,4 @@
+# Offline only. backtesting.py is AGPL-3.0: we publish its OUTPUT numbers, never its code.
+yfinance
+backtesting
+pandas

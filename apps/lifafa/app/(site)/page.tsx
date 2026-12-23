@@ -4,7 +4,7 @@ import { DESIGNS, GuestMock, Invite } from "./invite";
 import Waitlist from "./waitlist";
 
 const APP = "https://app.lifafa.thevibecoder.co.in";
-const DEMO = "https://www.thevibecoder.co.in/lifafa/DEM0WED01";
+const DEMO = "/DEM0WED01";
 
 const Today = () => <span className="st on">Works today</span>;
 const Soon = () => <span className="st">Coming</span>;

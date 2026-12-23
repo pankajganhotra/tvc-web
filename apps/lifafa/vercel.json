@@ -3,5 +3,18 @@
     "deploymentEnabled": {
       "main": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shagun-lifafa.thevibecoder.co.in"
+        }
+      ],
+      "destination": "https://lifafa.thevibecoder.co.in/:path*",
+      "permanent": false
+    }
+  ]
 }

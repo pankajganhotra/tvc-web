@@ -1,12 +1,7 @@
 {
   "git": {
-    "deploymentEnabled": false
-  },
-  "redirects": [
-    {
-      "source": "/((?!$)(?!privacy-policy(?:/|$))(?!terms(?:/|$))(?!.*\\.[A-Za-z0-9]+$).+)",
-      "destination": "https://app.platewise.thevibecoder.co.in/$1",
-      "permanent": false
+    "deploymentEnabled": {
+      "main": false
     }
-  ]
+  }
 }

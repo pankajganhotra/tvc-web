@@ -1,6 +1,6 @@
 # Builds only the apps a change touches (pnpm "...[ref]" = changed apps and their dependents).
 # On main, an app whose build passes is then deployed to its own Vercel project. Git deploys are off in
-# vercel.json: Vercel would create a record for every project on each push (Hobby cap: 100 a day).
+# vercel.json (main only): PRs get Vercel Git previews (Pro, owner 2026-12-23); CI owns production so each push deploys once.
 name: CI
 on:
   pull_request:

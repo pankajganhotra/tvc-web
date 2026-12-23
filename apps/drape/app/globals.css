@@ -84,6 +84,7 @@ a { color: inherit; }
 .steps li:first-child { border-top: 0; padding-top: 0; }
 .snap { margin: 0 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
 .snap img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+.snap figcaption { grid-column: 1 / -1; font-size: 16px; color: var(--muted); }
 .snap img + img { object-fit: contain; padding: 12px; background: var(--sheet); }
 .n { font: 400 28px/1 var(--disp); color: var(--chalk); }
 .steps h3 { font-size: 30px; margin-top: 8px; }

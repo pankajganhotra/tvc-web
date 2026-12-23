@@ -31,8 +31,9 @@ export default function Home() {
             <ol className="steps">
               <li>
                 <figure className="snap">
-                  <Image src="/wardrobe/kurta-snap.webp" alt="A kurta photographed flat on a grey floor" width={560} height={700} sizes="(max-width: 700px) 44vw, 260px" />
+                  <Image src="/wardrobe/kurta-snap.webp" alt="A generated photo of a kurta laid flat on a grey floor" width={560} height={700} sizes="(max-width: 700px) 44vw, 260px" />
                   <Image src="/wardrobe/kurta.webp" alt="The same kurta cut out from the background" width={480} height={490} sizes="(max-width: 700px) 44vw, 260px" />
+                  <figcaption>Sample photo made with an image model, cut out with rembg</figcaption>
                 </figure>
                 <span className="n">01</span>
                 <h3>Snap</h3>

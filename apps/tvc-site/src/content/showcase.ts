@@ -6,6 +6,8 @@ export const showcase: Record<string, { featured?: boolean; cover?: string; scre
   lifafa: { screenshots: ["/studio/lf-wishlist.jpg", "/studio/lf-share.jpg"] },
   brickblocker: { screenshots: ["/studio/bb-menu.jpg", "/studio/bb-play.jpg"] },
   "kafila-run": { screenshots: ["/studio/kr-hop.jpg", "/studio/kr-barricades.jpg", "/studio/kr-officer.jpg"] },
+  "crumble-cup": { screenshots: ["/studio/cc-play.jpg", "/studio/cc-mithai.jpg", "/studio/cc-shop.jpg"] },
+  pill: { cover: "/projects/live-pill.webp" },
   "settle-up": { screenshots: ["/studio/su-groups.jpg", "/studio/su-friends.jpg", "/studio/su-activity.jpg"] },
   hisaab: { screenshots: ["/studio/hs-safe.jpg", "/studio/hs-tight.jpg"] },
   drape: { cover: "/projects/drape.webp" },

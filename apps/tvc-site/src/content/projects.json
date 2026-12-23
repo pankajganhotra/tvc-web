@@ -103,26 +103,6 @@
     "icon": "/projects/icons/throwback-collage.png"
   },
   {
-    "slug": "live-pill",
-    "name": "Live Pill",
-    "tagline": "Live notch widgets for Android: scores, UPI and train status.",
-    "status": "development",
-    "group": "app",
-    "category": "Android",
-    "featured": false,
-    "cover": "/projects/live-pill.webp",
-    "screenshots": [],
-    "url": "https://pill.thevibecoder.co.in",
-    "cta": "Join the waitlist",
-    "description": [
-      "A small live pill around your phone's camera cut-out that shows cricket scores, UPI payments, train status and festival themes.",
-      "Free with four themes. Pro is a one-time ₹199, with no subscription and no ads."
-    ],
-    "updatedAt": "2026-12-17",
-    "order": 60,
-    "icon": "/projects/icons/live-pill.png"
-  },
-  {
     "slug": "ecommerce-template",
     "name": "E-commerce store",
     "tagline": "A store whose product assembles from points of light, with checkout and admin.",

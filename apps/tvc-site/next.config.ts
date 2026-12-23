@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     // The app list moved to the portfolio. /apps/<slug>/* (policy pages Play links to) is untouched.
     return [
       { source: "/apps", destination: "/work", permanent: true },
+      { source: "/work/live-pill", destination: "/work/pill", permanent: true },
       // Shagun links already sent to guests, and the ones the app still makes. Never remove.
       { source: "/lifafa/:path*", destination: "https://lifafa.thevibecoder.co.in/:path*", permanent: false },
     ];

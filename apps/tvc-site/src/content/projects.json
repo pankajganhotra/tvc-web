@@ -52,10 +52,10 @@
     "status": "open",
     "group": "product",
     "category": "Web app",
-    "featured": false,
+    "featured": true,
     "cover": "/projects/lifafa-invites.webp",
     "screenshots": [],
-    "url": "https://shagun-lifafa.thevibecoder.co.in",
+    "url": "https://lifafa.thevibecoder.co.in",
     "cta": "Open Lifafa Invites",
     "description": [
       "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send shagun by UPI straight to you."
@@ -71,7 +71,7 @@
     "status": "production",
     "group": "product",
     "category": "Web tool",
-    "featured": false,
+    "featured": true,
     "cover": "/projects/invoice-generator.webp",
     "screenshots": [],
     "url": "https://invoice.thevibecoder.co.in",

@@ -3,8 +3,8 @@
 // Status, name, tagline and links come from the registry, never from here. Apps not listed get an icon tile.
 export const showcase: Record<string, { featured?: boolean; cover?: string; screenshots?: string[] }> = {
   platewise: { featured: true, screenshots: ["/studio/pw-today.jpg", "/studio/pw-log.jpg", "/studio/pw-progress.jpg"] },
-  lifafa: { featured: true, screenshots: ["/studio/lf-wishlist.jpg", "/studio/lf-share.jpg"] },
-  brickblocker: { featured: true, screenshots: ["/studio/bb-menu.jpg", "/studio/bb-play.jpg"] },
+  lifafa: { screenshots: ["/studio/lf-wishlist.jpg", "/studio/lf-share.jpg"] },
+  brickblocker: { screenshots: ["/studio/bb-menu.jpg", "/studio/bb-play.jpg"] },
   "kafila-run": { screenshots: ["/studio/kr-hop.jpg", "/studio/kr-barricades.jpg", "/studio/kr-officer.jpg"] },
   "settle-up": { screenshots: ["/studio/su-groups.jpg", "/studio/su-friends.jpg", "/studio/su-activity.jpg"] },
   hisaab: { screenshots: ["/studio/hs-safe.jpg", "/studio/hs-tight.jpg"] },

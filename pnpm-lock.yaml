@@ -164,6 +164,9 @@ importers:
 
   apps/kafila-run:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^1.5.0
         version: 1.6.1(next@16.5.1(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -579,6 +582,21 @@ importers:
       typescript:
         specifier: ^5
         version: 5.9.3
+
+  packages/seo:
+    devDependencies:
+      '@types/node':
+        specifier: ^22
+        version: 22.20.8
+      '@types/react':
+        specifier: ^19
+        version: 19.3.4
+      next:
+        specifier: 16.5.1
+        version: 16.5.1(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
 
 packages:
 

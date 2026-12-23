@@ -223,5 +223,30 @@
     "updatedAt": "2026-12-17",
     "order": 2,
     "icon": "/projects/icons/perfect-homes.png"
+  },
+  {
+    "slug": "analytics-template",
+    "name": "Analytics dashboard",
+    "tagline": "One swarm of points becomes every chart.",
+    "status": "production",
+    "group": "template",
+    "category": "Template",
+    "featured": false,
+    "cover": "/templates/analytics-desktop.webp",
+    "screenshots": [
+      "/templates/analytics-globe.webp",
+      "/templates/analytics-table.webp",
+      "/templates/analytics-phone.webp"
+    ],
+    "url": "https://tvc-tpl-analytics.vercel.app",
+    "cta": "Open the live demo",
+    "description": [
+      "Every point is one sample visit. The same points form the headline number, a globe, a source-to-outcome flow, a timeline and an hour-of-week heat map, so no chart is ever swapped, it re-forms. Filters sweep points away.",
+      "Date range with comparison, segment filters in the URL, sortable table with CSV export, saved views and your own CSV upload. Rebrands from one config file."
+    ],
+    "note": "Template demo with sample data. No real traffic is measured.",
+    "updatedAt": "2026-12-23",
+    "order": 4,
+    "icon": "/projects/icons/analytics-template.svg"
   }
 ]

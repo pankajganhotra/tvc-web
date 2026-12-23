@@ -13,6 +13,14 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/seo-audit.mjs
   affected:
     runs-on: ubuntu-latest
     outputs:

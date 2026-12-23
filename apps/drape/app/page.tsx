@@ -25,35 +25,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how" className="band">
-          <div className="wrap">
-            <h2>Snap it, cut it out, wear it.</h2>
-            <ol className="steps">
-              <li>
-                <figure className="snap">
-                  <Image src="/wardrobe/kurta-snap.webp" alt="A generated photo of a kurta laid flat on a grey floor" width={560} height={700} sizes="(max-width: 700px) 44vw, 260px" />
-                  <Image src="/wardrobe/kurta.webp" alt="The same kurta cut out from the background" width={480} height={490} sizes="(max-width: 700px) 44vw, 260px" />
-                  <figcaption>Sample photo made with an image model, cut out with rembg</figcaption>
-                </figure>
-                <span className="n">01</span>
-                <h3>Snap</h3>
-                <p>Lay a piece flat and take one photo. A plain floor or bedsheet works best.</p>
-              </li>
-              <li>
-                <span className="n">02</span>
-                <h3>Cut out and sort</h3>
-                <p>The background is removed on your phone, then each piece is recognised and filed: tops, layers, bottoms, shoes.</p>
-              </li>
-              <li>
-                <span className="n">03</span>
-                <h3>Style</h3>
-                <p>Pick where you are going and Drape builds an outfit from your own wardrobe, not from a shop.</p>
-              </li>
-            </ol>
+        <section id="how" className="how">
+          <div className="wrap how-in">
+            <figure className="snap">
+              <div className="snap-arch">
+                <Image src="/wardrobe/kurta-snap.webp" alt="A generated photo of a kurta laid flat on a grey floor" width={560} height={700} sizes="(max-width: 960px) 80vw, 420px" />
+              </div>
+              <div className="snap-cut">
+                <Image src="/wardrobe/kurta.webp" alt="The same kurta cut out from the background" width={480} height={490} sizes="(max-width: 960px) 44vw, 220px" />
+              </div>
+              <figcaption>Sample photo made with an image model, cut out with rembg</figcaption>
+            </figure>
+            <div>
+              <h2>Snap it, cut it out, wear it.</h2>
+              <ol className="steps">
+                <li><h3>Snap</h3><p>Lay a piece flat and take one photo. A plain floor or bedsheet works best.</p></li>
+                <li><h3>Cut out and sort</h3><p>The background is removed on your phone, then each piece is recognised and filed: tops, layers, bottoms, shoes.</p></li>
+                <li><h3>Style</h3><p>Pick where you are going and Drape builds an outfit from your own wardrobe, not from a shop.</p></li>
+              </ol>
+            </div>
           </div>
         </section>
 
-        <section id="photos" className="band">
+        <section id="photos" className="photos">
           <div className="wrap split">
             <div>
               <h2>Your photos, plainly.</h2>

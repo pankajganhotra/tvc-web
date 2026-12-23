@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ui/theme";
 
 export const EARLY = "mailto:support@thevibecoder.co.in?subject=Drape%20early%20access";
 
@@ -13,6 +14,7 @@ export function Header() {
           <Link href="/#how">How it works</Link>
           <Link href="/#photos">Your photos</Link>
         </nav>
+        <ThemeToggle />
         <a className="btn btn-sm" href={EARLY}>Get early access</a>
       </div>
     </header>

@@ -1,10 +1,7 @@
 {
   "git": {
-    "deploymentEnabled": false
-  },
-  "cleanUrls": false,
-  "trailingSlash": true,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "."
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }

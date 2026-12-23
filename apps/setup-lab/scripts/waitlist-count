@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Setup Lab waitlist count + last 7 days. Needs ~/.tvc/supabase-reelfarm-dburl (owner VM only).
+set -euo pipefail
+psql "$(tr -d '[:space:]' < /home/user/.tvc/supabase-reelfarm-dburl)" -c \
+ "select count(*) as total, count(*) filter (where created_at > now() - interval '7 days') as last_7d, min(created_at)::date as first_signup from setup_lab_waitlist"

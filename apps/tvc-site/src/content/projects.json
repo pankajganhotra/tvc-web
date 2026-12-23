@@ -268,5 +268,26 @@
     ],
     "updatedAt": "2026-12-24",
     "order": 5
+  },
+  {
+    "category": "Template",
+    "cover": "/templates/booking-desktop.webp",
+    "cta": "Open the live demo",
+    "description": [
+      "Drag through the day and the chosen hour becomes the headline, flipping like a split-flap board while the light shifts. Week, day and quarter-hour picker, a live ticket, confirmation with a calendar file, reschedule and cancel, and an admin calendar with services and staff hours.",
+      "No double bookings, slot length follows the treatment and staff hours, time zones are handled, and a cancelled slot is free again. Rebrands from one config file."
+    ],
+    "featured": false,
+    "group": "template",
+    "icon": "/projects/icons/booking-template.svg",
+    "name": "Appointment booking",
+    "note": "Template demo, not a real business. No emails or SMS are sent.",
+    "order": 5,
+    "screenshots": [],
+    "slug": "booking-template",
+    "status": "production",
+    "tagline": "Drag through the day: the hour you pick is the headline.",
+    "updatedAt": "2026-12-23",
+    "url": "https://tvc-tpl-booking.vercel.app"
   }
 ]

@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false # no pnpm in this job
       - run: node scripts/seo-audit.mjs
   affected:
     runs-on: ubuntu-latest
@@ -36,7 +37,7 @@ jobs:
         run: |
           # First push or force push: the base commit is missing, so build everything.
           git cat-file -e "$BASE^{commit}" 2>/dev/null && filter="...[$BASE]" || filter="./apps/*"
-          apps=$(pnpm ls -r --depth -1 --json --filter "$filter" | jq -c '[.[].name | select(. != "tvc-web")]')
+          apps=$(pnpm ls -r --depth -1 --json --filter "$filter" | jq -c '[.[].name | select(. != "tvc-web" and (startswith("@tvc/") | not))]')
           echo "apps=${apps:-[]}" | tee -a "$GITHUB_OUTPUT"
   build:
     needs: affected
@@ -53,7 +54,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --filter "$APP"
+      - run: pnpm install --frozen-lockfile --filter "$APP..." # "..." = with its workspace packages
         env:
           APP: ${{ matrix.app }}
       - name: Fetch registry (tvc-core)

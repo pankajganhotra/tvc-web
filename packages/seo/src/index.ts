@@ -39,7 +39,8 @@ export function sitemap(s: Site) {
   return (s.paths ?? ["/"]).map((p) => ({ url: abs(s, p), lastModified: now }));
 }
 
-export function metadata(s: Site, path = "/") {
+/** "./" = the page being rendered, so subpages that inherit this from the layout keep their own canonical. */
+export function metadata(s: Site, path = "./") {
   return {
     metadataBase: new URL(s.url),
     title: s.title,

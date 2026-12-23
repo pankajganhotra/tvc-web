@@ -31,6 +31,20 @@ Every feature carries a status chip: **Works today** (leaf, solid dot) or **Comi
 | `minimal` | Saada | #FFFFFF | #1B1B1B | #B0155A | none, left-aligned |
 Names set in Rozha One, the rest in Inter. Tokens are `--iv-*` in `globals.css`; Flutter should copy the same hex values.
 
+### Occasion designs (TVC-194)
+Eight more, one per occasion, each with its own hand-drawn SVG motif (`app/(guest)/[code]/motifs.tsx`, all original, no third-party art) and a Devanagari kicker set in Rozha One. Values live in `lib/invite.ts`.
+| id | name | made for | bg | ink | accent (names) | line (motif) | kicker | motif |
+|---|---|---|---|---|---|---|---|---|
+| `vivah` | Mandap | wedding | #5B1020 | #FBEEDB | #F0C35E | #D9A441 | ॥ शुभ विवाह ॥ | double ogee arch, flower at the apex |
+| `haldi` | Haldi | haldi | #F7C325 | #3A2200 | #7A2E00 | #2E6B2F | हल्दी | mango-leaf and marigold toran (#E5650F) |
+| `mehndi` | Mehndi | mehndi | #23402E | #F2EAD6 | #E9A964 | #C98A4B | मेहंदी | henna vine with keri, two corners |
+| `sangeet` | Dholak | sangeet | #1D1748 | #F1ECFF | #FFB547 | #FFB547 | संगीत संध्या | drum lacing top and foot, rings #E86A92 |
+| `chandni` | Chandni | reception | #102536 | #E8EEF2 | #E4D2A8 | #8FA9BC | स्वागत समारोह | jaali of overlapping circles fading down |
+| `janamdin` | Jhandi | birthday | #FFF6EC | #2A1616 | #B3203A | #B3203A | जन्मदिन | paper bunting, + #138483 and #F0A020 |
+| `griha` | Kolam | griha pravesh | #8A3421 | #FFF3E3 | #FFD48A | #FFF3E3 | गृह प्रवेश | pulli kolam band top and foot |
+| `godh` | Choodi | godh bharai | #E6EEE4 | #1F2E27 | #9C2F48 | #3F8F5B | गोद भराई | glass bangles (+ #C9A24A) from the corner |
+Every ink and accent pair is AA or better on its bg. Long names: the size steps down by total length and by the longest word, so "Venkatasubramanian" never breaks mid-word. Guest pages use Rozha One + Mukta (both Latin and Devanagari), so Hindi names, family lines and messages render in the page's own fonts. Demo pages: `/DEM0ART01` to `/DEM0ART08` (demo mode), screenshots in `docs/tvc-194/`.
+
 ## App screens
 `docs/tvc-133/screens.html` (rendered: `screens-sheet.jpg`): G1-G3 guest page (invite + functions, RSVP steppers then shagun, inline thanks), H1 host home, H2-H3 wizard steps, H4 Guests tab with the free-plan lock, H5 share. 390 px frames, 48 px targets, 16 px minimum text.
 

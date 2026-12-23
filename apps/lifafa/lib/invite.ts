@@ -1,11 +1,23 @@
 // Invite templates (tvc-web apps/lifafa/DESIGN.md "Invite designs"; Flutter copies the same hex values).
-export type DesignId = "marigold" | "ivory" | "peacock" | "minimal";
-export interface Design { bg: string; ink: string; accent: string; motif: "garland" | "rules" | "glow" | "none" }
+// The first four shipped with TVC-133 and stay for snapshots that already use them. The eight occasion designs
+// (TVC-194) each carry their own motif, drawn in app/(guest)/[code]/motifs.tsx, and a Devanagari kicker.
+export type DesignId =
+  | "marigold" | "ivory" | "peacock" | "minimal"
+  | "vivah" | "haldi" | "mehndi" | "sangeet" | "chandni" | "janamdin" | "griha" | "godh";
+export interface Design { name: string; bg: string; ink: string; accent: string; line: string; hi?: string; motif: DesignId | "none" }
 export const DESIGNS: Record<DesignId, Design> = {
-  marigold: { bg: "#FFF1CF", ink: "#3B2206", accent: "#9E450A", motif: "garland" },
-  ivory: { bg: "#FBF7EE", ink: "#2B241B", accent: "#74551F", motif: "rules" },
-  peacock: { bg: "#0E3A3B", ink: "#F3EEDF", accent: "#E7C06A", motif: "glow" },
-  minimal: { bg: "#FFFFFF", ink: "#1B1B1B", accent: "#B0155A", motif: "none" },
+  marigold: { name: "Genda", bg: "#FFF1CF", ink: "#3B2206", accent: "#9E450A", line: "#E8900C", motif: "marigold" },
+  ivory: { name: "Haathi daant", bg: "#FBF7EE", ink: "#2B241B", accent: "#74551F", line: "#B8964F", motif: "ivory" },
+  peacock: { name: "Mor", bg: "#0E3A3B", ink: "#F3EEDF", accent: "#E7C06A", line: "#E7C06A", motif: "peacock" },
+  minimal: { name: "Saada", bg: "#FFFFFF", ink: "#1B1B1B", accent: "#B0155A", line: "#B0155A", motif: "none" },
+  vivah: { name: "Mandap", bg: "#5B1020", ink: "#FBEEDB", accent: "#F0C35E", line: "#D9A441", hi: "॥ शुभ विवाह ॥", motif: "vivah" },
+  haldi: { name: "Haldi", bg: "#F7C325", ink: "#3A2200", accent: "#7A2E00", line: "#2E6B2F", hi: "हल्दी", motif: "haldi" },
+  mehndi: { name: "Mehndi", bg: "#23402E", ink: "#F2EAD6", accent: "#E9A964", line: "#C98A4B", hi: "मेहंदी", motif: "mehndi" },
+  sangeet: { name: "Dholak", bg: "#1D1748", ink: "#F1ECFF", accent: "#FFB547", line: "#FFB547", hi: "संगीत संध्या", motif: "sangeet" },
+  chandni: { name: "Chandni", bg: "#102536", ink: "#E8EEF2", accent: "#E4D2A8", line: "#8FA9BC", hi: "स्वागत समारोह", motif: "chandni" },
+  janamdin: { name: "Jhandi", bg: "#FFF6EC", ink: "#2A1616", accent: "#B3203A", line: "#B3203A", hi: "जन्मदिन", motif: "janamdin" },
+  griha: { name: "Kolam", bg: "#8A3421", ink: "#FFF3E3", accent: "#FFD48A", line: "#FFF3E3", hi: "गृह प्रवेश", motif: "griha" },
+  godh: { name: "Choodi", bg: "#E6EEE4", ink: "#1F2E27", accent: "#9C2F48", line: "#3F8F5B", hi: "गोद भराई", motif: "godh" },
 };
 export const designOf = (id: string | undefined): (Design & { id: DesignId }) | null =>
   id && id in DESIGNS ? { id: id as DesignId, ...DESIGNS[id as DesignId] } : null;

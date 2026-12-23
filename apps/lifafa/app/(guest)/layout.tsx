@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Gloock, Hanken_Grotesk } from "next/font/google";
+import { Mukta, Rozha_One } from "next/font/google";
 import "./globals.css";
 
-const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+const display = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--font-rozha", display: "swap" });
+const body = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Shagun Lifafa",
@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${gloock.variable} ${hanken.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-svh font-sans antialiased">{children}</body>
     </html>
   );

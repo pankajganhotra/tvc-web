@@ -37,7 +37,23 @@ const legacyDemo: Snapshot = {
   vpa: "demo@okaxis", payeeName: "Kabir Mehta", status: "live", thankYou: "Thank you for being part of our day.",
   goals: demo.goals,
 };
-const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo };
+// One demo per TVC-194 occasion design, filled with the hard cases: long names, Hindi lines, long messages.
+// Demo mode only (no Firestore, or LIFAFA_DEMO=1), like DEM0WED01. Codes DEM0ART01..DEM0ART08.
+const ART: [string, string, string, string?, string?][] = [
+  ["vivah", "wedding", "Aishwarya Lakshmi Venkataraman & Siddharth Raghunathan", "श्रीमती सुशीला एवं श्री रमेश वेंकटरमन के आशीर्वाद से"],
+  ["haldi", "wedding", "Gurpreet & Harleen", "With love from the Sandhu and Grewal families", "Come in old clothes. You will be yellow by noon."],
+  ["mehndi", "wedding", "निधि और आर्यन", "शर्मा एवं अग्रवाल परिवार की ओर से", "हाथों में मेहंदी, दिल में खुशी। आप ज़रूर आइए।"],
+  ["sangeet", "wedding", "Ananya Chattopadhyay & Rohan Deshpande", undefined, "One night of dholak, filmi songs and the aunties' dance-off. Bring your best steps."],
+  ["chandni", "reception", "Fatima & Imran", "Mr and Mrs Qureshi request the pleasure of your company"],
+  ["janamdin", "birthday", "Kabir turns 1", undefined, "Cake, balloons and a very sleepy guest of honour."],
+  ["griha", "housewarming", "The Raghavan family", "हमारे नए घर में आपका स्वागत है", "Join us for the puja, then lunch on the terrace."],
+  ["godh", "baby_shower", "Priya Venkatasubramanian", "With love from both families", "A morning of bangles, songs and blessings for the mother-to-be."],
+];
+const art = Object.fromEntries(ART.map(([design, type, names, families, msg], i) => {
+  const code = `DEM0ART0${i + 1}`;
+  return [code, { ...demo, shareCode: code, title: names, coupleNames: names, type, design, families, inviteMessage: msg } satisfies Snapshot];
+}));
+const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo, ...art };
 
 // Firestore REST values → plain JSON (publicSnapshots is world-readable by the rules).
 type FsValue = { stringValue?: string; integerValue?: string; doubleValue?: number; booleanValue?: boolean;

@@ -41,8 +41,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-done: var(--done);
-  --font-display: var(--font-gloock);
-  --font-sans: var(--font-hanken);
+  --font-display: var(--font-rozha);
+  --font-sans: var(--font-body);
 }
 
 body { background: var(--paper); color: var(--ink); }

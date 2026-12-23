@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "./globals.css";
+
+const disp = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-disp", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio.thevibecoder.co.in"),
+  title: "Pankaj Ganhotra: full-stack engineer, founder of TheVibeCoder",
+  description: "Six years shipping web platforms, realtime systems and Android apps. A small robot walks you down the résumé.",
+  openGraph: { title: "Pankaj Ganhotra", description: "Full-stack engineer and founder of TheVibeCoder. Apps, web work and experience." },
+};
+export const viewport: Viewport = { themeColor: "#F6F7F4", colorScheme: "light" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={`${disp.variable} ${body.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
+        {process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}
+      </body>
+    </html>
+  );
+}

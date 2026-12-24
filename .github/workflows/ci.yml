@@ -1,6 +1,6 @@
 # Builds only the apps a change touches (pnpm "...[ref]" = changed apps and their dependents).
-# On main, an app whose build passes is then deployed to its own Vercel project. Git deploys are off in
-# vercel.json (main only): PRs get Vercel Git previews (Pro, owner 2026-12-23); CI owns production so each push deploys once.
+# An app whose build passes is then deployed to its own Vercel project: a preview for a pull request, production on main.
+# Vercel's own Git deploys are off in every vercel.json: they built all apps for every pull request.
 name: CI
 on:
   pull_request:
@@ -67,13 +67,19 @@ jobs:
         env:
           APP: ${{ matrix.app }}
         run: for s in lint typecheck test build; do pnpm --filter "$APP" run --if-present "$s"; done
-      - name: Deploy to production
-        if: github.event_name == 'push'
+      - name: Deploy (preview for a pull request, production on main)
+        # Forks and Dependabot get no secrets, so no preview either.
+        if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
         env:
           APP: ${{ matrix.app }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          REF: ${{ github.head_ref || 'main' }}
+          TARGET: ${{ github.event_name == 'push' && 'production' || '' }}
         run: |
-          project=$(jq -er .vercelProject "apps/$APP/package.json")
-          curl -sS --fail-with-body "https://api.vercel.com/v13/deployments?teamId=team_GSbXEZgAtf7QCZaOVPlfL7ts" \
-            -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
-            -d "{\"name\":\"$project\",\"project\":\"$project\",\"target\":\"production\",\"gitSource\":{\"type\":\"github\",\"repoId\":${{ github.repository_id }},\"ref\":\"main\"}}" | jq '{id, url}'
+          project=$(jq -r '.vercelProject // empty' "apps/$APP/package.json")
+          if [ -z "$project" ] && [ -z "$TARGET" ]; then echo "$APP has no Vercel project yet, no preview"; exit 0; fi
+          jq -n --arg p "${project:?no vercelProject in package.json}" --arg ref "$REF" --arg t "$TARGET" --argjson repo "$GITHUB_REPOSITORY_ID" \
+            '{name: $p, project: $p, gitSource: {type: "github", repoId: $repo, ref: $ref}} + (if $t == "" then {} else {target: $t} end)' |
+            curl -sS --fail-with-body "https://api.vercel.com/v13/deployments?teamId=team_GSbXEZgAtf7QCZaOVPlfL7ts" \
+              -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d @- > deploy.json || { cat deploy.json; exit 1; }
+          jq -r '"\(.target // "preview"): https://\(.url)"' deploy.json | tee -a "$GITHUB_STEP_SUMMARY"

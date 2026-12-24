@@ -1,0 +1,118 @@
+[
+ {
+  "id": "shaadi-season",
+  "title": "Shaadi Season",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "shaadi-001",
+    "mode": "friends",
+    "pack": "shaadi-season",
+    "prompt": "Rishtedaar ka favourite sawaal: 'Beta, ___ kab khila rahe ho?'",
+    "answer": "Laddoo"
+   },
+   {
+    "id": "shaadi-002",
+    "mode": "friends",
+    "pack": "shaadi-season",
+    "prompt": "Dulhan ki mehendi mein kya chhupa hota hai jo dulhe ko dhoondhna padta hai?",
+    "answer": "Dulhe ka naam"
+   },
+   {
+    "id": "shaadi-003",
+    "mode": "friends",
+    "pack": "shaadi-season",
+    "prompt": "Joota chhupai mein joote kaun chhupata hai?",
+    "answer": "Dulhan ki behnein"
+   }
+  ]
+ },
+ {
+  "id": "office-wale",
+  "title": "Office Wale",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "office-001",
+    "mode": "friends",
+    "pack": "office-wale",
+    "prompt": "Manager: 'Let's take this ___'",
+    "answer": "Offline"
+   },
+   {
+    "id": "office-002",
+    "mode": "friends",
+    "pack": "office-wale",
+    "prompt": "Har passive-aggressive email: 'As per my ___ email'",
+    "answer": "Last"
+   },
+   {
+    "id": "office-003",
+    "mode": "friends",
+    "pack": "office-wale",
+    "prompt": "'Yeh ___ tak ho jaayega' (asal matlab: kabhi nahi)",
+    "answer": "EOD"
+   }
+  ]
+ },
+ {
+  "id": "ipl-nights",
+  "title": "IPL Nights",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "ipl-001",
+    "mode": "friends",
+    "pack": "ipl-nights",
+    "prompt": "IPL ka sabse pehla match (2008) kin do teams ke beech tha?",
+    "answer": "KKR aur RCB"
+   },
+   {
+    "id": "ipl-002",
+    "mode": "friends",
+    "pack": "ipl-nights",
+    "prompt": "IPL mein Orange Cap kisko milti hai?",
+    "answer": "Season mein sabse zyada run wale ko"
+   },
+   {
+    "id": "ipl-003",
+    "mode": "friends",
+    "pack": "ipl-nights",
+    "prompt": "IPL mein Purple Cap kisko milti hai?",
+    "answer": "Season mein sabse zyada wicket wale ko"
+   }
+  ]
+ },
+ {
+  "id": "couple-spicy-ish",
+  "title": "Couple: Spicy-ish",
+  "mode": "couples",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "spicy-001",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "Humari pehli ladaai kis baat pe hui thi (mere hisaab se)?",
+    "answer": null
+   },
+   {
+    "id": "spicy-002",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "Tumhari kaunsi aadat mujhe secretly pasand hai?",
+    "answer": null
+   },
+   {
+    "id": "spicy-003",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "Main tumhe impress karne ke liye sabse filmy cheez kya kar chuka/chuki hoon?",
+    "answer": null
+   }
+  ]
+ }
+]

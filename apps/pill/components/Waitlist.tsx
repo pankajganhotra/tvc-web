@@ -27,13 +27,13 @@ export default function Waitlist() {
   return (
     <section className="panel" id="join" aria-labelledby="join-h">
       <h2 id="join-h">Get early access</h2>
-      <p className="muted">Not built yet. Join the waitlist and we&apos;ll email you when it&apos;s ready.</p>
+      <p className="muted">Leave your email and we&apos;ll write to you when Live pill opens on Google Play.</p>
       {state === "ok" ? <p className="ok" role="status">Thanks, you&apos;re on the list.</p> : (
         <form onSubmit={submit}>
           <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
           <fieldset>
-            <legend>Which pack would you buy for ₹199?</legend>
+            <legend>Which would you pick?</legend>
             <RadioGroup name="pack" required aria-label="Pack">
               {packs.map(([v, l]) => (
                 <label key={v} className="opt"><RadioGroupItem value={v} /> {l}</label>
@@ -41,7 +41,7 @@ export default function Waitlist() {
             </RadioGroup>
           </fieldset>
           <label className="opt"><Checkbox name="tester" /> I&apos;ll test early builds on my Android phone (need a Gmail)</label>
-          <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Join the waitlist"}</button>
+          <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Get early access"}</button>
           {state === "err" && <p className="err" role="alert">Couldn&apos;t save that. Please try again.</p>}
         </form>
       )}

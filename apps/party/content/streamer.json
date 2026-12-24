@@ -1,0 +1,422 @@
+[
+ {
+  "id": "stream-001",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Octopus ke kitne dil hote hain?",
+  "answer": "3"
+ },
+ {
+  "id": "stream-002",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunse planet ka ek din uske ek saal se lamba hai?",
+  "answer": "Venus (Shukra)"
+ },
+ {
+  "id": "stream-003",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Giraffe ki gardan mein kitni haddiyan (vertebrae)?",
+  "answer": "7, insaan jitni"
+ },
+ {
+  "id": "stream-004",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Shutarmurg ki kaunsi cheez uske dimaag se badi hai?",
+  "answer": "Aankh"
+ },
+ {
+  "id": "stream-005",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Flamingo pink kyun hota hai?",
+  "answer": "Khaane ki wajah se (algae aur jhinge)"
+ },
+ {
+  "id": "stream-006",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Naya baby kitni haddiyon ke saath paida hota hai?",
+  "answer": "Lagbhag 300"
+ },
+ {
+  "id": "stream-007",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa planet bade bathtub mein tair jaayega?",
+  "answer": "Saturn (Shani)"
+ },
+ {
+  "id": "stream-008",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Bijli ka ek bolt suraj ki surface se garam hai?",
+  "answer": "Haan, kai guna"
+ },
+ {
+  "id": "stream-009",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Cleopatra kiske zyada kareeb thi: pyramid banne ke ya moon landing ke?",
+  "answer": "Moon landing"
+ },
+ {
+  "id": "stream-010",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Wombat ki potty kis shape ki hoti hai?",
+  "answer": "Cube (chaukor)"
+ },
+ {
+  "id": "stream-011",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Sea otters sote waqt behne se kaise bachte hain?",
+  "answer": "Ek doosre ka haath pakad ke"
+ },
+ {
+  "id": "stream-012",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kangaroo kya nahi kar sakta?",
+  "answer": "Ulta (peeche) chalna"
+ },
+ {
+  "id": "stream-013",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Madhumakkhi doosron ko khaane ka rasta kaise batati hai?",
+  "answer": "Naach ke (waggle dance)"
+ },
+ {
+  "id": "stream-014",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa bird ulta (peeche) ud sakta hai?",
+  "answer": "Hummingbird"
+ },
+ {
+  "id": "stream-015",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Pehle kaun aaya: shark ya dinosaur?",
+  "answer": "Shark"
+ },
+ {
+  "id": "stream-016",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Garmi mein Eiffel Tower ko kya hota hai?",
+  "answer": "Thoda lamba ho jaata hai (~15 cm)"
+ },
+ {
+  "id": "stream-017",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Tomato ketchup 1830s mein kis cheez ke roop mein bikta tha?",
+  "answer": "Dawai"
+ },
+ {
+  "id": "stream-018",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Samosa India mein kahan se aaya?",
+  "answer": "Central Asia / Middle East"
+ },
+ {
+  "id": "stream-019",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Gulab jamun mein 'gulab' kahan se aaya?",
+  "answer": "Gulab-jal wali chaashni"
+ },
+ {
+  "id": "stream-020",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Aloo India mein kaun laaya?",
+  "answer": "Portuguese"
+ },
+ {
+  "id": "stream-021",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Hari mirch asal mein kis mahadweep (continent) se aayi?",
+  "answer": "America"
+ },
+ {
+  "id": "stream-022",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Chess ka purana Indian naam kya tha?",
+  "answer": "Chaturanga"
+ },
+ {
+  "id": "stream-023",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Saanp-seedhi originally kis desh ka khel hai?",
+  "answer": "India"
+ },
+ {
+  "id": "stream-024",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "English word 'shampoo' kis bhasha se aaya?",
+  "answer": "Hindi ('chaampo', yaani maalish)"
+ },
+ {
+  "id": "stream-025",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Bluetooth ka naam kis cheez pe rakha gaya?",
+  "answer": "Ek Danish raja (Harald Bluetooth)"
+ },
+ {
+  "id": "stream-026",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "India mein pehli mobile call kis saal hui?",
+  "answer": "1995"
+ },
+ {
+  "id": "stream-027",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "'Google' naam kis number se aaya?",
+  "answer": "Googol (1 ke baad 100 zero)"
+ },
+ {
+  "id": "stream-028",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Duniya ka pehla YouTube video kahan shoot hua?",
+  "answer": "Zoo mein"
+ },
+ {
+  "id": "stream-029",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Wi-Fi ka full form kya hai?",
+  "answer": "Koi nahi, bas brand naam"
+ },
+ {
+  "id": "stream-030",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "'Emoji' shabd kis bhasha ka hai?",
+  "answer": "Japanese"
+ },
+ {
+  "id": "stream-031",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Tiger ki stripes sirf fur pe hoti hain ya skin pe bhi?",
+  "answer": "Skin pe bhi"
+ },
+ {
+  "id": "stream-032",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Ullu apni gardan kitni ghuma sakta hai?",
+  "answer": "Lagbhag 270 degree"
+ },
+ {
+  "id": "stream-033",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa bada janwar bilkul kood nahi sakta?",
+  "answer": "Haathi"
+ },
+ {
+  "id": "stream-034",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Machhar mein khoon kaun peeta hai: nar ya maada?",
+  "answer": "Sirf maada"
+ },
+ {
+  "id": "stream-035",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Goldfish ki memory kitni lambi hoti hai?",
+  "answer": "Mahino tak, 3 second wala myth hai"
+ },
+ {
+  "id": "stream-036",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa mammal sach mein ud sakta hai?",
+  "answer": "Chamgaadad (bat)"
+ },
+ {
+  "id": "stream-037",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Dolphin sote waqt kya khula rakhti hai?",
+  "answer": "Ek aankh (aadha dimaag jaagta hai)"
+ },
+ {
+  "id": "stream-038",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Sabse zyada time zones kis desh ke paas hain?",
+  "answer": "France"
+ },
+ {
+  "id": "stream-039",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Duniya mein sabse zyada jheelein kis desh mein?",
+  "answer": "Canada"
+ },
+ {
+  "id": "stream-040",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kya zyada chaurda hai: Australia ya chaand?",
+  "answer": "Australia"
+ },
+ {
+  "id": "stream-041",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Ek saal mein zyada se zyada kitne 'Friday the 13th'?",
+  "answer": "3"
+ },
+ {
+  "id": "stream-042",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Pluto se planet ka darja kis saal chhina?",
+  "answer": "2006"
+ },
+ {
+  "id": "stream-043",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Neptune ka ek saal kitne Earth saal ka?",
+  "answer": "Lagbhag 165"
+ },
+ {
+  "id": "stream-044",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Space mein awaaz sunai deti hai?",
+  "answer": "Nahi"
+ },
+ {
+  "id": "stream-045",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Ek pineapple ugne mein kitna time lagta hai?",
+  "answer": "Lagbhag 2 saal"
+ },
+ {
+  "id": "stream-046",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Moongphali asal mein kis family ki hai?",
+  "answer": "Dal-chane ki (legume)"
+ },
+ {
+  "id": "stream-047",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaju ped pe kaise ugta hai?",
+  "answer": "Ek phal ke neeche latka hua"
+ },
+ {
+  "id": "stream-048",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Purane zamane mein gaajar zyada tar kis rang ki thi?",
+  "answer": "Baingani ya peeli"
+ },
+ {
+  "id": "stream-049",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kela botanically kya hai?",
+  "answer": "Berry"
+ },
+ {
+  "id": "stream-050",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Shahad (honey) kitne din mein kharab hota hai?",
+  "answer": "Theek se rakho toh saalon tak nahi"
+ },
+ {
+  "id": "stream-051",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa janwar apne pair se swaad leta hai?",
+  "answer": "Titli (butterfly)"
+ },
+ {
+  "id": "stream-052",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Koala din mein kitne ghante sota hai?",
+  "answer": "Lagbhag 18-22"
+ },
+ {
+  "id": "stream-053",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Cheetah kya nahi kar sakta jo sher kar sakta hai?",
+  "answer": "Dahaadna (roar)"
+ },
+ {
+  "id": "stream-054",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Zebra ka asli rang kya hai, skin ke neeche?",
+  "answer": "Kaala"
+ },
+ {
+  "id": "stream-055",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Pehli baar 'OK' kis cheez ka mazaak tha?",
+  "answer": "'Oll Korrect', galat spelling ka joke"
+ },
+ {
+  "id": "stream-056",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Duniya ka sabse bada desert kaunsa hai?",
+  "answer": "Antarctica"
+ },
+ {
+  "id": "stream-057",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Chaand pe astronauts ke footprints mitte kyun nahi?",
+  "answer": "Wahan hawa nahi hai"
+ },
+ {
+  "id": "stream-058",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Zyaadatar log apni kohni (elbow) ke saath kya nahi kar paate?",
+  "answer": "Use chaat nahi paate"
+ },
+ {
+  "id": "stream-059",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsi cheez kabhi freeze nahi hoti normal pressure pe?",
+  "answer": "Helium"
+ },
+ {
+  "id": "stream-060",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Kaunsa phal paani mein tairta hai: seb ya angoor?",
+  "answer": "Seb"
+ }
+]

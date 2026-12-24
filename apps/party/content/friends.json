@@ -1,0 +1,422 @@
+[
+ {
+  "id": "bolly-001",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Pehli Indian talkie film (1931) ka naam kya tha?",
+  "answer": "Alam Ara"
+ },
+ {
+  "id": "bolly-002",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "India ki pehli full-length feature film (1913) kaunsi thi?",
+  "answer": "Raja Harishchandra"
+ },
+ {
+  "id": "bolly-003",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Oscar ke liye nominate hone wali pehli Indian film kaunsi thi (1957)?",
+  "answer": "Mother India"
+ },
+ {
+  "id": "bolly-004",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Kis film ka gaana 'Naatu Naatu' Best Original Song ka Oscar jeeta?",
+  "answer": "RRR"
+ },
+ {
+  "id": "bolly-005",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Sholay mein Gabbar poochta hai 'Kitne aadmi the?' Jawab kya milta hai?",
+  "answer": "Do, sardar"
+ },
+ {
+  "id": "bolly-006",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Sholay mein Basanti ki ghodi ka naam kya tha?",
+  "answer": "Dhanno"
+ },
+ {
+  "id": "bolly-007",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Sholay ka gaon 'Ramgarh' asal mein kahan shoot hua?",
+  "answer": "Ramanagara, Karnataka"
+ },
+ {
+  "id": "bolly-008",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "3 Idiots mein Rancho ka asli naam kya nikla?",
+  "answer": "Phunsukh Wangdu"
+ },
+ {
+  "id": "bolly-009",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Hera Pheri mein '25 din mein paisa double' wali company ka naam?",
+  "answer": "Laxmi Chit Fund"
+ },
+ {
+  "id": "bolly-010",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Andaz Apna Apna ke villain ka naam: Crime Master ___",
+  "answer": "Gogo"
+ },
+ {
+  "id": "bolly-011",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Mr. India invisible hone ke baad kis rang ki roshni mein dikh jaata tha?",
+  "answer": "Laal"
+ },
+ {
+  "id": "bolly-012",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Koi... Mil Gaya ka alien 'Jadoo' kis cheez se taakat leta tha?",
+  "answer": "Dhoop (suraj ki roshni)"
+ },
+ {
+  "id": "bolly-013",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Taare Zameen Par mein Ishaan ko padhne mein kya mushkil thi?",
+  "answer": "Dyslexia"
+ },
+ {
+  "id": "bolly-014",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Munna Bhai MBBS ka ilaaj: '___ ki jhappi'",
+  "answer": "Jaadu"
+ },
+ {
+  "id": "bolly-015",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Chak De! India mein coach ki famous speech kitne minute ki baat karti hai?",
+  "answer": "Sattar (70) minute"
+ },
+ {
+  "id": "bolly-016",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Jab We Met mein Geet kis shehar ki hai?",
+  "answer": "Bathinda"
+ },
+ {
+  "id": "bolly-017",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Om Shanti Om: 'Ek chutki sindoor ki keemat tum kya jaano, ___ babu'",
+  "answer": "Ramesh"
+ },
+ {
+  "id": "bolly-018",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Zindagi Na Milegi Dobara mein teeno dost Spain ke kis tamatar festival mein jaate hain?",
+  "answer": "La Tomatina"
+ },
+ {
+  "id": "cric-001",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India ne 1983 World Cup final kis ground pe jeeta?",
+  "answer": "Lord's, London"
+ },
+ {
+  "id": "cric-002",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "1983 World Cup final mein India ne kis team ko haraya?",
+  "answer": "West Indies"
+ },
+ {
+  "id": "cric-003",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India ne 2011 World Cup final kis stadium mein jeeta?",
+  "answer": "Wankhede Stadium, Mumbai"
+ },
+ {
+  "id": "cric-004",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "2007 T20 World Cup final kis shehar mein khela gaya?",
+  "answer": "Johannesburg"
+ },
+ {
+  "id": "cric-005",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India ne apna pehla Test match kis saal khela?",
+  "answer": "1932"
+ },
+ {
+  "id": "cric-006",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Duniya ka pehla Test match (1877) kis shehar mein hua?",
+  "answer": "Melbourne"
+ },
+ {
+  "id": "cric-007",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Rohit Sharma ne 2014 mein Sri Lanka ke khilaf ek ODI mein kitne run banaye?",
+  "answer": "264"
+ },
+ {
+  "id": "cric-008",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "ODI cricket ki pehli double century (2010) kisne maari?",
+  "answer": "Sachin Tendulkar"
+ },
+ {
+  "id": "cric-009",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Anil Kumble ne ek innings mein 10 wicket kis team ke khilaf liye (1999)?",
+  "answer": "Pakistan"
+ },
+ {
+  "id": "cric-010",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "IPL ka pehla season (2008) kis team ne jeeta?",
+  "answer": "Rajasthan Royals"
+ },
+ {
+  "id": "cric-011",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "IPL ke sabse pehle match mein Brendon McCullum ne kitne run banaye?",
+  "answer": "158 not out"
+ },
+ {
+  "id": "cric-012",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Ranji Trophy kis cricketer ke naam pe hai?",
+  "answer": "K. S. Ranjitsinhji"
+ },
+ {
+  "id": "cric-013",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India ki women's team ne apna pehla ODI World Cup (2025) kis team ko hara ke jeeta?",
+  "answer": "South Africa"
+ },
+ {
+  "id": "cric-014",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "2024 T20 World Cup final kis desh mein khela gaya?",
+  "answer": "Barbados (West Indies)"
+ },
+ {
+  "id": "cric-015",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "2025 Champions Trophy final India ne kis shehar mein jeeta?",
+  "answer": "Dubai"
+ },
+ {
+  "id": "cric-016",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Test cricket mein ek innings ka sabse bada score 400* kisne banaya?",
+  "answer": "Brian Lara"
+ },
+ {
+  "id": "parents-001",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Yeh ghar hai ya ___?'",
+  "answer": "Hotel"
+ },
+ {
+  "id": "parents-002",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Paise ___ pe nahi ugte'",
+  "answer": "Ped"
+ },
+ {
+  "id": "parents-003",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Jab tum meri umar ke hoge, tab ___'",
+  "answer": "Samjhoge"
+ },
+ {
+  "id": "parents-004",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Har decision se pehle: 'Log ___?'",
+  "answer": "Kya kahenge"
+ },
+ {
+  "id": "parents-005",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Mehmaan aate hi: 'Beta, uncle ko ___ sunao'",
+  "answer": "Poem"
+ },
+ {
+  "id": "parents-006",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Bahar ka burger? Ghar pe ___'",
+  "answer": "Bana dungi"
+ },
+ {
+  "id": "parents-007",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Agar maine aake dhoondh liya na, toh ___'",
+  "answer": "Dekhna phir"
+ },
+ {
+  "id": "parents-008",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Itna phone chalaoge toh ___ kharab ho jaayengi'",
+  "answer": "Aankhein"
+ },
+ {
+  "id": "parents-009",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "95 aaye? 'Baaki ___ kahan gaye?'",
+  "answer": "5 number"
+ },
+ {
+  "id": "parents-010",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Uske ghar wale allow karte hain? Toh ___'",
+  "answer": "Unhi ke ghar jaake reh lo"
+ },
+ {
+  "id": "parents-011",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Fridge mein ice cream ka dabba khola. Andar nikla: ___",
+  "answer": "Dal ya sabzi"
+ },
+ {
+  "id": "parents-012",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Blue biscuit wale tin ke andar asal mein: ___",
+  "answer": "Silai ka saaman"
+ },
+ {
+  "id": "parents-013",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "TV remote hamesha kis cheez mein lipta rehta hai?",
+  "answer": "Plastic ki polythene"
+ },
+ {
+  "id": "parents-014",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Ghar ki ek thaili kis cheez se bhari rehti hai?",
+  "answer": "Aur thailiyan"
+ },
+ {
+  "id": "parents-015",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "'Light band karo, ___ ka bill kaun bharega?'",
+  "answer": "Bijli"
+ },
+ {
+  "id": "parents-016",
+  "mode": "friends",
+  "pack": "desi-parents",
+  "prompt": "Bahar jaate waqt: 'Thand hai, ___ pehen lo'",
+  "answer": "Sweater"
+ },
+ {
+  "id": "buzz-001",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Ek over mein kitni legal balls?",
+  "answer": "6"
+ },
+ {
+  "id": "buzz-002",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Cricket pitch kitne yard lambi hoti hai?",
+  "answer": "22"
+ },
+ {
+  "id": "buzz-003",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Chess board mein kitne squares?",
+  "answer": "64"
+ },
+ {
+  "id": "buzz-004",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Tirange ke Ashoka Chakra mein kitni teeliyan?",
+  "answer": "24"
+ },
+ {
+  "id": "buzz-005",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Adult insaan ke sharir mein kitni haddiyan?",
+  "answer": "206"
+ },
+ {
+  "id": "buzz-006",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Kabaddi mein court pe ek team ke kitne players?",
+  "answer": "7"
+ },
+ {
+  "id": "buzz-007",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Taj Mahal kis shehar mein hai?",
+  "answer": "Agra"
+ },
+ {
+  "id": "buzz-008",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Solar system ka sabse chhota planet?",
+  "answer": "Mercury (Budh)"
+ },
+ {
+  "id": "buzz-009",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! Ludo mein har player ki kitni gotiyan?",
+  "answer": "4"
+ },
+ {
+  "id": "buzz-010",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! India ka national animal?",
+  "answer": "Tiger"
+ }
+]

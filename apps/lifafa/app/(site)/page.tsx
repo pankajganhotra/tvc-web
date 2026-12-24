@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Effects from "./effects";
+import Waitlist from "./waitlist";
+import { ThemeToggle } from "@/components/theme/theme";
 import { THEMES, themeDemoCode, type ThemeId } from "@/lib/themes";
 
-const APP = "https://app.lifafa.thevibecoder.co.in";
 const DEMO = "/DEM0WED01";
 
 export default function Home() {
@@ -10,7 +11,7 @@ export default function Home() {
     <>
       <header className="top"><div className="w top-in">
         <a className="logo" href="/">Shagun Lifafa <span lang="hi">शगुन</span></a>
-        <nav aria-label="Main"><a href="#invites">Invites</a><a href="#today">Shagun</a><a href="#price">Price</a><a className="btn sm" href={APP}>Open the app</a></nav>
+        <nav aria-label="Main"><a href="#invites">Invites</a><a href="#today">Shagun</a><a href="#price">Price</a><a className="btn sm" href="#join">Get your invite</a><ThemeToggle /></nav>
       </div></header>
 
       <main>
@@ -31,7 +32,7 @@ export default function Home() {
               <li>UPI straight to you, and a register of who gave</li>
             </ul>
             <div className="btns rise" style={{ ["--i" as string]: 3 }}>
-              <a className="btn p" href={APP}>Make your invite</a>
+              <a className="btn p" href="#join">Get your invite</a>
               <a className="btn s" href="#invites">See the designs</a>
             </div>
           </div>
@@ -61,7 +62,7 @@ export default function Home() {
             <div className="shot-copy">
               <p>Screens from a sample page.</p>
               <a className="btn s" href={DEMO}>Open the live sample</a>
-              <a className="btn p" href={APP}>Make your own</a>
+              <a className="btn p" href="#join">Make your own</a>
             </div>
           </div>
         </div></section>
@@ -89,10 +90,15 @@ export default function Home() {
           <p>Guests pay from their own UPI app straight to your UPI ID. Shagun Lifafa never holds, moves or pools money. We keep the invite, the replies and the register, nothing else.</p>
         </div></section>
 
+        <section className="join" id="join"><div className="w join-in">
+          <div><h2>Get your invite</h2><p>Tell us about your wedding and we&rsquo;ll send you the link to make your invite, RSVP and shagun page.</p></div>
+          <Waitlist />
+        </div></section>
+
         <section className="faq-sec"><div className="w">
           <h2>Questions</h2>
           <div className="faq">
-            <details><summary>How do I make one?</summary><p>Open the app, sign in with Google, add your functions and pick a design. You get one link to send on WhatsApp.</p></details>
+            <details><summary>How do I make one?</summary><p>Leave your details in the form above and we&rsquo;ll send you the link to set it up. You sign in with Google, add your functions and pick a design, and you get one link to send on WhatsApp.</p></details>
             <details><summary>Can I change it after sending?</summary><p>Yes. Change a time, a venue or the design whenever you like. The link stays the same.</p></details>
             <details><summary>Do guests need an app or an account?</summary><p>No. They open your WhatsApp link in the browser and pay in their own UPI app.</p></details>
             <details><summary>Who holds the shagun money?</summary><p>Nobody but you. It goes straight to your UPI ID.</p></details>

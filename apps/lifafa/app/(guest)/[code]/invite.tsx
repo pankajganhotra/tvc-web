@@ -1,33 +1,39 @@
 import { DESIGNS, designOf, mapsHref, whenLabel, type EventFunction } from "@/lib/invite";
+import { MOTIFS, PAD } from "./motifs";
 
-const Garland = () => (
-  <svg viewBox="0 0 240 28" aria-hidden className="mx-auto h-7 w-full max-w-sm" style={{ color: "#E8900C" }}>
-    <path d="M4 4 Q120 40 236 4" fill="none" stroke="currentColor" />
-    <g fill="currentColor"><circle cx="25" cy="11" r="5" /><circle cx="67" cy="19" r="4" /><circle cx="109" cy="22" r="5" /><circle cx="151" cy="21" r="4" /><circle cx="193" cy="16" r="5" /><circle cx="226" cy="7" r="4" /></g>
-  </svg>
-);
+// Long names step down a size instead of breaking mid-word (the longest word decides as much as the total
+// length); Devanagari is set in the same display face.
+const SIZES = ["text-[clamp(2.5rem,11vw,4.25rem)]", "text-[clamp(2rem,8vw,3.25rem)]", "text-[clamp(1.75rem,6.5vw,2.625rem)]", "text-[clamp(1.5rem,5.6vw,2.25rem)]"];
+export const nameSize = (n: string) => {
+  const word = Math.max(...n.split(/\s+/).map((w) => w.length));
+  const byLen = n.length <= 18 ? 0 : n.length <= 34 ? 1 : 2;
+  const byWord = word <= 10 ? 0 : word <= 14 ? 1 : word <= 16 ? 2 : 3;
+  return SIZES[Math.max(byLen, byWord)];
+};
 
 export function InviteCard({ design, coupleNames, families, inviteMessage, occasion, dateLabel }: {
   design: string; coupleNames: string; families?: string; inviteMessage?: string; occasion: string; dateLabel: string;
 }) {
   const d = designOf(design) ?? { id: "minimal" as const, ...DESIGNS.minimal };
   const left = d.id === "minimal";
+  const Motif = MOTIFS[d.id];
   return (
     <header
-      className={`rise relative overflow-hidden rounded-[28px] border border-black/10 px-5 py-9 shadow-[0_8px_30px_rgba(42,28,18,0.12)] sm:px-10 sm:py-12 ${left ? "text-left" : "text-center"}`}
+      data-design={d.id}
+      className={`rise relative overflow-hidden rounded-[28px] border border-black/10 shadow-[0_8px_30px_rgba(42,28,18,0.12)] ${PAD[d.id] ?? "px-5 py-9 sm:px-10 sm:py-12"} ${left ? "text-left" : "text-center"}`}
       style={{
         background: d.id === "peacock" ? `radial-gradient(120% 60% at 50% 0%, rgba(231,192,106,0.22), transparent 60%), ${d.bg}` : d.bg,
         color: d.ink,
       }}
     >
-      {d.id === "marigold" && <Garland />}
-      {d.id === "ivory" && <span aria-hidden className="absolute inset-3 rounded-[20px] border-y-[3px] border-double" style={{ borderColor: "#B8964F" }} />}
-      <div className="relative grid gap-2">
+      {Motif && <Motif d={d} />}
+      <div className="relative grid gap-2 [text-wrap:balance]">
+        {d.hi && <p lang="hi" className="font-display text-xl leading-normal" style={{ color: d.accent }}>{d.hi}</p>}
         {families && <p className="text-base leading-7">{families}</p>}
-        <h1 className="font-display text-[clamp(2.5rem,11vw,4.25rem)] leading-[1.05] [overflow-wrap:anywhere]" style={{ color: d.accent }}>{coupleNames}</h1>
+        <h1 className={`font-display ${nameSize(coupleNames)} leading-[1.1] [overflow-wrap:anywhere]`} style={{ color: d.accent }}>{coupleNames}</h1>
         <p className="text-lg">invite you to their {occasion.toLowerCase()}</p>
         {dateLabel && <p className="mt-2 text-lg font-semibold">{dateLabel}</p>}
-        {inviteMessage && <p className={`mt-4 max-w-[34rem] text-base leading-7 ${left ? "" : "mx-auto"}`}>{inviteMessage}</p>}
+        {inviteMessage && <p className={`mt-4 max-w-[34rem] text-base leading-7 [text-wrap:pretty] ${left ? "" : "mx-auto"}`}>{inviteMessage}</p>}
       </div>
     </header>
   );

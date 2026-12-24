@@ -37,7 +37,7 @@ export function Booking({ p }: { p: Prospect }) {
         </fieldset>
         <label className="field">Your name<input value={who} onChange={(e) => setWho(e.target.value)} autoComplete="name" /></label>
         <a className="btn wide" href={waLink(p.phone, msg)}>Send request on WhatsApp</a>
-        <p className="fine">Sample screen. The clinic confirms the time with you; nothing is booked here.</p>
+        <p className="fine">Sample screen. Nothing is booked here; this only opens a WhatsApp message.</p>
       </section>
       <section className="list" aria-labelledby="s">
         <h2 id="s">What we do</h2>
@@ -60,7 +60,7 @@ export function Food({ p }: { p: Prospect }) {
       <header className="hero">
         <p className="kicker">{p.area}</p>
         <h1>{p.name}</h1>
-        <p className="lede">Pick your dishes, send the order straight to the kitchen on WhatsApp.</p>
+        <p className="lede">Pick your dishes and send your list on WhatsApp.</p>
       </header>
       <section className="list" aria-labelledby="m">
         <h2 id="m">Menu</h2>
@@ -73,7 +73,7 @@ export function Food({ p }: { p: Prospect }) {
               <button type="button" aria-label={`Add one ${s.name}`} onClick={() => set(s.name, 1)}>+</button>
             </span>
           </li>))}</ul>
-        <p className="fine">Sample screen. The restaurant confirms your order and the price.</p>
+        <p className="fine">Sample screen. Nothing is ordered here; this only opens a WhatsApp message.</p>
       </section>
       <Contact p={p} />
       <div className={`bar ${total ? "on" : ""}`}><a className="btn wide" href={total ? waLink(p.phone, msg) : "#m"}>{total ? `Send order (${total} item${total > 1 ? "s" : ""}) on WhatsApp` : "Add a dish to order"}</a></div>
@@ -87,7 +87,7 @@ export function Store({ p }: { p: Prospect }) {
       <header className="hero">
         <p className="kicker">{p.area}</p>
         <h1>{p.name}</h1>
-        <p className="lede">See something you like? Ask on WhatsApp and we will reply with photos and sizes.</p>
+        <p className="lede">See something you like? Ask about it on WhatsApp.</p>
       </header>
       <section className="list" aria-labelledby="c">
         <h2 id="c">The collection</h2>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Effects from "./effects";
-import { GuestMock } from "./invite";
 import { THEMES, themeDemoCode, type ThemeId } from "@/lib/themes";
 
 const APP = "https://app.lifafa.thevibecoder.co.in";
@@ -15,7 +14,14 @@ export default function Home() {
       </div></header>
 
       <main>
-        <section className="hero"><div className="w hero-in">
+        <section className="hero">
+          <picture>
+            <source media="(min-width: 1021px)" srcSet="/art/mahal/wide.webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- art direction needs <picture> */}
+            <img src="/art/mahal/hero.webp" alt="" className="hero-bg" fetchPriority="high" />
+          </picture>
+          <Image src="/art/kit/couple-red.webp" alt="A bride and groom walking up to a palace, one of the invite designs" width={586} height={806} priority sizes="40vw" className="hero-couple" />
+          <div className="w hero-in">
           <div className="hero-copy">
             <h1 className="rise" style={{ ["--i" as string]: 0 }}>Invite, RSVP and shagun. One WhatsApp link.</h1>
             <p className="lead rise" style={{ ["--i" as string]: 1 }}>Guests open your link in the browser, see the invite, tell you who is coming to each function, and send shagun from their UPI app straight to yours.</p>
@@ -29,12 +35,6 @@ export default function Home() {
               <a className="btn s" href="#invites">See the designs</a>
             </div>
           </div>
-          <figure className="stage" aria-label="Sample guest page with invite, RSVP and shagun">
-            <div className="env-back" aria-hidden="true" />
-            <div className="phone"><GuestMock /></div>
-            <div className="env-front" aria-hidden="true"><span className="coin">₹1</span></div>
-            <figcaption>Sample page. Names are made up.</figcaption>
-          </figure>
         </div></section>
 
         <section id="invites" className="worlds-sec"><div className="w">
@@ -43,7 +43,7 @@ export default function Home() {
           </div>
           <ul className="worlds" tabIndex={0} aria-label="Invite designs">
             {(Object.keys(THEMES) as ThemeId[]).map((id) => { const t = THEMES[id]; return (
-              <li key={id}><a href={`/${themeDemoCode(id)}`} style={{ color: t.sky }}>
+              <li key={id}><a href={`/${themeDemoCode(id)}`} style={{ color: t.sky, ["--mist" as string]: t.mist }}>
                 <Image src={`/art/${id}/hero.webp`} alt="" fill sizes="300px" className="world-scene" />
                 <Image src={`/art/kit/couple-${t.couple}.webp`} alt="" width={900} height={900} sizes="200px" className="world-couple" />
                 <span className="world-name"><b>{t.name}</b><span>{t.note}</span></span>

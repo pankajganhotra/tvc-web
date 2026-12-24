@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { needsOwner, plain, progressOf, STAGES, summarize, type Issue } from "@/lib/tracker";
 import { accountLabel, budgetPct, budgetTone, tokens, usd, type TokenSummary } from "@/lib/tokens";
 import { pathState, plural, publishedLine, rupees, type Status } from "@/lib/status";
+import { ProjectIcon, StatusBadge } from "@/components/project-card";
+import { GROUPS as KINDS, getFileProjects, getProjects } from "@/lib/projects";
 import { Card, Pill, day, stamp } from "../ui";
 
 export const metadata: Metadata = { title: "Projects" };
@@ -93,6 +95,8 @@ export default async function ProjectsPage() {
         )}
       </Card>
 
+      <AllWork />
+
       <TokenUsage usage={usage} />
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -121,6 +125,40 @@ export default async function ProjectsPage() {
         ))}
       </div>
     </>
+  );
+}
+
+/** Everything built so far: the same list as /work, with the live address and the app's admin page. */
+function AllWork() {
+  const all = getProjects();
+  const url = new Map(getFileProjects().map((p) => [p.slug, p.url]));
+  return (
+    <Card title="All work" aside={`${all.length} projects`} className="mt-6">
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+        {KINDS.map((k) => {
+          const list = all.filter((p) => p.group === k.id);
+          return list.length > 0 && (
+            <section key={k.id}>
+              <h3 className="font-semibold">{k.label} <span className="font-normal text-faint">{list.length}</span></h3>
+              <ul className="mt-2 divide-y divide-surface-2">
+                {list.map((p) => (
+                  <li key={p.slug} className="flex items-start gap-3 py-3 sm:items-center">
+                    <ProjectIcon project={p} size={40} />
+                    <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+                    <div className="min-w-0 flex-1">
+                      <a href={url.get(p.slug) ?? p.detailHref} className="font-medium underline-offset-4 hover:underline">{p.name}</a>
+                      <p className="text-muted">{p.tagline}</p>
+                    </div>
+                    <StatusBadge status={p.status} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </Card>
   );
 }
 

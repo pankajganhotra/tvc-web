@@ -12,7 +12,7 @@ const STATUSES = [
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header onHero />
       <main id="main">
         <section className="hero">
           <div className="wrap hero-in">
@@ -29,11 +29,11 @@ export default function Home() {
               </div>
               <p className="hint">Drag the date on the register to see renewals come due.</p>
             </div>
-            <Register />
+            <div className="arch"><Register /></div>
           </div>
         </section>
 
-        <section id="statuses" className="band">
+        <section id="statuses" className="band tint">
           <div className="wrap split">
             <div>
               <h2>Five words, never just a colour.</h2>
@@ -64,7 +64,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="data" className="band">
+        <section id="data" className="band data">
           <div className="wrap split">
             <div>
               <h2>A tracker, not a verifier.</h2>
@@ -87,7 +87,7 @@ export default function Home() {
         </section>
 
         <section className="end">
-          <div className="wrap end-in">
+          <div className="end-in">
             <h2>Want it before it reaches Google Play?</h2>
             <p>Write to us and we will send you the test build when it is ready.</p>
             <a className="btn" href={EARLY}>Get early access</a>

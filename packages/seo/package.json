@@ -1,0 +1,20 @@
+{
+  "name": "@tvc/seo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./og": "./src/og.tsx"
+  },
+  "peerDependencies": {
+    "next": ">=15",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/node": "^22",
+    "next": "16.5.1",
+    "react": "19.3.0"
+  }
+}

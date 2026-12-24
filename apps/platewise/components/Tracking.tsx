@@ -1,25 +1,9 @@
 "use client";
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect } from "react";
 
-const KEYS = ["utm_source", "utm_campaign", "ref"] as const;
 // Anonymous page-view counter (TVC-9): host, path, utm_source, utm_campaign, ref, referrer host, server time.
 // No cookies, no storage, no visitor id. Create-only Firestore `visits` collection; see platewise/scripts/visits.py.
 const DB = "projects/tvc-platewise/databases/(default)/documents";
-
-/** Link to the web app that carries utm_source / utm_campaign / ref from the current visit. */
-export function AppLink({ href, ...rest }: ComponentProps<"a"> & { href: string }) {
-  const [h, setH] = useState(href);
-  useEffect(() => {
-    const q = new URLSearchParams(location.search);
-    const u = new URL(href);
-    KEYS.forEach((k) => {
-      const v = q.get(k);
-      if (v) u.searchParams.set(k, v.slice(0, 100));
-    });
-    setH(u.toString());
-  }, [href]);
-  return <a href={h} {...rest} />;
-}
 
 export function VisitCounter() {
   useEffect(() => {

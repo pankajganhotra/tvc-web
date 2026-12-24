@@ -1,5 +1,6 @@
 import Signup from "./signup";
 import Sketcher from "./sketcher";
+import { ThemeToggle } from "./ui/theme";
 
 const PLAN = [
   { f: "GPS tracking for runs and rides", d: "Live pace, distance, time and elevation." },
@@ -12,15 +13,12 @@ const PLAN = [
 export default function Home() {
   return (
     <>
-      <header>
-        <div className="wrap">
+      <header className="hero">
+        <div className="bar">
           <a className="logo disp" href="/">OpenPace</a>
-          <nav aria-label="Main"><a href="#plan">What&apos;s planned</a><a href="#join">Join the list</a></nav>
+          <nav aria-label="Main"><a href="#plan">What&apos;s planned</a><a href="#join">Join the list</a><ThemeToggle /></nav>
         </div>
-      </header>
-      <main>
-        <section className="hero">
-          <div className="wrap">
+          <div className="wrap herein">
             <div className="pitch">
               <p className="status"><span className="chip">In development</span> Android. Not on Google Play yet.</p>
               <h1 className="disp">Track every run and ride. Pay nothing.</h1>
@@ -35,7 +33,8 @@ export default function Home() {
               <figcaption>Tap the map to plot a route. The map is made up; the maths is real.</figcaption>
             </figure>
           </div>
-        </section>
+      </header>
+      <main>
 
         <section id="plan" aria-labelledby="plan-h">
           <div className="wrap split">
@@ -58,12 +57,12 @@ export default function Home() {
 
         <section className="zone-s" aria-labelledby="zone-h">
           <div className="wrap split">
-            <svg viewBox="0 0 320 200" aria-hidden="true" className="zonefig">
+            <div className="lens day"><svg viewBox="0 0 320 200" aria-hidden="true" className="zonefig">
               <defs><pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" className="zhatch" /></pattern></defs>
               <path className="course" d="M60 150 C110 120 120 60 180 70 S260 140 280 60" />
               <circle cx="60" cy="150" r="40" className="zone" fill="url(#h2)" />
               <circle cx="60" cy="150" r="6" className="home" />
-            </svg>
+            </svg></div>
             <div>
               <h2 id="zone-h" className="disp">Home stays home</h2>
               <p>A privacy zone trims the first and last stretch of every shared route, so nobody can trace a run back to your door. Try it on the map above: the hatched circles cover 200 m.</p>
@@ -71,7 +70,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="join" id="join" aria-labelledby="join-h">
+        <section className="join night" id="join" aria-labelledby="join-h">
           <div className="wrap">
             <h2 id="join-h" className="disp">Be first on the start line</h2>
             <p>Leave your email. We&apos;ll send the Google Play test invite when testing opens, and launch news. Nothing else.</p>

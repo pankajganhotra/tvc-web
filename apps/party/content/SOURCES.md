@@ -1,4 +1,6 @@
-# Tamasha content: fact sources (TVC-231)
+# Party game content: fact sources (TVC-231)
+
+All content is plain English (owner rule 2026-12-24). Keep the product name out of prompt text.
 
 Schema for every row: `{id, mode, pack, prompt, answer}`. Couples rows have `answer: null` (the partner guesses).
 `paid-packs.json` lists paid pack titles (`id`, `title`, `mode`, `price_inr`) with 3 sample rows each, for the Packs screen.
@@ -27,16 +29,20 @@ Before adding a trivia row, check it here. Time-bound records are phrased as eve
 - Raja Harishchandra: https://en.wikipedia.org/wiki/Raja_Harishchandra
 - Mother India Oscar nomination: https://en.wikipedia.org/wiki/Mother_India
 - Naatu Naatu / RRR Oscar: https://en.wikipedia.org/wiki/Naatu_Naatu
-- Sholay (Ramanagara, Dhanno, "Kitne aadmi the"): https://en.wikipedia.org/wiki/Sholay
+- Sholay (Ramanagara in Karnataka, Dhanno, "how many men": two): https://en.wikipedia.org/wiki/Sholay
 - 3 Idiots (Phunsukh Wangdu): https://en.wikipedia.org/wiki/3_Idiots
 - Hera Pheri (Laxmi Chit Fund): https://en.wikipedia.org/wiki/Hera_Pheri_(2000_film)
 - Andaz Apna Apna (Crime Master Gogo): https://en.wikipedia.org/wiki/Andaz_Apna_Apna
 - Mr. India (red light): https://en.wikipedia.org/wiki/Mr._India_(1987_film)
 - Koi... Mil Gaya (Jadoo, sunlight): https://en.wikipedia.org/wiki/Koi..._Mil_Gaya
 - Taare Zameen Par (dyslexia): https://en.wikipedia.org/wiki/Taare_Zameen_Par
-- Chak De! India ("Sattar minute"): https://en.wikipedia.org/wiki/Chak_De!_India
+- Lagaan (three years of tax waived): https://en.wikipedia.org/wiki/Lagaan
+- Chak De! India (70-minute speech): https://en.wikipedia.org/wiki/Chak_De!_India
 - Jab We Met (Geet from Bathinda): https://en.wikipedia.org/wiki/Jab_We_Met
 - ZNMD (La Tomatina): https://en.wikipedia.org/wiki/Zindagi_Na_Milegi_Dobara
+
+## friends: word-origins
+Etymonline entries (https://www.etymonline.com/word/<word>): shampoo, thug, bungalow, pyjamas, jungle, cot, bandana, dinghy, cheetah, khaki, punch (origin "five" is the traditional account, prompt says "is said to"), loot, bangle, chit, cushy, candy.
 
 ## friends: buzzer, streamer (general facts)
 - Octopus hearts: https://en.wikipedia.org/wiki/Octopus

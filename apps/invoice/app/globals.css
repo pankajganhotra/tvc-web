@@ -66,7 +66,7 @@ h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.02;letter-spacing:-.035em;mar
 .tabs{display:flex;width:100%;height:auto;gap:0;padding:0;background:none;border-bottom:1px solid var(--field);margin-bottom:24px;border-radius:0}
 .tab{position:relative;flex:1;height:auto;min-height:48px;border:0;background:none!important;box-shadow:none!important;font:inherit;font-weight:600;color:var(--graphite);cursor:pointer;border-radius:0;padding:0 4px}
 .tab span{display:inline-flex;align-items:baseline;gap:8px;position:relative}
-.tab small{font:500 .8125rem var(--mono);color:var(--faint)}
+.tab small{font:500 1rem var(--mono);color:var(--faint)}
 .tab[data-state=active]{color:var(--ink)}.tab[data-state=active] small{color:var(--ledger)}
 .tab .mark{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ledger)}
 .tab:hover{color:var(--ink)}
@@ -74,7 +74,7 @@ h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.02;letter-spacing:-.035em;mar
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .sect{margin-bottom:28px}
 .sect>legend{font-weight:700;font-size:1.0625rem;margin-bottom:12px;padding:0}
-.field{display:block;margin:0 0 14px;color:var(--graphite);font-size:.9375rem;font-weight:500}
+.field{display:block;margin:0 0 14px;color:var(--graphite);font-size:1rem;font-weight:500}
 .field>span{display:block;margin-bottom:6px}
 input,textarea{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:11px 13px;border:1px solid var(--field);border-radius:var(--r);background:var(--paper);min-height:48px;transition:border-color .15s,box-shadow .15s}
 textarea{resize:vertical}
@@ -91,7 +91,7 @@ input[type=number],input[type=date]{font-family:var(--mono)}
 .line .desc{grid-area:desc}.line .qty{grid-area:qty}.line .price{grid-area:price}.line .iconbtn{grid-area:x}
 .line .sum{display:none}
 .line label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.line.head{font-size:.875rem;color:var(--graphite);font-weight:600;padding-bottom:0}
+.line.head{font-size:1rem;color:var(--graphite);font-weight:600;padding-bottom:0}
 .line.head span:nth-child(4){display:none}
 .iconbtn{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:var(--graphite);border-radius:var(--r);cursor:pointer}
 .iconbtn svg{width:18px;height:18px}
@@ -110,7 +110,7 @@ input[type=number],input[type=date]{font-family:var(--mono)}
 .next svg{width:18px;height:18px;transition:transform .15s}.next:hover svg{transform:translateX(3px)}
 .filebtn{min-height:48px;height:auto;padding:0 18px;font-size:1rem;cursor:pointer;width:fit-content;border-color:var(--field);background:var(--paper)}
 .selbtn{width:100%;min-height:48px;height:auto!important;font-size:1rem;font-family:var(--mono);background:var(--paper);border-color:var(--field);border-radius:var(--r)}
-.small{margin:0;font-size:.9375rem;color:var(--graphite);text-align:center}
+.small{margin:0;font-size:1rem;color:var(--graphite);text-align:center}
 .muted{color:var(--graphite)}
 
 /* the paper: the one bold thing on the page */
@@ -144,7 +144,7 @@ input[type=number],input[type=date]{font-family:var(--mono)}
 #wl-after{margin-top:40px;max-width:560px}
 .wl h2,.faq h2{font-size:clamp(1.75rem,2.6vw,2.25rem);letter-spacing:-.02em;line-height:1.2;margin:0 0 8px}
 .wl p.muted{margin:0 0 20px}
-.ask{margin:0 0 20px}.ask legend{color:var(--graphite);font-weight:500;font-size:.9375rem;margin-bottom:8px;padding:0}
+.ask{margin:0 0 20px}.ask legend{color:var(--graphite);font-weight:500;font-size:1rem;margin-bottom:8px;padding:0}
 .opts{display:flex;gap:10px;flex-wrap:wrap}
 .opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--field);border-radius:999px;cursor:pointer;font-weight:500;background:var(--paper)}
 .opt:has([data-state=checked]){border-color:var(--ledger);background:var(--ledger-wash)}
@@ -184,7 +184,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px}
   .grid3{grid-template-columns:1fr 1fr}.grid3 .field:first-child{grid-column:1/-1}
   .line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;grid-template-areas:"desc desc x" "qty price x";padding:12px 0;border-bottom:1px solid var(--field)}
   .line.head{display:none}
-  .line label>span{position:static;width:auto;height:auto;clip:auto;display:block;font-size:.875rem;color:var(--graphite);margin-bottom:4px}
+  .line label>span{position:static;width:auto;height:auto;clip:auto;display:block;font-size:1rem;color:var(--graphite);margin-bottom:4px}
   .line .iconbtn{align-self:start}
   .paper{padding:32px 20px 24px;font-size:.875rem}
   .paper header{margin-bottom:28px}

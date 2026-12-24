@@ -37,7 +37,7 @@ function Hero({ p, l, wa }: { p: Prospect; l: Layout; wa: string }) {
 function Visit({ p, wa }: { p: Prospect; wa: string }) {
   const q = encodeURIComponent(p.address ?? p.area);
   return (
-    <section className="visit reveal" id="visit" aria-labelledby="v">
+    <section className="visit" id="visit" aria-labelledby="v">
       <div className="visit-copy">
         <h2 id="v">Visit us</h2>
         <dl className="facts">
@@ -63,7 +63,7 @@ function Foot({ p }: { p: Prospect }) {
 
 function Card({ l, i, s, children }: { l: Layout; i: number; s: Service; children?: React.ReactNode }) {
   return (
-    <li className="card reveal">
+    <li className="card">
       <div className="ph"><img src={card(l, i)} alt="" loading="lazy" decoding="async" width={640} height={800} /></div>
       <div className="card-body">
         <h3>{s.name}</h3>

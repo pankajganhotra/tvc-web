@@ -1,5 +1,4 @@
 {
   "framework": "nextjs",
-  "enableAffectedProjectsDeployments": true,
-  "git": { "deploymentEnabled": { "main": false } }
+  "git": { "deploymentEnabled": false }
 }

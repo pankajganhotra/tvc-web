@@ -22,7 +22,7 @@ function Inner() {
           <p><b>{score}</b><span>%</span></p>
         </div>
         <p className="lede">{score >= 80 ? "They finish each other's answers." : score >= 50 ? "They know each other. Mostly." : "Lots left to learn. That's the fun part."}</p>
-        <footer><b>{BRAND.name}</b><span>Play free at {site}</span></footer>
+        <footer><b>{BRAND.name}</b>{site && <span>Play free at {site}</span>}</footer>
       </article>
     </main>
   );

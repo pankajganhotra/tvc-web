@@ -84,14 +84,14 @@ label { display: block; color: var(--mist); font-weight: 600; margin-top: 20px; 
 
 .reveal-wrap { display: grid; grid-template-columns: 1fr minmax(260px, 26%); gap: 4vw; align-items: start; }
 .reveal { display: grid; gap: 1.6vh; margin-top: 3vh; }
-.reveal li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 2vh 0 2vh; border-top: 2px solid var(--dusk-2); }
+.reveal > li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 2vh 0 2vh; border-top: 2px solid var(--dusk-2); }
 .reveal .ans { font: 400 clamp(1.6rem, 2.6vw, 3.2rem)/1.15 var(--display); }
 .reveal .who { color: var(--mist); font-size: clamp(1rem, 1.25vw, 1.5rem); text-align: right; }
 .reveal .who b { color: var(--ivory); }
-.reveal .fooled, .reveal li > .meta { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+.reveal .fooled, .reveal > li > .meta { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
 .reveal .fooled > span { color: var(--mist); font-size: clamp(1rem, 1.2vw, 1.4rem); }
-.reveal li.real { border-top-color: var(--paan); }
-.reveal li.real .ans, .reveal li.real .who b { color: var(--paan); }
+.reveal > li.real { border-top-color: var(--paan); }
+.reveal > li.real .ans, .reveal > li.real .who b { color: var(--paan); }
 .board { background: var(--dusk); border-radius: 24px; padding: 3vh 2vw; display: grid; gap: 2vh; }
 .board h2 { font: 400 clamp(1.4rem, 2vw, 2.4rem) var(--display); }
 .board li, .podium li { display: flex; align-items: center; gap: 12px; padding: 1vh 0; font-weight: 600; font-size: clamp(1.05rem, 1.35vw, 1.6rem); }
@@ -153,7 +153,8 @@ html:has(.obs), html:has(.obs) body { background: transparent; }
 .brandbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
 .brandbar b { font: 400 1.6rem var(--display); color: var(--ivory); }
 .brandbar nav { display: flex; gap: 24px; }
-.hero { display: grid; gap: 24px; padding: 12vh 0 8vh; justify-items: start; }
+.hero { display: grid; gap: 24px; padding: 12vh 0 8vh; justify-items: start; position: relative; }
+.hero-bell { position: absolute; right: 0; top: 10vh; width: min(30vw, 400px); height: auto; filter: drop-shadow(0 40px 60px rgb(0 0 0 / .45)); transform: rotate(-8deg); pointer-events: none; }
 .hero.narrow { padding-bottom: 6vh; }
 .hero .prompt { font-size: clamp(2.8rem, 7.5vw, 7rem); max-width: 14ch; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
@@ -191,6 +192,7 @@ html:has(.obs), html:has(.obs) body { background: transparent; }
   .answers, .steps { grid-template-columns: 1fr; }
   .timer { min-width: 40%; }
   .hero { padding: 8vh 0 6vh; }
+  .hero-bell { display: none; }
 }
 
 /* Motion: one orchestrated moment per screen, all off for reduced motion */
@@ -198,7 +200,7 @@ html:has(.obs), html:has(.obs) body { background: transparent; }
   .btn, .opt, .chip { transition: background-color .15s, border-color .15s, color .15s, transform .12s var(--ease); }
   .btn:active:not(:disabled), .opt:active:not(:disabled) { transform: scale(.97); }
   .timer .track span { transition: transform .25s linear; }
-  .reveal li { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * .9s); }
+  .reveal > li { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * .9s); }
   .answers li, .packs li, .podium li { animation: rise .5s var(--ease) both; animation-delay: calc(var(--i, 0) * .08s); }
   .chip { animation: pop .35s var(--ease) both; }
   .bell { transition: transform .12s var(--ease); }

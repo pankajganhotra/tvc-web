@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { API } from "../components/api";
 import { BRAND } from "../lib/brand";
+import { BellArt } from "../components/Bell";
 
 const STEPS = [
   ["Read the question", "A strange-but-true fact appears on the big screen, with one word missing."],
@@ -28,6 +29,7 @@ export default function Home() {
     <main className="home">
       <header className="brandbar"><b>{BRAND.name}</b><nav><a className="link" href="/packs">Packs</a><a className="link" href="/join">Join a game</a></nav></header>
       <section className="hero">
+        <BellArt className="hero-bell" />
         <h1 className="prompt">Lie well. Spot the truth.</h1>
         <p className="lede">{BRAND.pitch} 3 to 12 players, one big screen, no app and no sign-up.</p>
         <div className="cta">

@@ -49,4 +49,14 @@ export function mapsHref(f: Pick<EventFunction, "mapsUrl" | "venue">): string | 
   return v ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}` : null;
 }
 
+/** Google Calendar link for a function: three hours from its start, or the whole day when no time is set. */
+export function calendarHref(f: EventFunction, names: string): string | null {
+  if (!f.date || !/^\d{4}-\d{2}-\d{2}$/.test(f.date)) return null;
+  const at = f.time && /^\d{1,2}:\d{2}$/.test(f.time) ? new Date(`${f.date}T${f.time.padStart(5, "0")}:00+05:30`) : null;
+  const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const next = new Date(new Date(`${f.date}T00:00:00Z`).getTime() + 864e5).toISOString().slice(0, 10);
+  const dates = at ? `${stamp(at)}/${stamp(new Date(at.getTime() + 3 * 36e5))}` : `${f.date}/${next}`.replaceAll("-", "");
+  return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: `${f.name}: ${names}`, dates, location: f.venue ?? "" })}`;
+}
+
 export const isInvite = (s: { design?: string; functions?: unknown[] }) => Boolean(s.design) || (s.functions?.length ?? 0) > 0;

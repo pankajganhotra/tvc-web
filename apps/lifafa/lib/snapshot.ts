@@ -1,5 +1,6 @@
 import "server-only";
 import type { EventFunction } from "./invite";
+import { THEMES, themeDemoCode, type ThemeId } from "./themes";
 
 export interface PublicGoal { id: string; title: string; icon: string; pctFunded: number; confirmedPaise?: number; targetPaise?: number }
 export interface Snapshot {
@@ -53,7 +54,20 @@ const art = Object.fromEntries(ART.map(([design, type, names, families, msg], i)
   const code = `DEM0ART0${i + 1}`;
   return [code, { ...demo, shareCode: code, title: names, coupleNames: names, type, design, families, inviteMessage: msg } satisfies Snapshot];
 }));
-const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo, ...art };
+// One sample per painted theme, linked from the gallery on the home page. Names are made up.
+const SAMPLE: Record<ThemeId, [names: string, families: string, message: string]> = {
+  mahal: ["Akash & Diya", "With the blessings of the Mathur and Sethi families", "Three days of music, food and dancing. Please come."],
+  jheel: ["Tara & Kabir", "Together with our families", "Join us by the lake. The boats leave the ghat at five."],
+  mandir: ["Ananya & Rohan", "With the blessings of the Deshpande and Iyer families", "With Ganpati's blessings, we begin. Be part of it."],
+  gopuram: ["Meenakshi & Arjun", "With the blessings of the Raman and Pillai families", "The muhurtham is early. The filter coffee is earlier."],
+  bagh: ["Radhika & Kishan", "With love from the Goyal and Khanna families", "A garden, a hundred roses and everyone we love."],
+  raat: ["Padmini & Vikram", "The Rathore and Shekhawat families", "Come for the dholak, stay for the aunties' dance-off."],
+};
+const themed = Object.fromEntries((Object.keys(THEMES) as ThemeId[]).map((id) => {
+  const [names, families, inviteMessage] = SAMPLE[id], code = themeDemoCode(id);
+  return [code, { ...demo, shareCode: code, title: names, coupleNames: names, design: id, families, inviteMessage } satisfies Snapshot];
+}));
+const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo, ...art, ...themed };
 
 // Firestore REST values → plain JSON (publicSnapshots is world-readable by the rules).
 type FsValue = { stringValue?: string; integerValue?: string; doubleValue?: number; booleanValue?: boolean;

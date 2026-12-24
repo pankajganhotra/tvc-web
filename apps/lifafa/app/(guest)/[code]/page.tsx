@@ -5,7 +5,10 @@ import { GoalIcon } from "../goal-icon";
 import { isInvite } from "@/lib/invite";
 import { GiveForm } from "./give-form";
 import { FunctionsList, InviteCard } from "./invite";
+import { Blessing, Mandap, PaintedFunctions, PaintedHero } from "./painted";
 import { RsvpForm } from "./rsvp-form";
+import { Scene } from "./scene";
+import { themeOf, themeVars } from "@/lib/themes";
 
 const OCCASION: Record<string, string> = {
   wedding: "Wedding", reception: "Reception", housewarming: "Griha pravesh", baby_shower: "Baby shower", birthday: "Birthday",
@@ -70,11 +73,16 @@ function InvitePage({ snap }: { snap: Snapshot }) {
   const main = snap.date || functions.find((f) => f.date)?.date || "";
   const showShagun = snap.shagunOn !== false && Boolean(snap.vpa);
   const rsvp = !closed && snap.rsvpOpen !== false && functions.length > 0;
-  return (
-    <main className="mx-auto max-w-2xl px-5 pt-10 pb-20 sm:pt-16">
-      <InviteCard design={snap.design ?? ""} coupleNames={snap.coupleNames} families={snap.families} inviteMessage={snap.inviteMessage}
-        occasion={OCCASION[snap.type] ?? "celebration"} dateLabel={longDate(main)} />
-      <FunctionsList functions={functions} />
+  const theme = themeOf(snap.design), occasion = OCCASION[snap.type] ?? "celebration";
+  const first = functions.filter((f) => f.date).sort((a, b) => `${a.date} ${a.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`))[0];
+  const start = first ? `${first.date}T${/^\d{2}:\d{2}$/.test(first.time ?? "") ? first.time : "00:00"}:00+05:30` : snap.date ? `${snap.date}T00:00:00+05:30` : undefined;
+  const body = (
+    <main className={theme ? "" : "mx-auto max-w-2xl px-5 pt-10 pb-20 sm:pt-16"}>
+      {theme ? <><PaintedHero t={theme} names={snap.coupleNames} occasion={occasion} dateLabel={longDate(main)} /><Blessing t={theme} families={snap.families} message={snap.inviteMessage} start={start} /><PaintedFunctions functions={functions} names={snap.coupleNames} /><Mandap t={theme} /></>
+        : <InviteCard design={snap.design ?? ""} coupleNames={snap.coupleNames} families={snap.families} inviteMessage={snap.inviteMessage}
+        occasion={occasion} dateLabel={longDate(main)} />}
+      <div className={theme ? "relative z-10 mx-auto max-w-2xl px-5 pb-28" : ""}>
+      {!theme && <FunctionsList functions={functions} />}
       {rsvp && <RsvpForm eventId={snap.eventId} project={process.env.FIREBASE_PROJECT_ID} functions={functions.map(({ id, name }) => ({ id, name }))}
         deadline={snap.rsvpBy ? longDate(snap.rsvpBy) : undefined} />}
       {showShagun && (closed ? (
@@ -92,8 +100,10 @@ function InvitePage({ snap }: { snap: Snapshot }) {
       <footer className="mt-16 text-center text-base text-ink-soft">
         <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">Made with Shagun Lifafa</a>
       </footer>
+      </div>
     </main>
   );
+  return theme ? <div className="iv-page" style={themeVars(theme)}><Scene names={snap.coupleNames} hi={theme.hi} cover={`/art/${theme.id}/cover.webp`} dateLabel={longDate(main)} fx={theme.fx} music={theme.music}>{body}</Scene></div> : body;
 }
 
 function GoalList({ goals }: { goals: Snapshot["goals"] }) {

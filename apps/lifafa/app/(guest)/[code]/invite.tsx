@@ -4,7 +4,7 @@ import { MOTIFS, PAD } from "./motifs";
 // Long names step down a size instead of breaking mid-word (the longest word decides as much as the total
 // length); Devanagari is set in the same display face.
 const SIZES = ["text-[clamp(2.5rem,11vw,4.25rem)]", "text-[clamp(2rem,8vw,3.25rem)]", "text-[clamp(1.75rem,6.5vw,2.625rem)]", "text-[clamp(1.5rem,5.6vw,2.25rem)]"];
-const nameSize = (n: string) => {
+export const nameSize = (n: string) => {
   const word = Math.max(...n.split(/\s+/).map((w) => w.length));
   const byLen = n.length <= 18 ? 0 : n.length <= 34 ? 1 : 2;
   const byWord = word <= 10 ? 0 : word <= 14 ? 1 : word <= 16 ? 2 : 3;

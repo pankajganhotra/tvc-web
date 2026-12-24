@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
 
 const TYPES = ["Mobile app", "Web product", "Audit / rescue", "Other"];
 const BUDGETS = ["Under $5k", "$5–15k", "$15k+", "Not sure"];
@@ -46,6 +47,7 @@ export function LeadForm({ email }: { email: string }) {
       "",
       `${d.get("message")}`,
     ].join("\n");
+    track("start_project", { type });
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Project brief: ${type}`)}&body=${encodeURIComponent(body)}`;
   }
 

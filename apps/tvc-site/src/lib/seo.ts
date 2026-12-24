@@ -9,7 +9,7 @@ export function site(): Site {
     title: `${shortName} - apps and products, built and shipped`,
     description: "TVC is an independent studio that builds and ships mobile apps, and engineers products for founders end to end.",
     summary: "TVC (TheVibeCoder) is an independent studio that builds and ships Android apps and web products, and takes on product engineering work for founders.",
-    paths: ["/", "/work", "/privacy"],
+    paths: ["/", "/work", "/tools", "/privacy"],
     kind: "Organization",
   };
 }

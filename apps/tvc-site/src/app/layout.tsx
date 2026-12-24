@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description:
     "TVC is an independent studio that builds and ships mobile apps, and engineers products for founders end to end.",
   authors: [{ name: developer.displayName, url: developer.website }],
-  openGraph: { siteName, url: developer.website, type: "website" },
-  alternates: { canonical: "/" },
+  openGraph: { siteName, url: "./", type: "website" },
+  alternates: { canonical: "./" },
   twitter: { card: "summary_large_image" },
 };
 

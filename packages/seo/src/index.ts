@@ -52,9 +52,11 @@ export function metadata(s: Site, path = "./") {
   } as const;
 }
 
+const label = (p: string) => (p === "/" ? "Home" : p.split("/").filter(Boolean).pop()!.replace(/[-_]/g, " ").replace(/^./, (c) => c.toUpperCase()));
+
 export function llmsTxt(s: Site): string {
   const lines = [`# ${s.name}`, "", `> ${s.summary ?? s.description}`, "", "## Pages", ""];
-  for (const p of s.paths ?? ["/"]) lines.push(`- [${p === "/" ? "Home" : p}](${abs(s, p)})`);
+  for (const p of s.paths ?? ["/"]) lines.push(`- [${label(p)}](${abs(s, p)})`);
   for (const [label, href, note] of s.links ?? []) lines.push(`- [${label}](${abs(s, href)})${note ? `: ${note}` : ""}`);
   return lines.join("\n") + "\n";
 }

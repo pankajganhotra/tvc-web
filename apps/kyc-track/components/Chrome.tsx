@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ui/theme";
 
 export const EARLY = "mailto:support@thevibecoder.co.in?subject=KYC%20Track%20early%20access";
 
@@ -6,7 +7,7 @@ function Brand() {
   return (
     <Link href="/" className="brand">
       <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-        <rect x="1" y="1" width="26" height="26" rx="7" fill="var(--teal)" />
+        <rect x="1" y="1" width="26" height="26" rx="7" fill="var(--teal-btn)" />
         <path d="M8 8.5h12M8 14h7M8 19.5h5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
         <path d="m16.5 19 2 2 4-4.5" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -15,9 +16,9 @@ function Brand() {
   );
 }
 
-export function Header() {
+export function Header({ onHero = false }: { onHero?: boolean }) {
   return (
-    <header className="nav">
+    <header className={onHero ? "nav on-hero" : "nav"}>
       <div className="wrap nav-in">
         <Brand />
         <nav aria-label="Primary" className="nav-links">
@@ -26,6 +27,7 @@ export function Header() {
           <Link href="/#data">Your data</Link>
         </nav>
         <a className="btn btn-sm" href={EARLY}>Get early access</a>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -40,8 +40,9 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
   const frame = "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-[var(--glass-line)] bg-surface-2";
   const loading = eager ? "eager" : "lazy";
   if (project.cover) {
+    // The live page set on a dark plate like a print on a desk: inset top-left, bleeding off the bottom right, with a real shadow.
     return (
-      <div className={frame}>
+      <div className={`${frame} bg-[var(--surface)]`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.cover}
@@ -49,7 +50,7 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
           width={1200}
           height={750}
           loading={loading}
-          className="size-full object-cover object-top transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="absolute top-[9%] left-[7%] w-full max-w-none rounded-tl-[10px] shadow-print transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:-translate-x-[1.5%] group-hover:-translate-y-[2%] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
         />
       </div>
     );
@@ -67,7 +68,7 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
               width={180}
               height={320}
               loading={loading}
-              className="h-[112%] w-auto rounded-t-[18px] border border-white/10 object-cover object-top shadow-[0_24px_48px_-16px_rgb(0_0_0/0.7)] transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:-translate-y-[3%] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+              className="h-[112%] w-auto rounded-t-[18px] border border-white/10 object-cover object-top shadow-phone transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:-translate-y-[3%] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
             />
           ))}
         </div>
@@ -82,20 +83,19 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
 }
 
 /** One structure for every project: preview, then icon, name and status, then one line on what it is. */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, eager = false }: { project: Project; eager?: boolean }) {
   const external = project.detailHref.startsWith("http");
   const body = (
     <>
-      <Stage project={project} />
+      <Stage project={project} eager={eager} />
       <div className="mt-4 flex items-start gap-3">
         <ProjectIcon project={project} size={40} />
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="truncate text-lead leading-tight font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent-text">{project.name}</h3>
-            <StatusBadge status={project.status} />
-          </div>
+          <h3 className="truncate text-lead leading-tight font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent-text">{project.name}</h3>
           <p className="mt-1 line-clamp-2 text-muted">{project.tagline}</p>
-          {project.category && <p className="mt-1 text-small text-faint">{project.category}</p>}
+          <p className="mt-1 text-small text-faint">
+            {[project.category, STATUS_UI[project.status].label].filter(Boolean).join(", ")}
+          </p>
         </div>
       </div>
     </>

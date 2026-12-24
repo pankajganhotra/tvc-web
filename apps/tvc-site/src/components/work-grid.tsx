@@ -47,7 +47,7 @@ export function WorkGrid({ projects, tabs, initial }: { projects: Project[]; tab
 
         <motion.ul layout className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((p) => (
+            {shown.map((p, i) => (
               <motion.li
                 key={p.slug}
                 layout
@@ -56,7 +56,7 @@ export function WorkGrid({ projects, tabs, initial }: { projects: Project[]; tab
                 exit={{ opacity: 0, scale: 0.97 }}
                 className="min-w-0"
               >
-                <ProjectCard project={p} />
+                <ProjectCard project={p} eager={i < 3} />
               </motion.li>
             ))}
           </AnimatePresence>

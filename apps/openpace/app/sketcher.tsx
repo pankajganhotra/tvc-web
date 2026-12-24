@@ -45,7 +45,7 @@ export default function Sketcher() {
   const tri = start ? `${start[0]},${start[1] - 12} ${start[0] - 10.4},${start[1] + 6} ${start[0] + 10.4},${start[1] + 6}` : "";
 
   return (
-    <div className="sketch">
+    <div className="sketch day">
       <svg ref={svg} viewBox="0 0 600 420" onPointerUp={add} role="img"
         aria-label={`Made-up orienteering map with a ${km.toFixed(1)} km route. Click or tap the map to add points.`}>
         <defs>

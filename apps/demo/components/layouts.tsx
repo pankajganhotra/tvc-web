@@ -1,8 +1,7 @@
-"use client";
-import { useEffect, useState } from "react";
 import type { Layout, Prospect, Service } from "@/lib/types";
 import { waLink } from "@/lib/palette";
 import { IMG, COPY, card, kindLabel } from "@/lib/kinds";
+import { Step, MobileBar, OrderBar, Pick, BookPanel } from "./islands";
 
 const tel = (p: Prospect) => `tel:${p.phone.replace(/\s/g, "")}`;
 
@@ -76,24 +75,9 @@ function Card({ l, i, s, children }: { l: Layout; i: number; s: Service; childre
   );
 }
 
-/** Phone-only actions, shown once the hero (which has the same buttons) scrolls away. */
-function MobileBar({ p, wa, label }: { p: Prospect; wa: string; label: string }) {
-  const [hide, setHide] = useState(false);
-  useEffect(() => {
-    const h = document.querySelector(".hero-copy .actions");
-    if (!h) return setHide(false);
-    const io = new IntersectionObserver(([e]) => setHide(e.isIntersecting));
-    io.observe(h); return () => io.disconnect();
-  }, []);
-  return <div className="mbar" data-hide={hide}><a className="btn" href={wa}>{label}</a><a className="btn ghost dark" href={tel(p)} aria-label={`Call ${p.phone}`}>Call</a></div>;
-}
-
 export function Booking({ p }: { p: Prospect }) {
-  const [svc, setSvc] = useState(p.services[0]?.name ?? "");
-  const [when, setWhen] = useState("Morning");
-  const [who, setWho] = useState("");
-  const msg = `Hi ${p.name}, I'd like to book ${svc} (${when.toLowerCase()} preferred).${who ? " Name: " + who : ""}`;
   const wa = waLink(p.phone, `Hi ${p.name}, I'd like to book a visit.`);
+  const first = p.services[0]?.name ?? "";
   return (
     <>
       <Hero p={p} l="booking" wa={wa} />
@@ -102,24 +86,9 @@ export function Booking({ p }: { p: Prospect }) {
           <div>
             <h2 id="s">Services</h2>
             <ul className="cards two">{p.services.map((s, i) => (
-              <Card key={s.name} l="booking" i={i} s={s}>
-                <button type="button" className="pick" aria-pressed={svc === s.name} onClick={() => setSvc(s.name)}>{svc === s.name ? "Selected" : "Choose"}<span className="sr"> {s.name}</span></button>
-              </Card>))}</ul>
+              <Card key={s.name} l="booking" i={i} s={s}><Pick name={s.name} first={first} /></Card>))}</ul>
           </div>
-          <aside className="panel" aria-labelledby="b">
-            <h2 id="b">Request a visit</h2>
-            <fieldset><legend>Service</legend>
-              <div className="chips">{p.services.map((s) => (
-                <button key={s.name} type="button" aria-pressed={svc === s.name} onClick={() => setSvc(s.name)}>{s.name}</button>))}</div>
-            </fieldset>
-            <fieldset><legend>Preferred time of day</legend>
-              <div className="chips">{["Morning", "Afternoon", "Evening"].map((t) => (
-                <button key={t} type="button" aria-pressed={when === t} onClick={() => setWhen(t)}>{t}</button>))}</div>
-            </fieldset>
-            <label className="field">Your name<input value={who} onChange={(e) => setWho(e.target.value)} autoComplete="name" /></label>
-            <a className="btn wide" href={waLink(p.phone, msg)}>Send request on WhatsApp</a>
-            <p className="fine">Your request opens as a WhatsApp message to {p.name}. We reply to confirm a time.</p>
-          </aside>
+          <BookPanel p={p} />
         </section>
         <Visit p={p} wa={wa} />
       </main>
@@ -130,11 +99,6 @@ export function Booking({ p }: { p: Prospect }) {
 }
 
 export function Food({ p }: { p: Prospect }) {
-  const [qty, setQty] = useState<Record<string, number>>({});
-  const items = Object.entries(qty).filter(([, n]) => n > 0);
-  const total = items.reduce((a, [, n]) => a + n, 0);
-  const set = (k: string, d: number) => setQty((q) => ({ ...q, [k]: Math.max(0, (q[k] ?? 0) + d) }));
-  const msg = `Hi ${p.name}, I'd like to order:\n` + items.map(([k, n]) => `${n} x ${k}`).join("\n");
   const wa = waLink(p.phone, `Hi ${p.name}, I'd like to place an order.`);
   return (
     <>
@@ -143,22 +107,12 @@ export function Food({ p }: { p: Prospect }) {
         <section id="menu" aria-labelledby="m">
           <div className="sec-head"><h2 id="m">Menu</h2><p>Tap + to add a dish. Your list goes to us on WhatsApp.</p></div>
           <ul className="cards">{p.services.map((s, i) => (
-            <Card key={s.name} l="food" i={i} s={s}>
-              <span className="step">
-                <button type="button" aria-label={`Remove one ${s.name}`} onClick={() => set(s.name, -1)} disabled={!qty[s.name]}>−</button>
-                <output aria-live="polite">{qty[s.name] ?? 0}</output>
-                <button type="button" aria-label={`Add one ${s.name}`} onClick={() => set(s.name, 1)}>+</button>
-              </span>
-            </Card>))}</ul>
+            <Card key={s.name} l="food" i={i} s={s}><Step name={s.name} /></Card>))}</ul>
         </section>
         <Visit p={p} wa={wa} />
       </main>
       <Foot p={p} />
-      <div className={`bar ${total ? "on" : ""}`}>
-        {total
-          ? <a className="btn wide" href={waLink(p.phone, msg)}>Send order ({total} item{total > 1 ? "s" : ""}) on WhatsApp</a>
-          : <MobileBar p={p} wa={wa} label="Order on WhatsApp" />}
-      </div>
+      <OrderBar p={p} wa={wa} />
     </>
   );
 }

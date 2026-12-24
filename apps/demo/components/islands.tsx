@@ -76,3 +76,17 @@ export function BookPanel({ p }: { p: Prospect }) {
     </aside>
   );
 }
+
+/** Google's map iframe is heavy; mount it only once its box is on screen. */
+export function MapFrame({ q, label }: { q: string; label: string }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector(".map");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  return on
+    ? <iframe title={`Map of ${label}`} src={`https://maps.google.com/maps?q=${q}&z=14&output=embed`} referrerPolicy="no-referrer-when-downgrade" />
+    : <a className="map-ph" href={`https://www.google.com/maps/search/?api=1&query=${q}`}>Open {label} in Google Maps</a>;
+}

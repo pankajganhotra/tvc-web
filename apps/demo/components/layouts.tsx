@@ -1,7 +1,7 @@
 import type { Layout, Prospect, Service } from "@/lib/types";
 import { waLink } from "@/lib/palette";
 import { IMG, COPY, card, kindLabel } from "@/lib/kinds";
-import { Step, MobileBar, OrderBar, Pick, BookPanel } from "./islands";
+import { Step, MobileBar, OrderBar, Pick, BookPanel, MapFrame } from "./islands";
 
 const tel = (p: Prospect) => `tel:${p.phone.replace(/\s/g, "")}`;
 
@@ -51,7 +51,7 @@ function Visit({ p, wa }: { p: Prospect; wa: string }) {
         </div>
       </div>
       <div className="map">
-        <iframe title={`Map of ${p.address ?? p.area}`} src={`https://maps.google.com/maps?q=${q}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <MapFrame q={q} label={p.address ?? p.area} />
       </div>
     </section>
   );

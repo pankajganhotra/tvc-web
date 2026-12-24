@@ -1,5 +1,6 @@
 import "server-only";
 import type { EventFunction } from "./invite";
+import { THEMES, themeDemoCode, type ThemeId } from "./themes";
 
 export interface PublicGoal { id: string; title: string; icon: string; pctFunded: number; confirmedPaise?: number; targetPaise?: number }
 export interface Snapshot {
@@ -37,7 +38,36 @@ const legacyDemo: Snapshot = {
   vpa: "demo@okaxis", payeeName: "Kabir Mehta", status: "live", thankYou: "Thank you for being part of our day.",
   goals: demo.goals,
 };
-const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo };
+// One demo per TVC-194 occasion design, filled with the hard cases: long names, Hindi lines, long messages.
+// Demo mode only (no Firestore, or LIFAFA_DEMO=1), like DEM0WED01. Codes DEM0ART01..DEM0ART08.
+const ART: [string, string, string, string?, string?][] = [
+  ["vivah", "wedding", "Aishwarya Lakshmi Venkataraman & Siddharth Raghunathan", "श्रीमती सुशीला एवं श्री रमेश वेंकटरमन के आशीर्वाद से"],
+  ["haldi", "wedding", "Gurpreet & Harleen", "With love from the Sandhu and Grewal families", "Come in old clothes. You will be yellow by noon."],
+  ["mehndi", "wedding", "निधि और आर्यन", "शर्मा एवं अग्रवाल परिवार की ओर से", "हाथों में मेहंदी, दिल में खुशी। आप ज़रूर आइए।"],
+  ["sangeet", "wedding", "Ananya Chattopadhyay & Rohan Deshpande", undefined, "One night of dholak, filmi songs and the aunties' dance-off. Bring your best steps."],
+  ["chandni", "reception", "Fatima & Imran", "Mr and Mrs Qureshi request the pleasure of your company"],
+  ["janamdin", "birthday", "Kabir turns 1", undefined, "Cake, balloons and a very sleepy guest of honour."],
+  ["griha", "housewarming", "The Raghavan family", "हमारे नए घर में आपका स्वागत है", "Join us for the puja, then lunch on the terrace."],
+  ["godh", "baby_shower", "Priya Venkatasubramanian", "With love from both families", "A morning of bangles, songs and blessings for the mother-to-be."],
+];
+const art = Object.fromEntries(ART.map(([design, type, names, families, msg], i) => {
+  const code = `DEM0ART0${i + 1}`;
+  return [code, { ...demo, shareCode: code, title: names, coupleNames: names, type, design, families, inviteMessage: msg } satisfies Snapshot];
+}));
+// One sample per painted theme, linked from the gallery on the home page. Names are made up.
+const SAMPLE: Record<ThemeId, [names: string, families: string, message: string]> = {
+  mahal: ["Akash & Diya", "With the blessings of the Mathur and Sethi families", "Three days of music, food and dancing. Please come."],
+  jheel: ["Tara & Kabir", "Together with our families", "Join us by the lake. The boats leave the ghat at five."],
+  mandir: ["Ananya & Rohan", "With the blessings of the Deshpande and Iyer families", "With Ganpati's blessings, we begin. Be part of it."],
+  gopuram: ["Meenakshi & Arjun", "With the blessings of the Raman and Pillai families", "The muhurtham is early. The filter coffee is earlier."],
+  bagh: ["Radhika & Kishan", "With love from the Goyal and Khanna families", "A garden, a hundred roses and everyone we love."],
+  raat: ["Padmini & Vikram", "The Rathore and Shekhawat families", "Come for the dholak, stay for the aunties' dance-off."],
+};
+const themed = Object.fromEntries((Object.keys(THEMES) as ThemeId[]).map((id) => {
+  const [names, families, inviteMessage] = SAMPLE[id], code = themeDemoCode(id);
+  return [code, { ...demo, shareCode: code, title: names, coupleNames: names, design: id, families, inviteMessage } satisfies Snapshot];
+}));
+const demos: Record<string, Snapshot> = { [DEMO_CODE]: demo, [LEGACY_DEMO_CODE]: legacyDemo, ...art, ...themed };
 
 // Firestore REST values → plain JSON (publicSnapshots is world-readable by the rules).
 type FsValue = { stringValue?: string; integerValue?: string; doubleValue?: number; booleanValue?: boolean;

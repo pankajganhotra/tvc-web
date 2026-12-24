@@ -5,7 +5,7 @@ import { routes, type VercelConfig } from "@vercel/config/v1";
 // site when a push to main changes it (PR previews on: Vercel Pro, 2026-12-23).
 export const config: VercelConfig = {
   framework: "nextjs",
-  git: { deploymentEnabled: { main: false } },
+  git: { deploymentEnabled: false },
   buildCommand: "bash scripts/fetch-registry.sh && pnpm check && pnpm build",
   installCommand: "pnpm install --frozen-lockfile",
   redirects: [

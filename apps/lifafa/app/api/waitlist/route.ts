@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { MONTHS } from "../../months";
+import { MONTHS } from "../../(site)/months";
 
 // Saves one Lifafa Invites waitlist entry to Firestore (tvc-lifafa project, `inviteWaitlist`, create-only rules:
 // nobody can read entries back from the web). Works with JS (fetch, JSON reply) and without (form post, redirect).

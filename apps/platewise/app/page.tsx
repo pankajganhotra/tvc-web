@@ -1,131 +1,115 @@
 import Image from "next/image";
-import { Header, Footer, APP_URL } from "@/components/Chrome";
-import { AppLink } from "@/components/Tracking";
-import { Plate } from "@/components/Plate";
+import { Header, Footer, ACCESS_URL } from "@/components/Chrome";
 
-const steps = [
-  { n: "01", t: "Snap or type", d: "Take a photo, pick one from your gallery, or just write it: “2 aloo paratha with curd”." },
-  { n: "02", t: "Check the dishes", d: "Each dish gets a name and a portion in katoris, rotis, plates or pieces. Anything PlateWise is unsure of is marked for you to check." },
-  { n: "03", t: "Fix in a tap", d: "Ate half, or seconds? Tap ½×, 1.5× or 2× and the calories and protein land in today’s log." },
-];
-
-const plan: [string, string][] = [
-  ["BMI on Asian cut-offs", "Enter height, weight, age and how active you are. PlateWise reads your BMI against the Asian ranges, where 18.5 to 22.9 is normal."],
-  ["A daily target", "From that it sets a calorie and protein target for each day, and never sets it below a safe intake."],
-  ["1% a week, at most", "Loss is capped at 1% of your body weight a week, so the plan stays one you can keep."],
-  ["Two goal dates", "One projected from your scale, one from your food log. When they drift apart, portions are usually being underestimated."],
-];
-
-const cuisines = ["Dal tadka", "Poha", "Aloo paratha", "Biryani", "Ramen", "Pho", "Dumplings", "Falafel", "Burrito", "Pasta"];
+function Ring({ size = 148 }: { size?: number }) {
+  const r = 52, c = 2 * Math.PI * r, pct = 950 / 1896;
+  return (
+    <svg width={size} height={size} viewBox="0 0 128 128" role="img" aria-label="950 of 1896 calories eaten">
+      <circle cx="64" cy="64" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
+      <circle className="ring-arc" cx="64" cy="64" r={r} fill="none" stroke="#E4572E" strokeWidth="12"
+        strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct)}
+        style={{ ["--c" as string]: c, ["--o" as string]: c * (1 - pct) }} transform="rotate(-90 64 64)" />
+      <text x="64" y="64" textAnchor="middle" className="ring-n">950</text>
+      <text x="64" y="84" textAnchor="middle" className="ring-l">of 1896</text>
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <Header />
       <main id="main">
-        <section className="hero">
-          <div className="wrap hero-in">
-            <div className="hero-copy">
-              <h1>Snap your plate. Know your calories.</h1>
-              <p className="lead">
-                PlateWise names each dish in a photo of your meal, estimates the portion and adds up calories and protein.
-                It knows home cooking: dal and rotis, dumplings, pasta, tacos, curries and stir-fries.
-              </p>
-              <div className="ctas">
-                <AppLink className="btn" href={APP_URL}>Open the web app</AppLink>
-                <a className="btn btn-quiet" href="#plate">Try a plate first</a>
+        <section className="hero wrap">
+          <div className="hero-copy">
+            <p className="eyebrow">Photo calorie and diet tracker</p>
+            <h1>Snap your plate. Know your calories.</h1>
+            <p className="lead">
+              PlateWise names each dish on your plate, estimates the portion in bowls and pieces, and adds up calories and
+              protein in seconds. Built for the food people actually eat: dal and rotis, dumplings, pasta, tacos, curries and
+              stir-fries.
+            </p>
+            <div className="cta-row">
+              <a className="btn" href={ACCESS_URL}>Get early access</a>
+              <a className="btn btn-ghost" href="#how">See how it works</a>
+            </div>
+            <p className="muted small">Android app, not on Google Play yet. Free to start, no ads. No tracking cookies.</p>
+          </div>
+          <div className="hero-art">
+            <div className="phone float">
+              <Image src="/01_today.png" alt="PlateWise Today screen showing 950 kcal eaten, 946 left, with breakfast and lunch logged" width={1080} height={1920} priority sizes="(max-width: 700px) 70vw, 320px" />
+            </div>
+            <div className="ring-card"><Ring /></div>
+          </div>
+        </section>
+
+        <section className="strip" aria-labelledby="how">
+          <div className="wrap"><h2 id="how" className="sec-h">From photo to calories in three steps</h2></div>
+          <ol className="strip-track" tabIndex={0} aria-label="How PlateWise works, scrollable">
+            {[
+              ["1", "Snap", "Take a photo or pick one from your gallery. Or just type it: “2 aloo paratha with curd”.", "/02_photo_log.png", "Log a meal screen with Take photo and From gallery buttons"],
+              ["2", "Dishes", "PlateWise names each dish and guesses the portion in katoris, rotis, plates or pieces. Unsure items are highlighted.", "/02_photo_log.png", "Detected dishes: paneer butter masala, jeera rice and butter naan with portion buttons"],
+              ["3", "Calories", "Half portion or double? One tap. Calories and protein update and land in today’s log.", "/01_today.png", "Today screen with calorie progress bar and meals"],
+            ].map(([n, t, d, img, alt]) => (
+              <li key={n} className="step">
+                <span className="num">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+                <div className="step-img"><Image src={img} alt={alt} width={540} height={960} sizes="260px" loading="eager" style={n === "2" ? { marginTop: -150 } : undefined} /></div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="wrap bento-sec" aria-labelledby="feat">
+          <h2 id="feat" className="sec-h">A plan built on your body</h2>
+          <div className="bento">
+            <article className="card c-photo">
+              <div className="txt">
+                <h3>Photo log with tap-to-fix</h3>
+                <p>Every dish gets a portion and a calorie count. Switch between half, 1x, 1.5x and 2x. Anything PlateWise is unsure about is highlighted so you can correct it in a tap.</p>
               </div>
-              <p className="fine">Free while in beta. No ads. Sign in with Google.</p>
-            </div>
-            <figure className="hero-shot">
-              <Image src="/screens/today.webp" width={780} height={1387} priority sizes="(max-width: 820px) 78vw, 340px"
-                alt="PlateWise Today screen: 950 kcal eaten of a 1896 kcal target, 29 of 91 g protein, with breakfast and lunch logged" />
-            </figure>
+              <Image loading="eager" src="/02_photo_log.png" alt="Log a meal screen with detected dishes and portion buttons" width={1080} height={1920} sizes="300px" />
+            </article>
+            <article className="card c-bmi">
+              <h3>A goal from your BMI</h3>
+              <p>Enter height, weight, age and activity. PlateWise shows your BMI on Asian cut-offs, sets a daily calorie and protein target, and keeps the pace safe: never below a safe intake, never faster than 1% of your weight a week.</p>
+              <p className="big"><span>1%</span> weekly cap</p>
+            </article>
+            <article className="card c-prog">
+              <div className="txt">
+                <h3>See when you will get there</h3>
+                <p>Your goal date, projected two ways: from your scale and from your food log. When they disagree, PlateWise tells you, usually a sign portions are being underestimated.</p>
+                <p className="dates"><span>Scale <b>20 Mar</b></span><span>Log <b>27 Mar</b></span></p>
+              </div>
+              <Image src="/03_progress.png" alt="Progress screen with weight trend line and 14 day protein bars" width={1080} height={1920} sizes="300px" loading="eager" />
+            </article>
+            <article className="card c-region">
+              <h3>Knows regional home cooking</h3>
+              <p>Indian thalis and street food, East Asian noodles and dumplings, Mediterranean mezze, Mexican plates and everyday Western meals.</p>
+              <ul className="chips" aria-label="Examples">
+                {["Dal tadka", "Poha", "Ramen", "Falafel", "Burrito", "Pasta", "Pho", "Biryani"].map((x) => <li key={x}>{x}</li>)}
+              </ul>
+            </article>
+            <article className="card c-priv">
+              <h3>Private by design</h3>
+              <p>No ads. No tracking cookies. Delete your account and everything with it from Settings at any time.</p>
+            </article>
           </div>
         </section>
 
-        <section className="sec" id="plate" aria-labelledby="pl-h">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="pl-h">One lunch, read from a photo</h2>
-              <p className="body">
-                These are the four dishes PlateWise found in an example thali. Change a portion and the totals follow,
-                the same way they do in the app.
-              </p>
-            </div>
-            <Plate />
-          </div>
-        </section>
-
-        <section className="sec" id="how" aria-labelledby="how-h">
-          <div className="wrap how">
-            <h2 id="how-h">From photo to log in three steps</h2>
-            <ol className="steps">
-              {steps.map((s) => (
-                <li key={s.n}>
-                  <span className="step-n num" aria-hidden="true">{s.n}</span>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="sec" id="plan" aria-labelledby="plan-h">
-          <div className="wrap plan">
+        <section className="band">
+          <div className="wrap band-in">
             <div>
-              <h2 id="plan-h">A plan built on your body</h2>
-              <dl className="facts">
-                {plan.map(([t, d]) => (
-                  <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
-                ))}
-              </dl>
+              <h2>Free to start.</h2>
+              <p>The Android app is being tested. Ask for early access and we will write to you when you can install it.</p>
             </div>
-            <figure className="plan-shot">
-              <Image src="/screens/progress.webp" width={780} height={1387} sizes="(max-width: 820px) 78vw, 320px"
-                alt="Progress screen: weight trend toward the goal with projected dates from scale and food log, and 14 days of protein bars" />
-            </figure>
-          </div>
-        </section>
-
-        <section className="sec" aria-labelledby="cu-h">
-          <div className="wrap cuisines">
-            <h2 id="cu-h">Knows the food you actually eat</h2>
-            <p className="body">Indian thalis and street food, East Asian noodles and dumplings, Mediterranean mezze, Mexican plates and everyday Western meals. For example:</p>
-            <ul aria-label="Example dishes">
-              {cuisines.map((c) => <li key={c}>{c}</li>)}
-            </ul>
-          </div>
-        </section>
-
-        <section className="sec" aria-labelledby="pv-h">
-          <div className="wrap private">
-            <h2 id="pv-h">Your meals stay yours</h2>
-            <ul>
-              <li>On your phone, each photo is shrunk and its location and camera data removed before Google Gemini reads it. PlateWise does not keep the photo.</li>
-              <li>No ads, and no tracking cookies.</li>
-              <li>Delete your account and everything in it from Settings at any time.</li>
-            </ul>
-            <a className="link" href="/privacy-policy">Read the privacy policy</a>
-          </div>
-        </section>
-
-        <section className="close">
-          <div className="wrap close-in">
-            <div>
-              <h2>Log your next plate in under a minute.</h2>
-              <p>Open PlateWise in your browser and sign in with Google. It is free while in beta.</p>
-            </div>
-            <AppLink className="btn btn-invert" href={APP_URL}>Open the web app</AppLink>
+            <a className="btn btn-light" href={ACCESS_URL}>Get early access</a>
           </div>
         </section>
 
         <section className="wrap note">
-          <p>
-            PlateWise gives estimates, not medical advice. Talk to a doctor before big changes to how you eat, especially if
-            you are pregnant, under 18 or managing a health condition.
-          </p>
+          <p className="muted small">PlateWise gives estimates, not medical advice. Talk to a doctor before big changes to how you eat, especially if you are pregnant, under 18 or managing a health condition. Meal photos are shrunk and stripped of location on your device before Google Gemini reads them; PlateWise does not keep them.</p>
         </section>
       </main>
       <Footer />

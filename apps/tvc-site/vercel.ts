@@ -2,10 +2,10 @@ import { routes, type VercelConfig } from "@vercel/config/v1";
 
 // Production: www.thevibecoder.co.in (apex redirects here), plus *.thevibecoder.co.in for app
 // subdomains (rewritten in src/proxy.ts). .github/workflows/ci.yml deploys this
-// site when a push to main changes it (no per-PR previews: owner rule 2026-12-17, Vercel daily cap).
+// site when a push to main changes it (PR previews on: Vercel Pro, 2026-12-23).
 export const config: VercelConfig = {
   framework: "nextjs",
-  git: { deploymentEnabled: false },
+  git: { deploymentEnabled: { main: false } },
   buildCommand: "bash scripts/fetch-registry.sh && pnpm check && pnpm build",
   installCommand: "pnpm install --frozen-lockfile",
   redirects: [

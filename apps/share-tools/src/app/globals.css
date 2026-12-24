@@ -87,3 +87,17 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .order{padding:22px 18px;margin-right:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.sheet{transform:none}}
+
+/* greeting maker */
+.tool{display:grid;gap:20px;max-width:640px}
+.tool label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:1rem}
+.tool select,.tool input,.tool textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-weight:400}
+.tool textarea{resize:vertical}
+.tool .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool .controls:first-child,.tool .fields{display:grid;gap:16px}
+.tool .controls:first-child{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tool .stage{border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--paper);max-width:100%;line-height:0}
+.tool .stage canvas{width:100%;height:auto;display:block}
+.tool .stage.story{max-width:360px}
+.tool .controls:last-child .btn{width:100%}
+@media(max-width:520px){main{padding:0 16px 32px}.tool .controls:last-child{grid-template-columns:1fr}}

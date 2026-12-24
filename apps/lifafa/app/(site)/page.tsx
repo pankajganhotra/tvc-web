@@ -76,12 +76,11 @@ export default function Home() {
         </div></section>
 
         <section id="price" className="price"><div className="w">
-          <h2>Pay once for the wedding, or not at all</h2>
+          <h2>Free for the whole wedding</h2>
           <div className="plans">
-            <div className="plan"><h3>Free</h3><p className="amt">₹0</p><ul><li>Up to 30 guest families</li><li>Invite, RSVP and UPI shagun</li><li>Every design</li></ul></div>
-            <div className="plan best"><h3>Unlimited</h3><p className="amt">₹499 <small>once</small></p><ul><li>Unlimited guests</li><li>Unlimited events and functions</li><li>Guest list you can export</li></ul></div>
+            <div className="plan best"><h3>Everything included</h3><p className="amt">₹0</p><ul><li>Invite, RSVP and UPI shagun</li><li>Every design</li><li>As many guests and functions as you need</li></ul></div>
           </div>
-          <p className="fine">The ₹499 plan is not on sale yet, so everything is free for now. Guests never pay a fee.</p>
+          <p className="fine">Guests never pay a fee either.</p>
         </div></section>
 
         <section className="trust"><div className="w trust-in">

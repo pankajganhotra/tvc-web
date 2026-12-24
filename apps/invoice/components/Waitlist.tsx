@@ -17,8 +17,8 @@ export default function Waitlist({ id }: { id?: string }) {
   }
   return (
     <section className="panel wl" id={id} aria-labelledby={`${id || "wl"}-h`}>
-      <h2 id={`${id || "wl"}-h`}>Invoice Pro, if you want it</h2>
-      <p className="muted">Saved clients, recurring invoices and a one-tap time tracker for $4/mo. It is not built yet. Tell us if you&apos;d use it and we&apos;ll email you when it is.</p>
+      <h2 id={`${id || "wl"}-h`}>Invoice Pro</h2>
+      <p className="muted">Saved clients, recurring invoices and a one-tap time tracker for $4/mo. Leave your email and we&apos;ll write to you when it opens.</p>
       {state === "ok" ? <p className="ok" role="status">Thanks, you&apos;re on the list.</p> : (
         <form onSubmit={submit}>
           <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
@@ -29,7 +29,7 @@ export default function Waitlist({ id }: { id?: string }) {
               <label key={v} className="opt"><RadioGroupItem value={v} id={`pay-${v}`} /> {v[0].toUpperCase() + v.slice(1)}</label>
             ))}</RadioGroup>
           </fieldset>
-          <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Join the Pro waitlist"}</button>
+          <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Tell me when it opens"}</button>
           {state === "err" && <p className="err" role="alert">Couldn&apos;t save that. Please try again.</p>}
         </form>
       )}

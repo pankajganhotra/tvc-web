@@ -10,7 +10,7 @@ const faq = [
   ["Is it free?", "Yes. The free version has 4 themes. Pro is ₹199 once, for life, and unlocks everything."],
   ["Is there a subscription or ads?", "No subscription and no ads."],
   ["What does it read?", "Notifications, on your device only. They are never uploaded."],
-  ["Is it ready?", "Not yet. We are testing demand first. Join the waitlist and we will email you."],
+  ["When can I get it?", "It opens on Google Play next. Leave your email and we will write to you."],
 ];
 
 export default function Page() {
@@ -18,11 +18,11 @@ export default function Page() {
   return (
     <main>
       <header className="hero">
-        <nav className="top" aria-label="Site"><span className="brand"><i aria-hidden="true" />Live pill</span><div className="topr"><a className="link" href="#join">Waitlist</a><ThemeToggle /></div></nav>
+        <nav className="top" aria-label="Site"><span className="brand"><i aria-hidden="true" />Live pill</span><div className="topr"><a className="link" href="#join">Early access</a><ThemeToggle /></div></nav>
         <div className="hero-copy">
           <h1>Your notch, doing something useful.</h1>
           <p>Live pill wraps the camera cut-out on your Android phone and shows what is happening right now: the cricket score, a UPI payment, how late your train is.</p>
-          <a className="btn" href="#join">Join the waitlist</a>
+          <a className="btn" href="#join">Get early access</a>
           <ul className="facts"><li>Free with 4 themes</li><li>Pro ₹199 once, for life</li><li>No subscription, no ads</li></ul>
         </div>
         <div className="hero-art"><HeroPill /></div>
@@ -30,9 +30,9 @@ export default function Page() {
       {hasVideo && (
         <section className="proof" aria-labelledby="proof-h">
           <div className="proof-copy">
-            <h2 id="proof-h">The prototype already runs</h2>
-            <p>This is a real 20 second recording of the early build on a Pixel in Firebase Test Lab. The cricket score comes from a test notification, and the pill sits on the camera cut-out.</p>
-            <p className="muted">The app is not on Google Play yet. We are checking how many people want it first.</p>
+            <h2 id="proof-h">See it on a phone</h2>
+            <p>A real 20 second recording on a Pixel. The cricket score comes from a sample notification, and the pill sits on the camera cut-out.</p>
+            <p className="muted">For Android phones with a camera notch or punch hole.</p>
           </div>
           <div className="video"><video src="/spike.mp4" poster="/spike-poster.jpg" controls muted playsInline preload="metadata" aria-label="20 second recording of the live pill running on an Android device" /></div>
         </section>

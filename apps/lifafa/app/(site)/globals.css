@@ -79,7 +79,7 @@ nav a:not(.btn):hover{background:var(--blush)}
 
 /* price */
 .price{background:var(--blush)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:20px;margin-top:40px}
+.plans{display:grid;grid-template-columns:minmax(0,520px);gap:20px;margin-top:40px}
 .plans .plan h3{font-size:28px}
 .plan{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh-card)}
 .plan.best{border:2px solid var(--rani)}

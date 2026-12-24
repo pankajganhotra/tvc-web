@@ -1,1 +1,5 @@
-export default function Home() { return <main className="stub"><p>Concept sites by TVC.</p></main>; }
+import { redirect } from "next/navigation";
+
+export default function Page() {
+  redirect("https://www.thevibecoder.co.in/work");
+}

@@ -8,7 +8,7 @@ const faq = [
   ["Is my invoice sent anywhere?", "No. The PDF is built in your browser and the invoice details are never uploaded."],
   ["Can I add my logo?", "Yes. It is read in your browser and is not stored or uploaded."],
   ["Which currencies can I use?", "Pick USD, EUR, GBP, INR, AUD or CAD, or type any other currency code."],
-  ["Is it free?", "Yes, the generator is free to use. A paid Pro version is only an idea for now; join the waitlist to tell us if you want it."],
+  ["Is it free?", "Yes. There is no charge and no account."],
 ];
 
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
       <header className="hero">
         <nav className="top" aria-label="Site">
           <a className="brand" href="/"><i aria-hidden="true" />Invoice</a>
-          <div className="topr"><a className="link" href="#wl">Pro waitlist</a><ThemeToggle /></div>
+          <div className="topr"><a className="link" href="#wl">Invoice Pro</a><ThemeToggle /></div>
         </nav>
         <div className="heroin">
           <div>

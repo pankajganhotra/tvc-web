@@ -463,6 +463,9 @@ importers:
 
   apps/setup-lab:
     dependencies:
+      '@vercel/analytics':
+        specifier: ^2.0.1
+        version: 2.0.1(next@16.5.1(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       next:
         specifier: 16.5.1
         version: 16.5.1(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

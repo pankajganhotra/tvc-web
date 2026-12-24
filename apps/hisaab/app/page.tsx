@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Signup from "./signup";
+import { ThemeToggle } from "../components/theme/theme";
 
 const FEATURES = [
   {
@@ -81,6 +82,7 @@ export default function Home() {
             <a href="#private">Privacy</a>
             <a href="#price">Price</a>
             <a className="btn small" href="#join">Join the list</a>
+            <ThemeToggle />
           </nav>
         </div>
       </header>
@@ -103,10 +105,8 @@ export default function Home() {
             <p className="meta">Android first. Hisaab v2 is in development.</p>
           </div>
           <figure className="phone hero-phone">
-            <picture>
-              <source srcSet="/screens/home-dark.webp" media="(prefers-color-scheme: dark)" />
-              <Image src="/screens/home.webp" alt="Hisaab home screen: you own, you owe, the net worth total, safe to spend today, and a one-year trend" width={390} height={844} priority sizes="(max-width: 860px) 300px, 390px" />
-            </picture>
+            <Image className="on-light" src="/screens/home.webp" alt="Hisaab home screen: you own, you owe, the net worth total, safe to spend today, and a one-year trend" width={390} height={844} priority sizes="(max-width: 860px) 300px, 390px" />
+            <Image className="on-dark" src="/screens/home-dark.webp" alt="Hisaab home screen in dark mode: you own, you owe, the net worth total, safe to spend today, and a one-year trend" width={390} height={844} sizes="(max-width: 860px) 300px, 390px" />
             <figcaption>From the v2 design. The figures are examples.</figcaption>
           </figure>
         </section>

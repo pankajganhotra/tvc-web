@@ -1,0 +1,7 @@
+[
+  { "id": "dev-1", "mode": "friends", "pack": "DEV FIXTURE", "prompt": "DEV FIXTURE: In 1923, which country's tax on this was famously paid in sacks of cash?", "answer": "Germany" },
+  { "id": "dev-2", "mode": "friends", "pack": "DEV FIXTURE", "prompt": "DEV FIXTURE: A group of flamingos is called a ___", "answer": "Flamboyance" },
+  { "id": "dev-3", "mode": "friends", "pack": "DEV FIXTURE", "prompt": "DEV FIXTURE: The Eiffel Tower grows about 15 cm taller in summer because of ___", "answer": "Heat expansion" },
+  { "id": "dev-4", "mode": "friends", "pack": "DEV FIXTURE", "prompt": "DEV FIXTURE: Honey never spoils; jars found in tombs were how old?", "answer": "3000 years" },
+  { "id": "dev-5", "mode": "friends", "pack": "DEV FIXTURE", "prompt": "DEV FIXTURE: Octopuses have this many hearts", "answer": "Three" }
+]

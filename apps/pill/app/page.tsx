@@ -2,6 +2,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import Waitlist from "@/components/Waitlist";
 import Themes from "@/components/Themes";
 import HeroPill from "@/components/HeroPill";
+import { ThemeToggle } from "@/components/theme/theme";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,8 +17,8 @@ export default function Page() {
   const hasVideo = fs.existsSync(path.join(process.cwd(), "public", "spike.mp4"));
   return (
     <main>
-      <nav className="top" aria-label="Site"><span className="brand"><i aria-hidden="true" />Live pill</span><a className="link" href="#join">Waitlist</a></nav>
       <header className="hero">
+        <nav className="top" aria-label="Site"><span className="brand"><i aria-hidden="true" />Live pill</span><div className="topr"><a className="link" href="#join">Waitlist</a><ThemeToggle /></div></nav>
         <div className="hero-copy">
           <h1>Your notch, doing something useful.</h1>
           <p>Live pill wraps the camera cut-out on your Android phone and shows what is happening right now: the cricket score, a UPI payment, how late your train is.</p>

@@ -536,6 +536,9 @@ importers:
 
   apps/settle-up:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.1(@playwright/test@1.66.1)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)

@@ -6,7 +6,7 @@ import { captureUtm, joinWaitlist } from "@/lib/track";
 
 const packs: [string, string][] = [
   ["pro_all", "Pro, all themes, ₹199 lifetime"],
-  ["gulal", "Gulal (festive) pack"],
+  ["gulal", "Festival Pink (festive) pack"],
   ["neon_arcade", "Neon Arcade pack"],
   ["none_free_only", "None, I'd only use free"],
 ];

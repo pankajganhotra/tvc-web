@@ -81,6 +81,8 @@ export function SiteFooter() {
           <li><Link href="/about" className={textLink}>About</Link></li>
           <li><Link href="/contact" className={textLink}>Contact</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
+          <li><Link href="/terms" className={textLink}>Terms</Link></li>
+          <li><Link href="/refunds" className={textLink}>Refunds</Link></li>
           <li><a href={`mailto:${developer.supportEmail}`} className={`${textLink} break-all`}>{developer.supportEmail}</a></li>
         </ul>
         <p className="text-small text-muted md:col-span-12">© {new Date().getFullYear()} {developer.displayName}</p>

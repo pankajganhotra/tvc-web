@@ -401,6 +401,9 @@ importers:
 
   apps/pill:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5

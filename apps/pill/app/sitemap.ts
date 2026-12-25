@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/privacy"].map((p) => ({ url: `https://pill.thevibecoder.co.in${p}` }));
-}
+import { sitemap } from "@tvc/seo";
+import { site } from "../lib/seo";
+
+export default () => sitemap(site);

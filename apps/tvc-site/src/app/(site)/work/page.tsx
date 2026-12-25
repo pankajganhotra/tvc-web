@@ -61,7 +61,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             </Link>
           </div>
         </div>
-        <p className="mt-6 text-small text-faint">Prices in US dollars. Final quote after a 20-minute call.</p>
+        <p className="mt-6 text-small text-faint">Prices in Indian rupees. Final quote after a 20-minute call.</p>
       </section>
     </>
   );

@@ -134,13 +134,13 @@ export const process = [
   { title: "Ship and harden", detail: "Performance budgets, observability, RBAC and CI/CD go in before launch." },
 ];
 
-/** The only price list. The home page, /work and the lead form all read it. US dollars. */
+/** The only price list. The home page, /work and the lead form all read it. Indian rupees. */
 export const packages = [
   {
     id: "launch",
     name: "Launch",
     for: "A credible site for a founder or local business",
-    price: "$900",
+    price: "₹14,999",
     timeline: "5 working days",
     bullets: ["Up to 5 pages, responsive, contact form", "Basic SEO and analytics", "Deployed on your domain", "2 rounds of revisions, 14 days of free fixes"],
     pay: "50% upfront, 50% on delivery",
@@ -149,7 +149,7 @@ export const packages = [
     id: "build",
     name: "Build",
     for: "A small product that needs a web app or MVP",
-    price: "$3,200",
+    price: "₹49,999",
     timeline: "3 to 4 weeks",
     bullets: ["Marketing site, login, 1 core feature, admin view", "Supabase or Firebase backend, deployed", "3 rounds of revisions per milestone", "30 days of free fixes"],
     pay: "40% / 30% / 30% by milestone",
@@ -158,10 +158,10 @@ export const packages = [
     id: "ship",
     name: "Ship",
     for: "A founder who needs an Android app in Google Play",
-    price: "$4,800",
+    price: "₹69,999",
     timeline: "4 to 6 weeks",
     bullets: ["Flutter Android app, up to 5 screens, auth, 1 backend integration", "Play listing assets, internal and closed test release", "3 rounds of revisions", "30 days of free fixes"],
     pay: "40% / 30% / 30% by milestone",
   },
 ];
-export const aiChat = { price: "$200", quotedFrom: "$350" };
+export const aiChat = { price: "₹4,999", quotedFrom: "₹9,999" };

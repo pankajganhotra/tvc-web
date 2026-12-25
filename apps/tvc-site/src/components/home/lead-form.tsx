@@ -5,7 +5,7 @@ import { track } from "@vercel/analytics";
 import { aiChat, packages } from "@/content/studio";
 
 const TYPES = ["Mobile app", "Web product", "Audit / rescue", "Other"];
-const BUDGETS = ["Under $1,000", "$1,000 to $5,000", "More than $5,000", "Not sure"];
+const BUDGETS = ["Under ₹25,000", "₹25,000 to ₹75,000", "More than ₹75,000", "Not sure"];
 const TIMELINES = ["As soon as possible", "Within 3 months", "Later this year", "Just exploring"];
 
 const PACKAGES: Record<string, string> = {

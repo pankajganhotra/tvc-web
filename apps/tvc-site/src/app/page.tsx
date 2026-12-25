@@ -138,7 +138,7 @@ export default function Home() {
 
         {/* Pricing */}
         <section id="pricing" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
-          <SectionHead n="06" label="Pricing" title="Ways to work" lede="Fixed price, fixed timeline. Prices in US dollars." />
+          <SectionHead n="06" label="Pricing" title="Ways to work" lede="Fixed price, fixed timeline. Prices in Indian rupees." />
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
             {packages.map((p) => (
               <li key={p.id} className="glass flex flex-col rounded-[var(--radius-card)] p-6 md:p-8">

@@ -11,7 +11,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         links={[
           { label: "Services", href: "/#services" },
           { label: "Our work", href: "/work" },
-          { label: "Contact", href: "/#contact", wide: true },
+          { label: "About", href: "/about", wide: true },
+          { label: "Contact", href: "/contact", wide: true },
         ]}
       />
       <main className={`${frame} flex-1 pt-12 md:pt-20`}>{children}</main>

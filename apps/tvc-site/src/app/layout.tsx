@@ -17,9 +17,9 @@ const siteName = `${developer.shortName} — ${developer.domain}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(developer.website),
-  title: { default: siteName, template: `%s · ${developer.shortName}` },
+  title: { default: `${developer.shortName} (TheVibeCoder) · Web and app development studio in India`, template: `%s · ${developer.shortName}` },
   description:
-    "TVC is an independent studio that builds and ships mobile apps, and engineers products for founders end to end.",
+    "TVC (TheVibeCoder) is an independent software studio in India. We build websites, web apps and Android apps for founders and local businesses, at fixed prices.",
   authors: [{ name: developer.displayName, url: developer.website }],
   openGraph: { siteName, url: "./", type: "website" },
   alternates: { canonical: "./" },

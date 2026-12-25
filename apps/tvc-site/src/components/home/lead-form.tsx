@@ -2,16 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
+import { aiChat, packages } from "@/content/studio";
 
 const TYPES = ["Mobile app", "Web product", "Audit / rescue", "Other"];
-const BUDGETS = ["Under $5k", "$5–15k", "$15k+", "Not sure"];
+const BUDGETS = ["Under $1,000", "$1,000 to $5,000", "More than $5,000", "Not sure"];
 const TIMELINES = ["As soon as possible", "Within 3 months", "Later this year", "Just exploring"];
 
 const PACKAGES: Record<string, string> = {
-  launch: "Launch package ($900)",
-  build: "Build package ($3,200)",
-  ship: "Ship package ($4,800)",
-  "ai-chat": "AI chat add-on ($200)",
+  ...Object.fromEntries(packages.map((p) => [p.id, `${p.name} package (${p.price})`])),
+  "ai-chat": `AI chat add-on (${aiChat.price})`,
 };
 
 const field = "mt-2 min-h-12 w-full rounded-xl border border-[var(--glass-line)] bg-surface px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";

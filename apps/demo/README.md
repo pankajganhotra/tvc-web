@@ -6,5 +6,5 @@ One deployment, one prospect record per slug (tables `demo_prospects`, `demo_ope
     node apps/demo/scripts/demo.mjs opens
     node apps/demo/scripts/demo.mjs delete <slug>
 
-Types: clinic, salon, gym (booking) · restaurant, cafe (food) · boutique, shop (store). Facts only from the business's public listing: no prices, reviews or photos unless listed.
+Types: clinic, salon, gym (booking) · restaurant, cafe (food) · boutique, shop, builder (store) · coaching, hotel (booking, own wording). Facts only from the business's public listing: no prices, reviews or photos unless listed.
 Env on Vercel: `DEMO_DATABASE_URL`, `CRON_SECRET`.

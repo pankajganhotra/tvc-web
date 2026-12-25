@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { MONTHS, monthLabel } from "./months";
 
 const Warn = () => (
@@ -58,7 +59,7 @@ export default function Waitlist() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(f),
         }).catch(() => null);
-        if (r?.ok) setState("ok");
+        if (r?.ok) { setState("ok"); track("shagun_signup"); }
         else { setState("err"); setMsg("That didn't go through. Check your email or number and try again."); }
       }}
     >

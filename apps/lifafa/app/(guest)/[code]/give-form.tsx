@@ -132,7 +132,7 @@ export function GiveForm({ code, eventId, project, vpa, payeeName, couple, goals
       )}
 
       <p className="mt-6 text-sm leading-6 text-ink-soft">
-        Your UPI app pays {payeeName} directly. Blessbox never holds money. If you tap &ldquo;I&rsquo;ve paid, let them know&rdquo;, your name and the amount are sent to the couple so they can thank you.
+        Your UPI app pays {payeeName} directly. Shagun Lifafa never holds money. If you tap &ldquo;I&rsquo;ve paid, let them know&rdquo;, your name and the amount are sent to the couple so they can thank you.
       </p>
     </section>
   );

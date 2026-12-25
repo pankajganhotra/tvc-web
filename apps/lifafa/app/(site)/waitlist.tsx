@@ -7,7 +7,7 @@ const Warn = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.5v4M8 11v.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
 );
 
-// Blessbox invites waitlist. Posts to /api/waitlist with the page's UTM tags.
+// Shagun Lifafa invites waitlist. Posts to /api/waitlist with the page's UTM tags.
 // Without JS the form posts and the route redirects back with ?joined=.
 export default function Waitlist() {
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
@@ -81,7 +81,7 @@ export default function Waitlist() {
       </fieldset>
       <button className="btn p" type="submit" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Get invites first"}</button>
       <small className="signup-hint bad-wrap" role={state === "err" ? "alert" : undefined} style={{display:"block"}}>
-        {state === "err" ? <span className="signup-hint bad"><Warn />{msg || "That didn't go through. Check your details and try again."}</span> : "We only contact you about Blessbox. No spam, no payment today."}
+        {state === "err" ? <span className="signup-hint bad"><Warn />{msg || "That didn't go through. Check your details and try again."}</span> : "We only contact you about Shagun Lifafa. No spam, no payment today."}
       </small>
     </form>
   );

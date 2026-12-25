@@ -22,7 +22,7 @@ export const GROUPS = [
   { key: "freelance", rank: 0, name: "Freelance and client work", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /freelance|outreach|proposal|site rescue|perfect ?homes|divine leaf|truelancer|upwork|plan week|demo (sites|maker)|chat add-on/i },
   { key: "templates", rank: 2, name: "App templates", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /template|designer sign-off|hero|design bar|storyboard/i },
   { key: "reelfarm", rank: 7, name: "Reelfarm and channels", links: [], re: /reelfarm|reels?\b|toon|thumbnail|clips?\b|profile art|social profile|channel|episode|caption|video|\bstory\b|shorts\b|kahani|itihaas|pihu|instagram|\big\b|tear-jerker|product ads/i },
-  { key: "apps", rank: 5, name: "Apps", links: [{ label: "All apps", href: "/admin" }], re: /settle up|lifafa|blessbox|platewise|openpace|hisaab|drape|\bkyc\b|\bapps?\b|admob|play\b|intro sites|closed testers|ui pass|products:|flutter/i },
+  { key: "apps", rank: 5, name: "Apps", links: [{ label: "All apps", href: "/admin" }], re: /settle up|lifafa|platewise|openpace|hisaab|drape|\bkyc\b|\bapps?\b|admob|play\b|intro sites|closed testers|ui pass|products:|flutter/i },
   { key: "money", rank: 9, name: "Money", links: [], re: /money|revenue|analytics|monetiz/i },
   { key: "sites", rank: 8, name: "Our websites and tools", links: [{ label: "Website", href: "https://www.thevibecoder.co.in" }], re: /thevibecoder|tvc (site|website)|websites?|landing|vercel|\bseo\b|web apps|portal/i },
 ] as const;

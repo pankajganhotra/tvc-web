@@ -1,4 +1,4 @@
-// Invite artwork (TVC-194). Every motif is original, hand-written SVG drawn for Blessbox: no stock art, no fonts
+// Invite artwork (TVC-194). Every motif is original, hand-written SVG drawn for Shagun Lifafa: no stock art, no fonts
 // as images. Bands repeat with <pattern> so they fit any card width; frames scale with the card, so long names
 // and Hindi text only make the card taller. One invite per page, so pattern ids are static.
 import type { Design, DesignId } from "@/lib/invite";

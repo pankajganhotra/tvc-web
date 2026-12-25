@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: website },
     { url: `${website}/work` },
+    { url: `${website}/about` },
+    { url: `${website}/contact` },
     { url: `${website}/tools` },
     { url: `${website}/privacy` },
     ...getPublicApps().flatMap((a) => {

@@ -60,7 +60,7 @@ export const appSchema = z.object({
     .string()
     .min(1)
     .max(30)
-    .regex(/^([A-Z0-9][A-Za-z0-9'&+.]*)( [A-Z0-9][A-Za-z0-9'&+.]*)*$/, 'Title Case, e.g. "Kafila Run"'),
+    .regex(/^([A-Z0-9][A-Za-z0-9'&+.]*)( [A-Z0-9][A-Za-z0-9'&+.]*)*$/, 'Title Case, e.g. "Caravan Dash"'),
   packageName: z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/),
   status: z.enum(STATUSES),
   tagline: z.string().max(80).default(""),

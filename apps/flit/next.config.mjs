@@ -1,1 +1,1 @@
-export default { reactStrictMode: true };
+export default { reactStrictMode: true, transpilePackages: ["@tvc/seo"] };

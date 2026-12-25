@@ -1,2 +1,1 @@
-/** @type {import('next').NextConfig} */
-export default {};
+export default { transpilePackages: ["@tvc/seo"] };

@@ -1,6 +1,6 @@
 # Flit (TVC-259)
 
-Phone-to-laptop file transfer in the browser. No sign-up. WebRTC data channel, free STUN only, no TURN.
+File transfer between any two browsers, any two people. No sign-up. WebRTC data channel, free STUN only, no TURN.
 
 ## Step 1: competitors (from product knowledge, not re-verified live)
 | Tool | Strength | Common complaints |

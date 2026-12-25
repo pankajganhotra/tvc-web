@@ -16,7 +16,7 @@ export function PaintedHero({ t, names, occasion, dateLabel }: { t: LoadedTheme;
         <img src={`/art/${t.id}/hero.webp`} alt="" className="iv-scene" fetchPriority="high" />
       </picture>
       <div className="iv-names">
-        <p lang="hi" className="iv-hi">{t.hi}</p>
+        <p className="iv-hi">{t.hi}</p>
         <h1 className={`font-display ${nameSize(names)} leading-[1.06] [overflow-wrap:anywhere]`}>{names}</h1>
         <p className="mt-2 text-lg font-medium">invite you to their {occasion.toLowerCase()}</p>
         {dateLabel && <p className="text-xl font-semibold">{dateLabel}</p>}

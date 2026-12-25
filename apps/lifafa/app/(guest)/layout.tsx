@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND } from "../../lib/brand";
 import { Mukta, Rozha_One } from "next/font/google";
 import "./globals.css";
 
@@ -6,8 +7,8 @@ const display = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", var
 const body = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Shagun Lifafa",
-  description: "Give your shagun toward something the couple is saving for.",
+  title: BRAND,
+  description: "Give a gift toward something the couple is saving for.",
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {

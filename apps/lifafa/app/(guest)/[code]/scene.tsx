@@ -40,7 +40,7 @@ export function Scene({ names, hi, cover, dateLabel, fx, music, children }: { na
             <p className="lf-names">{names}</p>
             {dateLabel && <p className="font-semibold">{dateLabel}</p>}
             <button type="button" autoFocus onClick={open} disabled={state === "opening"} className="lf-seal" aria-label={`Open the invitation from ${names}`}>
-              <span lang="hi">शुभ</span>
+              <span>Open</span>
             </button>
             <p>Tap the seal. Music will play.</p>
           </div>

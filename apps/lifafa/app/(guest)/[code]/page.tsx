@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND } from "../../../lib/brand";
 import { notFound } from "next/navigation";
 import { getSnapshot, type Snapshot } from "@/lib/snapshot";
 import { GoalIcon } from "../goal-icon";
@@ -18,7 +19,7 @@ const longDate = (iso: string) =>
 
 export async function generateMetadata(props: PageProps<"/[code]">): Promise<Metadata> {
   const snap = await getSnapshot((await props.params).code);
-  return { title: snap ? `${snap.coupleNames} · Shagun Lifafa` : "Shagun Lifafa" };
+  return { title: snap ? `${snap.coupleNames} · ${BRAND}` : BRAND };
 }
 
 export default async function Wishlist(props: PageProps<"/[code]">) {
@@ -41,7 +42,7 @@ export default async function Wishlist(props: PageProps<"/[code]">) {
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.25rem,10vw,4rem)] leading-[1.05] [overflow-wrap:anywhere]">{snap.coupleNames}</h1>
         <p className="mx-auto mt-5 max-w-[30rem] text-lg leading-8 text-ink-soft">
-          Instead of gifts, we&rsquo;re saving for these. Your shagun goes straight to us.
+          Instead of gifts, we&rsquo;re saving for these. Your gift goes straight to us.
         </p>
       </header>
 
@@ -58,15 +59,15 @@ export default async function Wishlist(props: PageProps<"/[code]">) {
 
       <footer className="mt-16 text-center text-sm text-ink-soft">
         <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">
-          Make your own wishlist with Shagun Lifafa
+          Make your own wishlist with {BRAND}
         </a>
       </footer>
     </main>
   );
 }
 
-// Merged product (TVC-132): invite, functions, RSVP, then the same shagun section. Only for snapshots that carry
-// `design` or `functions`; every older snapshot takes the shagun-only page above, unchanged.
+// Merged product (TVC-132): invite, functions, RSVP, then the same gift section. Only for snapshots that carry
+// `design` or `functions`; every older snapshot takes the gift-only page above, unchanged.
 function InvitePage({ snap }: { snap: Snapshot }) {
   const closed = snap.status !== "live";
   const functions = snap.functions ?? [];
@@ -91,14 +92,14 @@ function InvitePage({ snap }: { snap: Snapshot }) {
         </p>
       ) : (
         <>
-          {snap.goals.length > 0 && <p className="mt-12 text-center text-lg leading-8 text-ink-soft">Instead of gifts, we&rsquo;re saving for these. Your shagun goes straight to us.</p>}
+          {snap.goals.length > 0 && <p className="mt-12 text-center text-lg leading-8 text-ink-soft">Instead of gifts, we&rsquo;re saving for these. Your gift goes straight to us.</p>}
           {snap.goals.length > 0 && <GoalList goals={snap.goals} />}
           <GiveForm code={snap.shareCode} eventId={snap.eventId} project={process.env.FIREBASE_PROJECT_ID} vpa={snap.vpa} payeeName={snap.payeeName} couple={snap.coupleNames}
             goals={snap.goals.filter((g) => g.pctFunded < 100).map(({ id, title }) => ({ id, title }))} />
         </>
       ))}
       <footer className="mt-16 text-center text-base text-ink-soft">
-        <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">Made with Shagun Lifafa</a>
+        <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">Made with {BRAND}</a>
       </footer>
       </div>
     </main>

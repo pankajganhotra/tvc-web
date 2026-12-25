@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tvc/seo": "workspace:*",
     "@vercel/analytics": "^2.0.1",
     "next": "16.5.1",
     "react": "^19",

@@ -3,6 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { themeScript } from "@/components/theme/theme-script";
+import { jsonLdHtml } from "@tvc/seo";
+import { site } from "../lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -20,5 +22,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: light)", color: "#dfe8ef" }, { color: "#0c1117" }] };
 
 export default function Root({ children }: { children: React.ReactNode }) {
-  return (<html lang="en" className={`${inter.variable} ${display.variable}`} data-theme="light" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}{process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}</body></html>);
+  return (<html lang="en" className={`${inter.variable} ${display.variable}`} data-theme="light" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: themeScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(site) }} />{children}{process.env.VERCEL_ENV === "production" && <><Analytics /><SpeedInsights /></>}</body></html>);
 }

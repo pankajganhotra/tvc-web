@@ -1,0 +1,422 @@
+[
+ {
+  "id": "bolly-001",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "What was India's first film with sound, released in 1931?",
+  "answer": "Alam Ara"
+ },
+ {
+  "id": "bolly-002",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "What was India's first full-length feature film, released in 1913?",
+  "answer": "Raja Harishchandra"
+ },
+ {
+  "id": "bolly-003",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Which was the first Indian film nominated for an Oscar?",
+  "answer": "Mother India"
+ },
+ {
+  "id": "bolly-004",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "The song 'Naatu Naatu' won an Oscar. Which film is it from?",
+  "answer": "RRR"
+ },
+ {
+  "id": "bolly-005",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Sholay, the villain asks how many men there were. What is the answer?",
+  "answer": "Two"
+ },
+ {
+  "id": "bolly-006",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Sholay, what is the name of Basanti's horse?",
+  "answer": "Dhanno"
+ },
+ {
+  "id": "bolly-007",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "Sholay's village of Ramgarh was filmed in which Indian state?",
+  "answer": "Karnataka"
+ },
+ {
+  "id": "bolly-008",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In 3 Idiots, what turns out to be Rancho's real name?",
+  "answer": "Phunsukh Wangdu"
+ },
+ {
+  "id": "bolly-009",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Hera Pheri, which scheme promises to double your money in 25 days?",
+  "answer": "Laxmi Chit Fund"
+ },
+ {
+  "id": "bolly-010",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Andaz Apna Apna, the villain is Crime Master ___.",
+  "answer": "Gogo"
+ },
+ {
+  "id": "bolly-011",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Mr. India, what colour of light makes the invisible hero visible?",
+  "answer": "Red"
+ },
+ {
+  "id": "bolly-012",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Koi... Mil Gaya, where does the alien Jadoo get his power?",
+  "answer": "Sunlight"
+ },
+ {
+  "id": "bolly-013",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Taare Zameen Par, what makes reading hard for Ishaan?",
+  "answer": "Dyslexia"
+ },
+ {
+  "id": "bolly-014",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Munna Bhai MBBS, what is Munna's cure for almost every patient?",
+  "answer": "A big hug"
+ },
+ {
+  "id": "bolly-015",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Chak De! India, the coach's famous speech is about how many minutes?",
+  "answer": "70 minutes"
+ },
+ {
+  "id": "bolly-016",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Jab We Met, which city is Geet from?",
+  "answer": "Bathinda"
+ },
+ {
+  "id": "bolly-017",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Lagaan, the villagers play cricket to cancel what?",
+  "answer": "Three years of crop tax"
+ },
+ {
+  "id": "bolly-018",
+  "mode": "friends",
+  "pack": "bollywood-bluffs",
+  "prompt": "In Zindagi Na Milegi Dobara, the friends join which tomato-throwing festival in Spain?",
+  "answer": "La Tomatina"
+ },
+ {
+  "id": "cric-001",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India won the 1983 World Cup final at which ground?",
+  "answer": "Lord's, London"
+ },
+ {
+  "id": "cric-002",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Which team did India beat in the 1983 World Cup final?",
+  "answer": "West Indies"
+ },
+ {
+  "id": "cric-003",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India won the 2011 World Cup final at which stadium?",
+  "answer": "Wankhede Stadium, Mumbai"
+ },
+ {
+  "id": "cric-004",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "The first T20 World Cup final (2007) was played in which city?",
+  "answer": "Johannesburg"
+ },
+ {
+  "id": "cric-005",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "In which year did India play its first Test match?",
+  "answer": "1932"
+ },
+ {
+  "id": "cric-006",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "The first ever Test match (1877) was played in which city?",
+  "answer": "Melbourne"
+ },
+ {
+  "id": "cric-007",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "How many runs did Rohit Sharma score in one ODI against Sri Lanka in 2014?",
+  "answer": "264"
+ },
+ {
+  "id": "cric-008",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Who scored the first double century in ODI cricket, in 2010?",
+  "answer": "Sachin Tendulkar"
+ },
+ {
+  "id": "cric-009",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Anil Kumble took all 10 wickets in an innings in 1999. Against which team?",
+  "answer": "Pakistan"
+ },
+ {
+  "id": "cric-010",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Which team won the first Indian Premier League season in 2008?",
+  "answer": "Rajasthan Royals"
+ },
+ {
+  "id": "cric-011",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "How many runs did Brendon McCullum score in the very first IPL match?",
+  "answer": "158 not out"
+ },
+ {
+  "id": "cric-012",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India's Ranji Trophy is named after which cricketer?",
+  "answer": "K. S. Ranjitsinhji"
+ },
+ {
+  "id": "cric-013",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India's women won their first ODI World Cup in 2025. Who did they beat in the final?",
+  "answer": "South Africa"
+ },
+ {
+  "id": "cric-014",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "The 2024 men's T20 World Cup final was played on which island?",
+  "answer": "Barbados"
+ },
+ {
+  "id": "cric-015",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "India won the 2025 Champions Trophy final in which city?",
+  "answer": "Dubai"
+ },
+ {
+  "id": "cric-016",
+  "mode": "friends",
+  "pack": "cricket",
+  "prompt": "Who scored 400 not out, the highest score in a Test innings?",
+  "answer": "Brian Lara"
+ },
+ {
+  "id": "words-001",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The English word 'shampoo' comes from a Hindi word meaning what?",
+  "answer": "To press or massage"
+ },
+ {
+  "id": "words-002",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The English word 'thug' comes from a Hindi word meaning what?",
+  "answer": "Swindler or robber"
+ },
+ {
+  "id": "words-003",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'bungalow' originally meant a house in the style of which region?",
+  "answer": "Bengal"
+ },
+ {
+  "id": "words-004",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'pyjamas' comes from words meaning what?",
+  "answer": "Leg clothing"
+ },
+ {
+  "id": "words-005",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'jungle' first meant what kind of land?",
+  "answer": "Dry, wild, uncultivated land"
+ },
+ {
+  "id": "words-006",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'cot' comes from which Hindi word for a bed?",
+  "answer": "Khat"
+ },
+ {
+  "id": "words-007",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'bandana' comes from a Hindi word meaning what?",
+  "answer": "To tie"
+ },
+ {
+  "id": "words-008",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'dinghy' comes from a Hindi word for what?",
+  "answer": "A small boat"
+ },
+ {
+  "id": "words-009",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'cheetah' comes from a Sanskrit word meaning what?",
+  "answer": "Spotted"
+ },
+ {
+  "id": "words-010",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'khaki' comes from a word meaning what?",
+  "answer": "Dust"
+ },
+ {
+  "id": "words-011",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The drink 'punch' is said to come from a Hindi word meaning what?",
+  "answer": "Five"
+ },
+ {
+  "id": "words-012",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'loot' comes from a Hindi word meaning what?",
+  "answer": "Plunder"
+ },
+ {
+  "id": "words-013",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'bangle' comes from a Hindi word for what?",
+  "answer": "A glass bracelet"
+ },
+ {
+  "id": "words-014",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'chit', a short note, comes from which Hindi word?",
+  "answer": "Chitthi (letter)"
+ },
+ {
+  "id": "words-015",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The British army slang 'cushy' comes from an Urdu word meaning what?",
+  "answer": "Happy or pleasant"
+ },
+ {
+  "id": "words-016",
+  "mode": "friends",
+  "pack": "word-origins",
+  "prompt": "The word 'candy' traces back to a Sanskrit word for what?",
+  "answer": "Sugar pieces"
+ },
+ {
+  "id": "buzz-001",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many legal balls in one over?",
+  "answer": "6"
+ },
+ {
+  "id": "buzz-002",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many yards long is a cricket pitch?",
+  "answer": "22"
+ },
+ {
+  "id": "buzz-003",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many squares on a chess board?",
+  "answer": "64"
+ },
+ {
+  "id": "buzz-004",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many spokes in the wheel on India's flag?",
+  "answer": "24"
+ },
+ {
+  "id": "buzz-005",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many bones in an adult human body?",
+  "answer": "206"
+ },
+ {
+  "id": "buzz-006",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many players per side on a kabaddi court?",
+  "answer": "7"
+ },
+ {
+  "id": "buzz-007",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! The Taj Mahal is in which city?",
+  "answer": "Agra"
+ },
+ {
+  "id": "buzz-008",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! The smallest planet in the solar system?",
+  "answer": "Mercury"
+ },
+ {
+  "id": "buzz-009",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! How many tokens does each player get in Ludo?",
+  "answer": "4"
+ },
+ {
+  "id": "buzz-010",
+  "mode": "friends",
+  "pack": "buzzer",
+  "prompt": "Buzzer! India's national animal?",
+  "answer": "Tiger"
+ }
+]

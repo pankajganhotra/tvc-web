@@ -47,8 +47,8 @@
   },
   {
     "slug": "lifafa-invites",
-    "name": "Lifafa Invites",
-    "tagline": "Wedding invite, RSVP and shagun in one WhatsApp link.",
+    "name": "Blessbox",
+    "tagline": "Wedding invite, RSVP and gifts in one WhatsApp link.",
     "status": "open",
     "group": "product",
     "category": "Web app",
@@ -56,9 +56,9 @@
     "cover": "/projects/lifafa-invites.webp",
     "screenshots": [],
     "url": "https://lifafa.thevibecoder.co.in",
-    "cta": "Open Lifafa Invites",
+    "cta": "Open Blessbox",
     "description": [
-      "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send shagun by UPI straight to you."
+      "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send gifts by UPI straight to you."
     ],
     "updatedAt": "2026-12-17",
     "order": 2,
@@ -228,5 +228,45 @@
     "updatedAt": "2026-12-23",
     "order": 4,
     "icon": "/projects/icons/analytics-template.svg"
+  },
+  {
+    "slug": "sitekeeper",
+    "name": "Sitekeeper",
+    "tagline": "Edit your website, run your shop and see your visitors in one place.",
+    "status": "production",
+    "group": "product",
+    "category": "Web app",
+    "featured": true,
+    "cover": "/projects/sitekeeper.webp",
+    "screenshots": [],
+    "icon": "/projects/icons/sitekeeper.png",
+    "url": "https://cms.thevibecoder.co.in/pricing",
+    "cta": "See plans",
+    "description": [
+      "Change the text, photos and lists on your website without touching the code. Keep a draft, see it on the page, then publish.",
+      "Shops get products, stock and orders, with payments into their own Razorpay, Stripe or Cashfree account."
+    ],
+    "updatedAt": "2026-12-24",
+    "order": 2
+  },
+  {
+    "slug": "setup-lab",
+    "name": "Setup Lab",
+    "tagline": "Chart patterns taught with real history, losing trades included.",
+    "status": "production",
+    "group": "product",
+    "category": "Education",
+    "featured": false,
+    "cover": "/projects/setup-lab.webp",
+    "screenshots": [],
+    "icon": "/projects/icons/setup-lab.svg",
+    "url": "https://setuplab.thevibecoder.co.in",
+    "cta": "Read a setup",
+    "description": [
+      "Three chart patterns, each tested on years of index history with costs and losing trades left in, plus a short quiz.",
+      "Education only. Not SEBI registered, not investment advice, and no buy or sell recommendations."
+    ],
+    "updatedAt": "2026-12-24",
+    "order": 5
   }
 ]

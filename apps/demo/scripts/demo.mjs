@@ -4,7 +4,7 @@ import postgres from "postgres";
 import { readFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const BASE = process.env.DEMO_BASE_URL || "https://demo.thevibecoder.co.in";
-const TYPES = ["clinic","salon","gym","restaurant","cafe","boutique","shop"];
+const TYPES = ["clinic","salon","gym","restaurant","cafe","boutique","shop","coaching","hotel","builder"];
 const url = process.env.DEMO_DATABASE_URL || readFileSync((process.env.TVC_DIR || "/home/user/.tvc") + "/supabase-reelfarm-dburl", "utf8").trim();
 const sql = postgres(url, { max: 1, prepare: false });
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 48);

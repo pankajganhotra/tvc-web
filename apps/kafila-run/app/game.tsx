@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Browser port of the Kafila Run rules (lib/game/kafila_game.dart): three lanes, hop barricades,
+// Browser port of the Caravan Dash rules (lib/game/kafila_game.dart): three lanes, hop barricades,
 // officers can't be hopped, speed and row density climb with the score, the march grows every 150 m.
 type Mode = "idle" | "run" | "paused" | "over";
 type Obs = { lane: number; y: number; low: boolean };
@@ -222,7 +222,7 @@ export default function Game() {
 
   return (
     <div className={`stage ${mode}`}>
-      <canvas ref={cv} tabIndex={-1} role="img" aria-label="Kafila Run, playable in the browser: a flag-bearer leads the march down a three-lane road" />
+      <canvas ref={cv} tabIndex={-1} role="img" aria-label="Caravan Dash, playable in the browser: a flag-bearer leads the march down a three-lane road" />
       {mode !== "idle" && <p className="hud" aria-hidden="true"><b>{hud.score}</b> m <span>Best {hud.best}</span></p>}
       {mode === "idle" && (
         <div className="veil">

@@ -1,0 +1,422 @@
+[
+ {
+  "id": "stream-001",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How many hearts does an octopus have?",
+  "answer": "3"
+ },
+ {
+  "id": "stream-002",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which planet has a day longer than its year?",
+  "answer": "Venus"
+ },
+ {
+  "id": "stream-003",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How many neck bones does a giraffe have?",
+  "answer": "7, same as you"
+ },
+ {
+  "id": "stream-004",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What part of an ostrich is bigger than its brain?",
+  "answer": "Its eye"
+ },
+ {
+  "id": "stream-005",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Why are flamingos pink?",
+  "answer": "Their food (algae and shrimp)"
+ },
+ {
+  "id": "stream-006",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "About how many bones is a baby born with?",
+  "answer": "About 300"
+ },
+ {
+  "id": "stream-007",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which planet would float in a giant bathtub?",
+  "answer": "Saturn"
+ },
+ {
+  "id": "stream-008",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Is lightning hotter than the surface of the sun?",
+  "answer": "Yes, several times"
+ },
+ {
+  "id": "stream-009",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Was Cleopatra closer in time to the pyramids or the moon landing?",
+  "answer": "The moon landing"
+ },
+ {
+  "id": "stream-010",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What shape is wombat poop?",
+  "answer": "Cubes"
+ },
+ {
+  "id": "stream-011",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How do sea otters stay together while sleeping?",
+  "answer": "They hold hands"
+ },
+ {
+  "id": "stream-012",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What can't a kangaroo easily do?",
+  "answer": "Walk backwards"
+ },
+ {
+  "id": "stream-013",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How do honeybees share where food is?",
+  "answer": "They dance"
+ },
+ {
+  "id": "stream-014",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which bird can fly backwards?",
+  "answer": "Hummingbird"
+ },
+ {
+  "id": "stream-015",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Who came first: sharks or dinosaurs?",
+  "answer": "Sharks"
+ },
+ {
+  "id": "stream-016",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What happens to the Eiffel Tower in summer?",
+  "answer": "It grows about 15 cm"
+ },
+ {
+  "id": "stream-017",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "In the 1830s, ketchup was sold as what?",
+  "answer": "Medicine"
+ },
+ {
+  "id": "stream-018",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Where did the samosa come from before India?",
+  "answer": "Central Asia / Middle East"
+ },
+ {
+  "id": "stream-019",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Where does 'gulab' in gulab jamun come from?",
+  "answer": "Rose-water syrup"
+ },
+ {
+  "id": "stream-020",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Who brought potatoes to India?",
+  "answer": "The Portuguese"
+ },
+ {
+  "id": "stream-021",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Chillies first came from which continent?",
+  "answer": "The Americas"
+ },
+ {
+  "id": "stream-022",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What was chess called in ancient India?",
+  "answer": "Chaturanga"
+ },
+ {
+  "id": "stream-023",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Snakes and ladders started in which country?",
+  "answer": "India"
+ },
+ {
+  "id": "stream-024",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What does the Hindi root of 'shampoo' mean?",
+  "answer": "Massage"
+ },
+ {
+  "id": "stream-025",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Bluetooth is named after what?",
+  "answer": "A Viking king"
+ },
+ {
+  "id": "stream-026",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "When was India's first mobile phone call?",
+  "answer": "1995"
+ },
+ {
+  "id": "stream-027",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Google's name comes from which number?",
+  "answer": "A googol, 1 with 100 zeros"
+ },
+ {
+  "id": "stream-028",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Where was the first YouTube video filmed?",
+  "answer": "At a zoo"
+ },
+ {
+  "id": "stream-029",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What does Wi-Fi stand for?",
+  "answer": "Nothing, it's a brand name"
+ },
+ {
+  "id": "stream-030",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "'Emoji' comes from which language?",
+  "answer": "Japanese"
+ },
+ {
+  "id": "stream-031",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Are a tiger's stripes on its fur or its skin?",
+  "answer": "Both"
+ },
+ {
+  "id": "stream-032",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How far can an owl turn its head?",
+  "answer": "About 270 degrees"
+ },
+ {
+  "id": "stream-033",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which big animal can't jump?",
+  "answer": "Elephant"
+ },
+ {
+  "id": "stream-034",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which mosquitoes drink blood?",
+  "answer": "Only females"
+ },
+ {
+  "id": "stream-035",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How long can a goldfish remember things?",
+  "answer": "Months"
+ },
+ {
+  "id": "stream-036",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which mammal can truly fly?",
+  "answer": "Bat"
+ },
+ {
+  "id": "stream-037",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What do dolphins keep open while sleeping?",
+  "answer": "One eye"
+ },
+ {
+  "id": "stream-038",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which country has the most time zones?",
+  "answer": "France"
+ },
+ {
+  "id": "stream-039",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which country has the most lakes?",
+  "answer": "Canada"
+ },
+ {
+  "id": "stream-040",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which is wider: Australia or the Moon?",
+  "answer": "Australia"
+ },
+ {
+  "id": "stream-041",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Most Friday the 13ths possible in one year?",
+  "answer": "3"
+ },
+ {
+  "id": "stream-042",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Pluto lost planet status in which year?",
+  "answer": "2006"
+ },
+ {
+  "id": "stream-043",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How many Earth years is one year on Neptune?",
+  "answer": "About 165"
+ },
+ {
+  "id": "stream-044",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Can you hear sound in space?",
+  "answer": "No"
+ },
+ {
+  "id": "stream-045",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How long does a pineapple take to grow?",
+  "answer": "About 2 years"
+ },
+ {
+  "id": "stream-046",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "A peanut is not a nut. What is it?",
+  "answer": "A legume, like beans"
+ },
+ {
+  "id": "stream-047",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How does a cashew grow on the tree?",
+  "answer": "Hanging under a fruit"
+ },
+ {
+  "id": "stream-048",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What colour were early carrots?",
+  "answer": "Purple or yellow"
+ },
+ {
+  "id": "stream-049",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Botanically, a banana is a what?",
+  "answer": "Berry"
+ },
+ {
+  "id": "stream-050",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How long does honey last if stored well?",
+  "answer": "Years and years"
+ },
+ {
+  "id": "stream-051",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which insect tastes with its feet?",
+  "answer": "Butterfly"
+ },
+ {
+  "id": "stream-052",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "How many hours a day can a koala sleep?",
+  "answer": "Up to 22"
+ },
+ {
+  "id": "stream-053",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What can a lion do that a cheetah can't?",
+  "answer": "Roar"
+ },
+ {
+  "id": "stream-054",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What colour is a zebra's skin?",
+  "answer": "Black"
+ },
+ {
+  "id": "stream-055",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "'OK' started as a joke spelling of what?",
+  "answer": "'Oll korrect'"
+ },
+ {
+  "id": "stream-056",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "What is the largest desert on Earth?",
+  "answer": "Antarctica"
+ },
+ {
+  "id": "stream-057",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Why do footprints on the Moon stay?",
+  "answer": "No wind or air"
+ },
+ {
+  "id": "stream-058",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which body part can most people not lick?",
+  "answer": "Their own elbow"
+ },
+ {
+  "id": "stream-059",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which element won't freeze at normal pressure?",
+  "answer": "Helium"
+ },
+ {
+  "id": "stream-060",
+  "mode": "streamer",
+  "pack": "streamer-free",
+  "prompt": "Which floats in water: an apple or a grape?",
+  "answer": "Apple"
+ }
+]

@@ -1,0 +1,6 @@
+{ "_note": "DEV FIXTURE titles. Product Lead replaces with real paid packs; never ship these.",
+  "packs": [
+    { "id": "dev-pack-1", "title": "DEV FIXTURE: India Trivia" },
+    { "id": "dev-pack-2", "title": "DEV FIXTURE: Couples Edition" },
+    { "id": "dev-pack-3", "title": "DEV FIXTURE: Spicy Takes" }
+  ] }

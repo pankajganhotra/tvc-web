@@ -1,5 +1,5 @@
 {
   "framework": "nextjs",
-  "git": { "deploymentEnabled": { "main": false } },
+  "git": { "deploymentEnabled": false },
   "crons": [{ "path": "/api/prune", "schedule": "17 3 * * *" }]
 }

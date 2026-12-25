@@ -15,9 +15,9 @@ export default function ConsoleLayout({ children }: LayoutProps<"/">) {
         <div className={`${column} flex h-12 items-center justify-between gap-6`}>
           <div className="flex items-center gap-3">
             <Wordmark />
-            <span className="text-muted">App Studio</span>
+            <span className="hidden text-muted sm:inline">App Studio</span>
           </div>
-          <nav aria-label="Console" className="flex items-center gap-6 font-semibold text-muted">
+          <nav aria-label="Console" className="flex items-center gap-4 font-semibold text-muted sm:gap-6">
             <Link href="/admin" className="transition-colors hover:text-ink">
               Apps
             </Link>

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "wedding-season",
+  "title": "Wedding Season",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "wedding-001",
+    "mode": "friends",
+    "pack": "wedding-season",
+    "prompt": "At a mehendi, what is hidden in the bride's henna for the groom to find?",
+    "answer": "His name"
+   },
+   {
+    "id": "wedding-002",
+    "mode": "friends",
+    "pack": "wedding-season",
+    "prompt": "At many Indian weddings, who steals the groom's shoes?",
+    "answer": "The bride's sisters and cousins"
+   },
+   {
+    "id": "wedding-003",
+    "mode": "friends",
+    "pack": "wedding-season",
+    "prompt": "In many North Indian weddings, what does the groom ride to the venue?",
+    "answer": "A horse"
+   }
+  ]
+ },
+ {
+  "id": "office-crew",
+  "title": "Office Crew",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "office-001",
+    "mode": "friends",
+    "pack": "office-crew",
+    "prompt": "Manager: 'Let's take this ___.'",
+    "answer": "Offline"
+   },
+   {
+    "id": "office-002",
+    "mode": "friends",
+    "pack": "office-crew",
+    "prompt": "Every passive-aggressive email: 'As per my ___ email.'",
+    "answer": "Last"
+   },
+   {
+    "id": "office-003",
+    "mode": "friends",
+    "pack": "office-crew",
+    "prompt": "'I'll have it done by ___' (it will not be done).",
+    "answer": "EOD"
+   }
+  ]
+ },
+ {
+  "id": "cricket-nights",
+  "title": "Cricket Nights",
+  "mode": "friends",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "crnights-001",
+    "mode": "friends",
+    "pack": "cricket-nights",
+    "prompt": "The first Indian Premier League match (2008) was between which two teams?",
+    "answer": "Kolkata and Bangalore"
+   },
+   {
+    "id": "crnights-002",
+    "mode": "friends",
+    "pack": "cricket-nights",
+    "prompt": "Which cap goes to the season's top run-scorer?",
+    "answer": "The Orange Cap"
+   },
+   {
+    "id": "crnights-003",
+    "mode": "friends",
+    "pack": "cricket-nights",
+    "prompt": "Which cap goes to the season's top wicket-taker?",
+    "answer": "The Purple Cap"
+   }
+  ]
+ },
+ {
+  "id": "couple-spicy-ish",
+  "title": "Couple: Spicy-ish",
+  "mode": "couples",
+  "price_inr": 49,
+  "samples": [
+   {
+    "id": "spicy-001",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "What was our first fight about, in my words?",
+    "answer": null
+   },
+   {
+    "id": "spicy-002",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "Which of your habits do I secretly love?",
+    "answer": null
+   },
+   {
+    "id": "spicy-003",
+    "mode": "couples",
+    "pack": "couple-spicy-ish",
+    "prompt": "What is the most dramatic thing I have done to impress you?",
+    "answer": null
+   }
+  ]
+ }
+]

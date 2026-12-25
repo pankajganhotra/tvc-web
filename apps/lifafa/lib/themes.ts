@@ -7,12 +7,12 @@ export interface Theme {
   couple: "red" | "south" | "pastel"; floral: "rose" | "genda"; fx: Fx; music: "aarti" | "mangal";
 }
 export const THEMES = {
-  mahal: { name: "Suraj Mahal", note: "A sandstone palace at sunrise", hi: "॥ श्री गणेशाय नमः ॥", bg: "#F7E6CF", card: "#FFF8EC", ink: "#3A1D10", accent: "#8F3A12", sky: "#6A2A10", mist: "#F9EBDA", dark: false, couple: "red", floral: "rose", fx: "gulab", music: "mangal" },
-  jheel: { name: "Jheel Mahal", note: "A lake palace lit by lamps at dusk", hi: "॥ शुभ विवाह ॥", bg: "#1E2947", card: "#2A3658", ink: "#F6EFE2", accent: "#F2CB86", sky: "#FFF3DC", mist: "#2C3B70", dark: true, couple: "pastel", floral: "rose", fx: "stars", music: "mangal" },
-  mandir: { name: "Swarna Mandir", note: "A golden temple with saffron flags", hi: "॥ श्री गणेशाय नमः ॥", bg: "#FBE3B4", card: "#FFF6E0", ink: "#421A08", accent: "#97310B", sky: "#7A2A08", mist: "#FBE6BD", dark: false, couple: "red", floral: "genda", fx: "genda", music: "aarti" },
-  gopuram: { name: "Gopuram", note: "A South Indian temple gate among palms", hi: "॥ शुभ विवाह ॥", bg: "#12392C", card: "#1B4A3A", ink: "#FBF3DF", accent: "#F1CD74", sky: "#4A2A0A", mist: "#EDF1E0", dark: true, couple: "south", floral: "genda", fx: "genda", music: "aarti" },
-  bagh: { name: "Gulab Bagh", note: "A garden pavilion with roses and peacocks", hi: "॥ राधे कृष्ण ॥", bg: "#EEF0E2", card: "#FCFBF3", ink: "#27331F", accent: "#8E2F4B", sky: "#4B2636", mist: "#EFF2E8", dark: false, couple: "pastel", floral: "rose", fx: "gulab", music: "mangal" },
-  raat: { name: "Shahi Raat", note: "A haveli courtyard under lanterns", hi: "॥ शुभ विवाह ॥", bg: "#3A0D1C", card: "#4D172A", ink: "#FCEDDD", accent: "#F5C76B", sky: "#FFE9BE", mist: "#22101F", dark: true, couple: "red", floral: "genda", fx: "sparks", music: "mangal" },
+  mahal: { name: "Sun Palace", note: "A sandstone palace at sunrise", hi: "With Blessings", bg: "#F7E6CF", card: "#FFF8EC", ink: "#3A1D10", accent: "#8F3A12", sky: "#6A2A10", mist: "#F9EBDA", dark: false, couple: "red", floral: "rose", fx: "gulab", music: "mangal" },
+  jheel: { name: "Lake Palace", note: "A lake palace lit by lamps at dusk", hi: "Happily Ever After", bg: "#1E2947", card: "#2A3658", ink: "#F6EFE2", accent: "#F2CB86", sky: "#FFF3DC", mist: "#2C3B70", dark: true, couple: "pastel", floral: "rose", fx: "stars", music: "mangal" },
+  mandir: { name: "Gold Shrine", note: "A golden temple with saffron flags", hi: "With Blessings", bg: "#FBE3B4", card: "#FFF6E0", ink: "#421A08", accent: "#97310B", sky: "#7A2A08", mist: "#FBE6BD", dark: false, couple: "red", floral: "genda", fx: "genda", music: "aarti" },
+  gopuram: { name: "Temple Gate", note: "A South Indian temple gate among palms", hi: "Happily Ever After", bg: "#12392C", card: "#1B4A3A", ink: "#FBF3DF", accent: "#F1CD74", sky: "#4A2A0A", mist: "#EDF1E0", dark: true, couple: "south", floral: "genda", fx: "genda", music: "aarti" },
+  bagh: { name: "Rose Garden", note: "A garden pavilion with roses and peacocks", hi: "With Love", bg: "#EEF0E2", card: "#FCFBF3", ink: "#27331F", accent: "#8E2F4B", sky: "#4B2636", mist: "#EFF2E8", dark: false, couple: "pastel", floral: "rose", fx: "gulab", music: "mangal" },
+  raat: { name: "Royal Night", note: "A haveli courtyard under lanterns", hi: "Happily Ever After", bg: "#3A0D1C", card: "#4D172A", ink: "#FCEDDD", accent: "#F5C76B", sky: "#FFE9BE", mist: "#22101F", dark: true, couple: "red", floral: "genda", fx: "sparks", music: "mangal" },
 } satisfies Record<string, Theme>;
 export type ThemeId = keyof typeof THEMES;
 export type LoadedTheme = Theme & { id: ThemeId };

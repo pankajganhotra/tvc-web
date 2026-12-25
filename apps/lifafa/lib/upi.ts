@@ -25,7 +25,7 @@ const NOTE_MAX = 50;
 // Capped at 50 chars (some UPI apps cut `tn`); the goal title is shortened first.
 export function noteFor(name: string, couple: string, goalTitle?: string | null): string {
   const n = name.trim();
-  const base = n ? `Shagun from ${n}` : `Shagun for ${couple}`;
+  const base = n ? `Gift from ${n}` : `Gift for ${couple}`;
   const goal = goalTitle?.trim();
   if (!goal) return base.slice(0, NOTE_MAX);
   const room = NOTE_MAX - base.length - 3;

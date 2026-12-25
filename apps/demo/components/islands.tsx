@@ -1,7 +1,7 @@
 "use client";
 // Small client islands; the rest of each concept page is server-rendered.
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Prospect } from "@/lib/types";
+import type { COPY, Prospect } from "@/lib/types";
 import { waLink } from "@/lib/palette";
 
 type S = { qty: Record<string, number>; svc?: string; when: string; who: string };
@@ -55,23 +55,25 @@ export function Pick({ name, first }: { name: string; first: string }) {
   return <button type="button" className="pick" aria-pressed={sel} onClick={() => set((s) => ({ ...s, svc: name }))}>{sel ? "Selected" : "Choose"}<span className="sr"> {name}</span></button>;
 }
 
-export function BookPanel({ p }: { p: Prospect }) {
+export function BookPanel({ p, copy: c }: { p: Prospect; copy?: (typeof COPY)[string] }) {
   const s = useS();
   const svc = s.svc ?? p.services[0]?.name ?? "";
-  const msg = `Hi ${p.name}, I'd like to book ${svc} (${s.when.toLowerCase()} preferred).${s.who ? " Name: " + s.who : ""}`;
+  const opts = c?.when ?? ["Morning", "Afternoon", "Evening"];
+  const when = opts.includes(s.when) ? s.when : opts[0];
+  const msg = `Hi ${p.name}, I'd like to ${c ? "ask about" : "book"} ${svc} (${when.toLowerCase()} preferred).${s.who ? " Name: " + s.who : ""}`;
   return (
     <aside className="panel" aria-labelledby="b">
-      <h2 id="b">Request a visit</h2>
-      <fieldset><legend>Service</legend>
+      <h2 id="b">{c?.h2 ?? "Request a visit"}</h2>
+      <fieldset><legend>{c?.legend ?? "Service"}</legend>
         <div className="chips">{p.services.map((x) => (
           <button key={x.name} type="button" aria-pressed={svc === x.name} onClick={() => set((o) => ({ ...o, svc: x.name }))}>{x.name}</button>))}</div>
       </fieldset>
-      <fieldset><legend>Preferred time of day</legend>
-        <div className="chips">{["Morning", "Afternoon", "Evening"].map((t) => (
-          <button key={t} type="button" aria-pressed={s.when === t} onClick={() => set((o) => ({ ...o, when: t }))}>{t}</button>))}</div>
+      <fieldset><legend>{c?.whenLegend ?? "Preferred time of day"}</legend>
+        <div className="chips">{opts.map((t) => (
+          <button key={t} type="button" aria-pressed={when === t} onClick={() => set((o) => ({ ...o, when: t }))}>{t}</button>))}</div>
       </fieldset>
       <label className="field">Your name<input value={s.who} onChange={(e) => { const v = e.target.value; set((o) => ({ ...o, who: v })); }} autoComplete="name" /></label>
-      <a className="btn wide" href={waLink(p.phone, msg)}>Send request on WhatsApp</a>
+      <a className="btn wide" href={waLink(p.phone, msg)}>{c?.send ?? "Send request on WhatsApp"}</a>
       <p className="fine">Your request opens as a WhatsApp message to {p.name}. We reply to confirm a time.</p>
     </aside>
   );

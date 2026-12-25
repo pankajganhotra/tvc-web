@@ -1,4 +1,4 @@
-import type { Layout, Prospect, Service } from "@/lib/types";
+import { COPY as TYPE_COPY, type Layout, type Prospect, type Service } from "@/lib/types";
 import { waLink } from "@/lib/palette";
 import { IMG, COPY, card, kindLabel } from "@/lib/kinds";
 import { Step, MobileBar, OrderBar, Pick, BookPanel, MapFrame } from "./islands";
@@ -6,7 +6,8 @@ import { Step, MobileBar, OrderBar, Pick, BookPanel, MapFrame } from "./islands"
 const tel = (p: Prospect) => `tel:${p.phone.replace(/\s/g, "")}`;
 
 function Hero({ p, l, wa }: { p: Prospect; l: Layout; wa: string }) {
-  const c = COPY[l], img = IMG[l];
+  const t = TYPE_COPY[p.type], img = IMG[l];
+  const c = { ...COPY[l], ...(t?.list && { section: t.list }), ...(t?.lede && { lede: t.lede }), ...(t && l === "booking" && { cta: "Ask on WhatsApp" }) };
   const sec = l === "food" ? "#menu" : l === "booking" ? "#services" : "#collection";
   return (
     <header className="hero">
@@ -76,7 +77,8 @@ function Card({ l, i, s, children }: { l: Layout; i: number; s: Service; childre
 }
 
 export function Booking({ p }: { p: Prospect }) {
-  const wa = waLink(p.phone, `Hi ${p.name}, I'd like to book a visit.`);
+  const t = TYPE_COPY[p.type];
+  const wa = waLink(p.phone, t ? `Hi ${p.name}, I'd like to know more.` : `Hi ${p.name}, I'd like to book a visit.`);
   const first = p.services[0]?.name ?? "";
   return (
     <>
@@ -84,16 +86,16 @@ export function Booking({ p }: { p: Prospect }) {
       <main>
         <section className="split" id="services" aria-labelledby="s">
           <div>
-            <h2 id="s">Services</h2>
+            <h2 id="s">{t?.list ?? "Services"}</h2>
             <ul className="cards two">{p.services.map((s, i) => (
               <Card key={s.name} l="booking" i={i} s={s}><Pick name={s.name} first={first} /></Card>))}</ul>
           </div>
-          <BookPanel p={p} />
+          <BookPanel p={p} copy={t} />
         </section>
         <Visit p={p} wa={wa} />
       </main>
       <Foot p={p} />
-      <MobileBar p={p} wa={wa} label="Book on WhatsApp" />
+      <MobileBar p={p} wa={wa} label={t ? "Ask on WhatsApp" : "Book on WhatsApp"} />
     </>
   );
 }
@@ -118,16 +120,17 @@ export function Food({ p }: { p: Prospect }) {
 }
 
 export function Store({ p }: { p: Prospect }) {
-  const wa = waLink(p.phone, `Hi ${p.name}, I'd like to know more about your collection.`);
+  const t = TYPE_COPY[p.type];
+  const wa = waLink(p.phone, `Hi ${p.name}, I'd like to know more about your ${t ? "projects" : "collection"}.`);
   return (
     <>
       <Hero p={p} l="store" wa={wa} />
       <main>
         <section id="collection" aria-labelledby="c">
-          <div className="sec-head"><h2 id="c">The collection</h2><p>See something you like? Ask about it and we&apos;ll send more photos and details.</p></div>
+          <div className="sec-head"><h2 id="c">{t?.list ?? "The collection"}</h2><p>{t?.lede ?? "See something you like? Ask about it and we'll send more photos and details."}</p></div>
           <ul className="cards edit">{p.services.map((s, i) => (
             <Card key={s.name} l="store" i={i} s={s}>
-              <a className="ask" href={waLink(p.phone, `Hi ${p.name}, I'm interested in: ${s.name}`)}>Ask about this<span className="sr">: {s.name}</span></a>
+              <a className="ask" href={waLink(p.phone, `Hi ${p.name}, I'm interested in: ${s.name}`)}>{t?.ask ?? "Ask about this"}<span className="sr">: {s.name}</span></a>
             </Card>))}</ul>
         </section>
         <Visit p={p} wa={wa} />

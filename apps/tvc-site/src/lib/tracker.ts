@@ -14,15 +14,19 @@ export type Issue = {
 
 /** Listed in match order (first rule that fits wins); `rank` is the order shown on the page. */
 export const GROUPS = [
-  { key: "design", rank: 6, name: "Design and fonts", links: [], re: /\bfonts?\b|readable (fonts|type)/i },
-  { key: "products", rank: 2, name: "Products and demand tests", links: [{ label: "Invoice tool", href: "https://invoice.thevibecoder.co.in" }], re: /demand test|saas|ideas?\b|invoice|pill|widget/i },
-  { key: "freelance", rank: 0, name: "Freelance and Site Rescue", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /freelance|outreach|proposal|site rescue|perfect ?homes|truelancer|plan week/i },
-  { key: "templates", rank: 1, name: "App templates", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /template|designer sign-off|hero|design bar|storyboard/i },
-  { key: "reelfarm", rank: 4, name: "Reelfarm", links: [], re: /reelfarm|reels?\b|toon|thumbnail|clips?\b|profile art|channel/i },
-  { key: "apps", rank: 3, name: "Apps (Kafila Run, Settle Up, Lifafa, PlateWise)", links: [{ label: "All apps", href: "/admin" }], re: /kafila|settle up|lifafa|platewise|openpace|admob|play\b|intro sites|closed testers|ui pass|products:/i },
-  { key: "money", rank: 5, name: "Money", links: [], re: /money|revenue|analytics|monetiz/i },
+  { key: "design", rank: 11, name: "Design and fonts", links: [], re: /\bfonts?\b|readable (fonts|type)/i },
+  { key: "sitekeeper", rank: 1, name: "Sitekeeper (website manager)", links: [{ label: "Open", href: "https://cms.thevibecoder.co.in" }], re: /\bcms\b|sitekeeper/i },
+  { key: "realestate", rank: 3, name: "Real estate 3D", links: [], re: /real estate (3d|offer)|3d real estate|lead crm/i },
+  { key: "games", rank: 4, name: "Games", links: [], re: /\bgames?\b|kafila|caravan dash|crumble|brick ?blocker|tamasha|fooled you|knockout/i },
+  { key: "products", rank: 6, name: "Products and demand tests", links: [{ label: "Invoice tool", href: "https://invoice.thevibecoder.co.in" }, { label: "Setup Lab", href: "https://setuplab.thevibecoder.co.in" }], re: /demand|saas|ideas?\b|invoice|pill|widget|setup lab|road trip|short-series|useful tools/i },
+  { key: "freelance", rank: 0, name: "Freelance and client work", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /freelance|outreach|proposal|site rescue|perfect ?homes|divine leaf|truelancer|upwork|plan week|demo (sites|maker)|chat add-on/i },
+  { key: "templates", rank: 2, name: "App templates", links: [{ label: "Portfolio", href: "https://www.thevibecoder.co.in/work" }], re: /template|designer sign-off|hero|design bar|storyboard/i },
+  { key: "reelfarm", rank: 7, name: "Reelfarm and channels", links: [], re: /reelfarm|reels?\b|toon|thumbnail|clips?\b|profile art|social profile|channel|episode|caption|video|\bstory\b|shorts\b|kahani|itihaas|pihu|instagram|\big\b|tear-jerker|product ads/i },
+  { key: "apps", rank: 5, name: "Apps", links: [{ label: "All apps", href: "/admin" }], re: /settle up|lifafa|blessbox|platewise|openpace|hisaab|drape|\bkyc\b|\bapps?\b|admob|play\b|intro sites|closed testers|ui pass|products:|flutter/i },
+  { key: "money", rank: 9, name: "Money", links: [], re: /money|revenue|analytics|monetiz/i },
+  { key: "sites", rank: 8, name: "Our websites and tools", links: [{ label: "Website", href: "https://www.thevibecoder.co.in" }], re: /thevibecoder|tvc (site|website)|websites?|landing|vercel|\bseo\b|web apps|portal/i },
 ] as const;
-export const OTHER = { key: "other", rank: 9, name: "Everything else", links: [] as { label: string; href: string }[] };
+export const OTHER = { key: "other", rank: 12, name: "Everything else", links: [] as { label: string; href: string }[] };
 
 /** Strips ticket numbers so headlines read as plain English. */
 export const plain = (s: string) =>

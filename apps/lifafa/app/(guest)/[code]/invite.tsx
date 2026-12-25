@@ -28,7 +28,7 @@ export function InviteCard({ design, coupleNames, families, inviteMessage, occas
     >
       {Motif && <Motif d={d} />}
       <div className="relative grid gap-2 [text-wrap:balance]">
-        {d.hi && <p lang="hi" className="font-display text-xl leading-normal" style={{ color: d.accent }}>{d.hi}</p>}
+        {d.hi && <p className="font-display text-xl leading-normal" style={{ color: d.accent }}>{d.hi}</p>}
         {families && <p className="text-base leading-7">{families}</p>}
         <h1 className={`font-display ${nameSize(coupleNames)} leading-[1.1] [overflow-wrap:anywhere]`} style={{ color: d.accent }}>{coupleNames}</h1>
         <p className="text-lg">invite you to their {occasion.toLowerCase()}</p>

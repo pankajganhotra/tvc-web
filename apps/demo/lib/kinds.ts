@@ -14,5 +14,5 @@ export const COPY: Record<Layout, { section: string; lede: string; cta: string }
   store: { section: "The collection", lede: "Browse the collection and ask about any piece on WhatsApp.", cta: "Ask on WhatsApp" },
 };
 
-const LABEL: Record<string, string> = { clinic: "Clinic", salon: "Salon", gym: "Gym", restaurant: "Restaurant", cafe: "Café", boutique: "Boutique", shop: "Shop" };
+const LABEL: Record<string, string> = { clinic: "Clinic", salon: "Salon", gym: "Gym", restaurant: "Restaurant", cafe: "Café", boutique: "Boutique", shop: "Shop", coaching: "Coaching centre", hotel: "Hotel", builder: "Builder" };
 export const kindLabel = (type: string) => LABEL[type] ?? "Local business";

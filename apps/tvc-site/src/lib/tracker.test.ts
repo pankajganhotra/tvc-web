@@ -8,6 +8,9 @@ test("groups by title keywords", () => {
   assert.equal(groupOf({ title: "Template 2: food ordering" }).key, "templates");
   assert.equal(groupOf({ title: "Reelfarm: fix every thumbnail" }).key, "reelfarm");
   assert.equal(groupOf({ title: "Site Rescue #1: perfecthomes.co.in" }).key, "freelance");
+  assert.equal(groupOf({ title: "Client CMS: v1 for Divine Leaf, then paid plans" }).key, "sitekeeper");
+  assert.equal(groupOf({ title: "Hisaab v2: build the Flutter app" }).key, "apps");
+  assert.equal(groupOf({ title: "Party games product: phone-as-buzzer quiz" }).key, "games");
   assert.equal(groupOf({ title: "Something odd" }).key, "other");
 });
 test("plain strips ticket numbers", () => assert.equal(plain("TVC-39 spike: notch-pill (due 2026-12-17)"), "spike: notch-pill"));

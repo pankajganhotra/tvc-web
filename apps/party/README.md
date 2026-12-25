@@ -1,4 +1,4 @@
-# Tamasha (apps/party)
+# Fooled You (apps/party)
 
 Party game: host screen + phones as controllers. v0 = friends mode (bluff-and-vote, buzzer bonus).
 

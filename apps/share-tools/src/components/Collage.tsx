@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LAYOUTS, drawCollage, loadPhoto, type Layout } from "@/lib/collage";
 import { MotionConfig, motion } from "motion/react";
@@ -90,7 +91,7 @@ export function Collage() {
     }
   };
 
-  const onDownload = async () => { await download(); setSaved(true); setTimeout(() => setSaved(false), 2000); };
+  const onDownload = async () => { track("throwback_download"); await download(); setSaved(true); setTimeout(() => setSaved(false), 2000); };
   const n = photos.length;
 
   return (

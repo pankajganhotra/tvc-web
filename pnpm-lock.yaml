@@ -592,6 +592,9 @@ importers:
 
   apps/share-tools:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5

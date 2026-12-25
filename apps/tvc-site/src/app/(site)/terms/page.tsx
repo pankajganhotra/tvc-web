@@ -16,7 +16,7 @@ export default function Terms() {
           <h2>What we do</h2>
           <p>We design and build websites, web apps and mobile apps, and run them for clients. Before work starts we send a written quote or message that says what you get, what it costs and when. That message is the deal. These terms fill in the gaps.</p>
           <h2>Prices and payment</h2>
-          <p>Prices are in Indian rupees unless the quote says otherwise, and GST is added where it applies. Payments are taken online by Cashfree Payments, or by bank transfer. We never see your card or bank details. A project starts when the first payment arrives.</p>
+          <p>Prices on this website are in US dollars. Your quote says the amount and the currency you pay in, and GST is added where it applies. Payments are taken online by Cashfree Payments, or by bank transfer. We never see your card or bank details. A project starts when the first payment arrives.</p>
           <h2>Your content and your code</h2>
           <p>What you give us stays yours. When you have paid in full, the work we made for you is yours too, except tools and open-source parts that have their own licences. We may show finished work in our portfolio unless you ask us not to.</p>
           <h2>Changes and delays</h2>

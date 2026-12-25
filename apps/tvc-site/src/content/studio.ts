@@ -134,29 +134,34 @@ export const process = [
   { title: "Ship and harden", detail: "Performance budgets, observability, RBAC and CI/CD go in before launch." },
 ];
 
-export const engagements = [
+/** The only price list. The home page, /work and the lead form all read it. US dollars. */
+export const packages = [
   {
-    id: "sprint",
-    name: "Sprint",
-    cadence: "1–3 weeks",
-    bestFor: "A specific surface, audit or rescue.",
-    includes: ["Daily async update", "One weekly call", "Written memo at close", "Code, infra or both"],
-    starts: "from $4.5k",
+    id: "launch",
+    name: "Launch",
+    for: "A credible site for a founder or local business",
+    price: "$900",
+    timeline: "5 working days",
+    bullets: ["Up to 5 pages, responsive, contact form", "Basic SEO and analytics", "Deployed on your domain", "2 rounds of revisions, 14 days of free fixes"],
+    pay: "50% upfront, 50% on delivery",
   },
   {
-    id: "embed",
-    name: "Embed",
-    cadence: "1–3 months",
-    bestFor: "A 0→1 product, or shipping a feature line.",
-    includes: ["Full-stack ownership", "Architecture and implementation", "Pairing with your engineers", "On-call in an agreed window"],
-    starts: "from $14k / month",
+    id: "build",
+    name: "Build",
+    for: "A small product that needs a web app or MVP",
+    price: "$3,200",
+    timeline: "3 to 4 weeks",
+    bullets: ["Marketing site, login, 1 core feature, admin view", "Supabase or Firebase backend, deployed", "3 rounds of revisions per milestone", "30 days of free fixes"],
+    pay: "40% / 30% / 30% by milestone",
   },
   {
-    id: "fractional",
-    name: "Fractional lead",
-    cadence: "Ongoing",
-    bestFor: "Teams without a senior engineering anchor.",
-    includes: ["2–3 days a week", "Roadmap, hiring, code review", "Architecture decisions", "Technical voice with stakeholders"],
-    starts: "from $9k / month",
+    id: "ship",
+    name: "Ship",
+    for: "A founder who needs an Android app in Google Play",
+    price: "$4,800",
+    timeline: "4 to 6 weeks",
+    bullets: ["Flutter Android app, up to 5 screens, auth, 1 backend integration", "Play listing assets, internal and closed test release", "3 rounds of revisions", "30 days of free fixes"],
+    pay: "40% / 30% / 30% by milestone",
   },
 ];
+export const aiChat = { price: "$200", quotedFrom: "$350" };

@@ -1,4 +1,4 @@
-# Blessbox: design system (TVC-133)
+# Shagun Lifafa: design system (TVC-133)
 
 One product: wedding invite, RSVP per function and UPI gifts in one WhatsApp link (spec: TVC-132).
 Direction: **rani lifafa**. The gift envelope Indian families hand over at weddings is rani pink with a ₹1 coin, so the one bold element is that envelope, holding the guest page. Everything else stays quiet: white paper, aubergine ink, hairlines.

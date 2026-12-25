@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <header className="top"><div className="w top-in">
-        <a className="logo" href="/">Blessbox</a>
+        <a className="logo" href="/">Shagun Lifafa</a>
         <nav aria-label="Main"><a href="#invites">Invites</a><a href="#today">Gifts</a><a href="#price">Price</a><a className="btn sm" href="#join">Get your invite</a><ThemeToggle /></nav>
       </div></header>
 
@@ -86,7 +86,7 @@ export default function Home() {
 
         <section className="trust"><div className="w trust-in">
           <h2>Your gift never touches us</h2>
-          <p>Guests pay from their own UPI app straight to your UPI ID. Blessbox never holds, moves or pools money. We keep the invite, the replies and the register, nothing else.</p>
+          <p>Guests pay from their own UPI app straight to your UPI ID. Shagun Lifafa never holds, moves or pools money. We keep the invite, the replies and the register, nothing else.</p>
         </div></section>
 
         <section className="join" id="join"><div className="w join-in">
@@ -107,7 +107,7 @@ export default function Home() {
 
       </main>
 
-      <footer className="w foot"><p>Blessbox is made by The Vibe Coder.</p><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms</a></footer>
+      <footer className="w foot"><p>Shagun Lifafa is made by The Vibe Coder.</p><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms</a></footer>
       <Effects />
     </>
   );

@@ -13,7 +13,7 @@ describe("isValidVpa", () => {
 describe("upiLink", () => {
   it("builds the exact upi:// payload", () => {
     expect(upiLink({ vpa: "kabir@okaxis", payeeName: "Kabir Mehta", amountPaise: 110000, note: "Gift for Aisha & Kabir" }))
-      .toBe("upi://pay?pa=kabir%40okaxis&pn=Kabir%20Mehta&am=1100.00&tn=Gifts%20for%20Aisha%20%26%20Kabir&cu=INR");
+      .toBe("upi://pay?pa=kabir%40okaxis&pn=Kabir%20Mehta&am=1100.00&tn=Gift%20for%20Aisha%20%26%20Kabir&cu=INR");
   });
   it("trims the note to 50 characters", () => {
     const link = upiLink({ vpa: "ab@okaxis", payeeName: "A", amountPaise: 100, note: "x".repeat(80) });

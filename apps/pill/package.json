@@ -9,6 +9,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@tvc/seo": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^2.1.1",

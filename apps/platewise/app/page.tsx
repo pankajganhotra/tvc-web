@@ -48,7 +48,7 @@ export default function Home() {
           <ol className="strip-track" tabIndex={0} aria-label="How PlateWise works, scrollable">
             {[
               ["1", "Snap", "Take a photo or pick one from your gallery. Or just type it: “2 aloo paratha with curd”.", "/02_photo_log.png", "Log a meal screen with Take photo and From gallery buttons"],
-              ["2", "Dishes", "PlateWise names each dish and guesses the portion in katoris, rotis, plates or pieces. Unsure items are highlighted.", "/02_photo_log.png", "Detected dishes: paneer butter masala, jeera rice and butter naan with portion buttons"],
+              ["2", "Dishes", "PlateWise names each dish and guesses the portion in bowls, rotis, plates or pieces. Unsure items are highlighted.", "/02_photo_log.png", "Detected dishes: paneer butter masala, jeera rice and butter naan with portion buttons"],
               ["3", "Calories", "Half portion or double? One tap. Calories and protein update and land in today’s log.", "/01_today.png", "Today screen with calorie progress bar and meals"],
             ].map(([n, t, d, img, alt]) => (
               <li key={n} className="step">

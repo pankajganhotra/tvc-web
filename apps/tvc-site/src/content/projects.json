@@ -289,5 +289,26 @@
     "tagline": "Drag through the day: the hour you pick is the headline.",
     "updatedAt": "2026-12-23",
     "url": "https://tvc-tpl-booking.vercel.app"
+  },
+  {
+    "slug": "crm-template",
+    "name": "CRM",
+    "tagline": "A sales pipeline that moves like water: big deals pull, stalled ones sink.",
+    "status": "production",
+    "group": "template",
+    "category": "Template",
+    "featured": false,
+    "cover": "/templates/crm-desktop.webp",
+    "screenshots": [],
+    "url": "https://tvc-tpl-crm.vercel.app",
+    "cta": "Open the live demo",
+    "description": [
+      "A liquid pipeline where every deal is a droplet sized by value and dimmed when it stalls, plus board and table views, contacts, companies, tasks, reports and CSV import and export.",
+      "Works end to end in the demo, ships with two brands, and rebrands from one config file."
+    ],
+    "note": "Template demo with sample data. Nothing you enter leaves your browser.",
+    "updatedAt": "2026-12-25",
+    "order": 6,
+    "icon": "/projects/icons/crm-template.svg"
   }
 ]

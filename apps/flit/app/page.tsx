@@ -9,7 +9,7 @@ const fmt = (n: number) => (n > 1e9 ? (n / 1e9).toFixed(2) + " GB" : n > 1e6 ? (
 export default function Page() {
   const [code, setCode] = useState(""), [qr, setQr] = useState(""), [typed, setTyped] = useState("");
   const [status, setStatus] = useState<{ text: string; tone: string } | null>(null), [route, setRoute] = useState(""), [linked, setLinked] = useState(false);
-  const [items, setItems] = useState<Item[]>([]), [over, setOver] = useState(false), [err, setErr] = useState("");
+  const [items, setItems] = useState<Item[]>([]), [over, setOver] = useState(false), [err, setErr] = useState(""), [shared, setShared] = useState(false);
   const peer = useRef<Peer | null>(null), file = useRef<HTMLInputElement>(null);
 
   const upd = (id: string, p: Partial<Item>) => setItems((a) => a.map((i) => (i.id === id ? { ...i, ...p } : i)));
@@ -33,6 +33,13 @@ export default function Page() {
     if (!r.ok) return setErr(j.error);
     begin(j.code, true);
   }
+  async function share() {
+    const url = `${location.origin}/?c=${code}`;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Flit", text: "Open this to get my file:", url });
+      else { await navigator.clipboard.writeText(url); setShared(true); setTimeout(() => setShared(false), 2500); }
+    } catch (e) { if ((e as Error).name !== "AbortError") setErr(`Copy this link: ${url}`); }
+  }
   function join(c: string) { setErr(""); if (!/^[A-Z2-9]{6}$/.test(c)) return setErr("Codes are 6 letters and numbers."); begin(c, false); }
   useEffect(() => { const c = new URLSearchParams(location.search).get("c")?.toUpperCase(); if (c) { history.replaceState(null, "", "/"); join(c); } return () => peer.current?.close(); }, []); // eslint-disable-line
 
@@ -45,12 +52,12 @@ export default function Page() {
   return (
     <main>
       <div className="brand"><span className="dot" aria-hidden />Flit</div>
-      <h1>Phone to laptop. No sign-up.</h1>
-      <p className="lede">Open Flit on both devices, join with a code, drop a file. It travels straight between them and never touches our server.</p>
+      <h1>Send files straight to anyone.</h1>
+      <p className="lede">Share a link and drop a file. It goes from your browser to theirs, across the room or across the world, and never touches our server. No sign-up.</p>
 
       {!code && (
         <div className="panel">
-          <div className="row"><button className="primary" onClick={create}>Start on this device</button><span className="mute">then scan the code with your other device</span></div>
+          <div className="row"><button className="primary" onClick={create}>Start sending</button><span className="mute">then share the link with anyone, or scan it with your own phone</span></div>
           <form className="row" style={{ marginTop: 24 }} onSubmit={(e) => { e.preventDefault(); join(typed.toUpperCase()); }}>
             <label htmlFor="c" className="mute">Have a code?</label>
             <input id="c" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={6} autoComplete="off" inputMode="text" placeholder="ABC234" />
@@ -63,10 +70,12 @@ export default function Page() {
       {code && (
         <div className="panel">
           {!linked && peer.current?.host && (<>
-            <div className="mute">Your code. Open Flit on the other device and type it, or scan:</div>
+            <div className="mute">Send this link to the other person. They can also type the code or scan it:</div>
             <div className="code" aria-label={`Code ${code.split("").join(" ")}`}>{code}</div>
+            <div className="row" style={{ marginBottom: 20 }}><button className="primary" onClick={share}>{shared ? "Link copied" : "Share link"}</button></div>
             {qr && <div className="qr"><img src={qr} alt={`QR code that opens Flit and joins ${code}`} /></div>}
-            <p className="mute">Expires in 10 minutes.</p>
+            {err && <p className="status bad" role="alert">{err}</p>}
+            <p className="mute">Keep this page open. The link works for 10 minutes.</p>
           </>)}
           {status && <p className={`status ${status.tone}`} role="status">{status.text}</p>}
           {route && linked && <span className="pill">{route}</span>}
@@ -75,7 +84,7 @@ export default function Page() {
               onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && file.current?.click()}
               onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
               onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}>
-              <div><strong>Drop a file here</strong><div className="mute">or tap to choose. Either device can send.</div></div>
+              <div><strong>Drop a file here</strong><div className="mute">or tap to choose. Either side can send.</div></div>
               <input ref={file} type="file" multiple hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
             </div>
           )}
@@ -93,7 +102,7 @@ export default function Page() {
               )}
             </div>
           ))}
-          <p className="mute" style={{ marginTop: 24 }}>Files go device to device over an encrypted WebRTC link. Our server only sees the 6-character code and connection details, and forgets them after 10 minutes.</p>
+          <p className="mute" style={{ marginTop: 24 }}>Files go browser to browser over an encrypted WebRTC link. Our server only sees the 6-character code and connection details, and forgets them after 10 minutes.</p>
         </div>
       )}
     </main>

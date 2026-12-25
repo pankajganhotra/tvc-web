@@ -6,7 +6,7 @@ const HINT = "Use the Google account on your Android phone. We email you the Pla
 const DONE = "You're on the list. Watch your inbox for the Google Play test invite.";
 
 const shots = [
-  { src: "/img/shot-1.webp", alt: "Start screen: the Kafila Run title, your best score and the three rules above a Start button" },
+  { src: "/img/shot-1.webp", alt: "Start screen: the Caravan Dash title, your best score and the three rules above a Start button" },
   { src: "/img/shot-2.webp", alt: "A run in progress: the march heads up the left lane past an officer and a barricade" },
   { src: "/img/shot-3.webp", alt: "Hopping a barricade while an officer waits further up the road" },
   { src: "/img/shot-4.webp", alt: "Game over screen: march stopped at 33 metres, with a Run again button" },
@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <header className="hero">
         <nav className="nav" aria-label="Main">
-          <a className="brand" href="/"><img src="/img/icon.png" alt="" width="36" height="36" />Kafila Run</a>
+          <a className="brand" href="/"><img src="/img/icon.png" alt="" width="36" height="36" />Caravan Dash</a>
           <div>
             <a href="#rules">Rules</a>
             <a href="#join">Join the test</a>
@@ -56,7 +56,7 @@ export default function Home() {
           <div>
             <h2 id="rules-h">Three rules of the road</h2>
             <ol className="steps">
-              <li><h3>Swipe to switch lanes</h3><p>Swipe, or tap the left or right side. The kafila follows your line.</p></li>
+              <li><h3>Swipe to switch lanes</h3><p>Swipe, or tap the left or right side. The caravan follows your line.</p></li>
               <li><h3>Swipe up to hop</h3><p>Barricades are low. Swipe up or tap the middle, sail over and land running.</p></li>
               <li><h3>Officers can&apos;t be hopped</h3><p>Too tall to jump. Change lanes in time, or the march stops.</p></li>
             </ol>
@@ -88,7 +88,7 @@ export default function Home() {
 
         <section className="join" id="join" aria-labelledby="join-h">
           <h2 id="join-h">Get the Play test invite</h2>
-          <p>Kafila Run is in closed testing on Google Play. Leave your email and play it on your phone before launch.</p>
+          <p>Caravan Dash is in closed testing on Google Play. Leave your email and play it on your phone before launch.</p>
           <Signup source="join" button="Join the test" done={DONE} hint={HINT} btnClass="btn go" />
         </section>
       </main>

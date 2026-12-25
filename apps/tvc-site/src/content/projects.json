@@ -47,8 +47,8 @@
   },
   {
     "slug": "lifafa-invites",
-    "name": "Lifafa Invites",
-    "tagline": "Wedding invite, RSVP and shagun in one WhatsApp link.",
+    "name": "Blessbox",
+    "tagline": "Wedding invite, RSVP and gifts in one WhatsApp link.",
     "status": "open",
     "group": "product",
     "category": "Web app",
@@ -56,9 +56,9 @@
     "cover": "/projects/lifafa-invites.webp",
     "screenshots": [],
     "url": "https://lifafa.thevibecoder.co.in",
-    "cta": "Open Lifafa Invites",
+    "cta": "Open Blessbox",
     "description": [
-      "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send shagun by UPI straight to you."
+      "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send gifts by UPI straight to you."
     ],
     "updatedAt": "2026-12-17",
     "order": 2,

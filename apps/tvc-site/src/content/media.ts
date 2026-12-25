@@ -9,7 +9,7 @@ export const appMedia: Record<string, Media> = {
     kind: "video",
     src: "/studio/kr-reel.mp4",
     poster: "/studio/kr-reel.jpg",
-    alt: "Kafila Run gameplay: the march swipes between lanes and hops a barricade",
+    alt: "Caravan Dash gameplay: the march swipes between lanes and hops a barricade",
   },
   brickblocker: { kind: "image", src: "/studio/bb-play.jpg", alt: "Brick Blocker gameplay: glossy bricks, the ball and the paddle" },
 };
@@ -17,9 +17,9 @@ export const appMedia: Record<string, Media> = {
 /** Gameplay screens per app. */
 export const appScreens: Record<string, Screen[]> = {
   "kafila-run": [
-    { src: "/studio/kr-hop.jpg", alt: "Kafila Run: the leader hops a striped barricade while the march follows", caption: "Hopping a barricade" },
-    { src: "/studio/kr-barricades.jpg", alt: "Kafila Run: the march walks up a three-lane street towards barricades", caption: "Three lanes" },
-    { src: "/studio/kr-officer.jpg", alt: "Kafila Run: an officer with a shield blocks the march's lane", caption: "An officer ahead" },
+    { src: "/studio/kr-hop.jpg", alt: "Caravan Dash: the leader hops a striped barricade while the march follows", caption: "Hopping a barricade" },
+    { src: "/studio/kr-barricades.jpg", alt: "Caravan Dash: the march walks up a three-lane street towards barricades", caption: "Three lanes" },
+    { src: "/studio/kr-officer.jpg", alt: "Caravan Dash: an officer with a shield blocks the march's lane", caption: "An officer ahead" },
   ],
   platewise: [
     { src: "/studio/pw-today.jpg", alt: "PlateWise Today screen: calories remaining in a ring, protein, carbs and fat bars, and the day's meals", caption: "Today at a glance" },

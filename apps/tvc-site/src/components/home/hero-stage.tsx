@@ -18,9 +18,9 @@ const OBJECTS = [
     src: "/hero/lifafa.webp",
     w: 760,
     h: 646,
-    alt: "A Lifafa wedding invite for Aisha and Kabir, with shagun going straight to the couple",
-    name: "Lifafa",
-    line: "Wedding invites that take shagun over UPI.",
+    alt: "A Blessbox wedding invite for Aisha and Kabir, with gifts going straight to the couple",
+    name: "Blessbox",
+    line: "Wedding invites that take gifts over UPI.",
     href: "https://lifafa.thevibecoder.co.in",
   },
   {

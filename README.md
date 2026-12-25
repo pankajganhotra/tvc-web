@@ -29,6 +29,7 @@ pnpm --filter "...[origin/main]" build   # only what you changed
   runs at `app.<app>.thevibecoder.co.in` and deploys from the app's own repo.
 - `tvc-site` reads the app registry from [tvc-core](https://github.com/pankajganhotra/tvc-core): run it with `REGISTRY_DIR=<tvc-core checkout>`.
 - Add a site: create `apps/<name>` with a unique `name` and its `vercelProject` in `package.json`,
-  copy a `vercel.json` (git deploys off, CI deploys), then create a Vercel project with root `apps/<name>` on this repo.
+  copy a `vercel.json` (git deploys off, CI deploys), then create a Vercel project with root `apps/<name>`.
+  Do not connect it to this repo in Vercel before the folder is on `main`: every push would fail to build. CI deploys it without that.
 - One lockfile, at the root. Never add a `package-lock.json` inside an app.
 - Pull requests run CI on the affected apps only and never deploy.

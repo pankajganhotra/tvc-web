@@ -4,7 +4,7 @@ import { OurWorkStrip } from "@/components/our-work-strip";
 import { HeroStage } from "@/components/home/hero-stage";
 import { Reveal } from "@/components/home/reveal";
 import { SectionHead, SiteHeader, button, frame } from "@/components/site-chrome";
-import { engagements, processStages, serviceFields, work } from "@/content/studio";
+import { packages, processStages, serviceFields, work } from "@/content/studio";
 import { getShared } from "@/lib/registry";
 
 const BRIGHTWATER = [
@@ -19,7 +19,6 @@ const BRIGHTWATER = [
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
-  const price = (starts: string) => starts.replace(/^from \$/, "from ").replace(/k\b/, ",000").replace("4.5,000", "4,500");
 
   return (
     <div className="live min-h-full">
@@ -139,17 +138,16 @@ export default function Home() {
 
         {/* Pricing */}
         <section id="pricing" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
-          <SectionHead n="06" label="Pricing" title="Ways to work" lede="Fixed scope or monthly. Pick one and tell us about your project." />
+          <SectionHead n="06" label="Pricing" title="Ways to work" lede="Fixed price, fixed timeline. Prices in Indian rupees." />
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
-            {engagements.map((e) => (
-              <li key={e.id} className="glass flex flex-col rounded-[var(--radius-card)] p-6 md:p-8">
-                <p className="text-small text-muted">{e.id === "sprint" ? "One-off, in US dollars" : "Monthly, in US dollars"}</p>
-                <p className="mt-3 text-title leading-[1.05] font-semibold tracking-[-0.03em] tabular-nums">{price(e.starts)}</p>
-                <h3 className="mt-6 text-lead font-semibold">{e.name}</h3>
-                <p className="mt-2 text-muted">
-                  {e.cadence}. {e.bestFor} {e.includes.join(", ")}.
-                </p>
-                <EngagementButton name={e.name} className={`${button} mt-6 rounded-full glass font-medium hover:bg-surface`} />
+            {packages.map((p) => (
+              <li key={p.id} className="glass flex flex-col rounded-[var(--radius-card)] p-6 md:p-8">
+                <h3 className="text-lead font-semibold">{p.name}</h3>
+                <p className="mt-3 text-title leading-[1.05] font-semibold tracking-[-0.03em] tabular-nums">{p.price}</p>
+                <p className="mt-2 text-small text-accent-text">{p.timeline}</p>
+                <p className="mt-6 text-muted">{p.for}.</p>
+                <ul className="mt-4 flex-1 space-y-2 text-small text-muted">{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+                <EngagementButton name={`${p.name} package (${p.price})`} className={`${button} mt-6 rounded-full glass font-medium hover:bg-surface`} />
               </li>
             ))}
           </ul>

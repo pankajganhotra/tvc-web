@@ -2,43 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { button } from "@/components/site-chrome";
 import { WorkGrid } from "@/components/work-grid";
+import { aiChat, packages } from "@/content/studio";
 import { GROUPS, getProjects, type Group } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Our work",
   description: "Products, apps and templates we build and run, and sites we make for clients.",
 };
-
-const PACKAGES = [
-  {
-    id: "launch",
-    name: "Launch",
-    for: "A credible site for a founder or local business",
-    price: "$900",
-    timeline: "5 working days",
-    bullets: ["Up to 5 pages, responsive, contact form", "Basic SEO and analytics", "Deployed on your domain", "2 rounds of revisions, 14 days of free fixes"],
-    pay: "50% upfront, 50% on delivery",
-  },
-  {
-    id: "build",
-    name: "Build",
-    for: "A small product that needs a web app or MVP",
-    price: "$3,200",
-    timeline: "3 to 4 weeks",
-    bullets: ["Marketing site, login, 1 core feature, admin view", "Supabase or Firebase backend, deployed", "3 rounds of revisions per milestone", "30 days of free fixes"],
-    pay: "40% / 30% / 30% by milestone",
-  },
-  {
-    id: "ship",
-    name: "Ship",
-    for: "A founder who needs an Android app in Google Play",
-    price: "$4,800",
-    timeline: "4 to 6 weeks",
-    bullets: ["Flutter Android app, up to 5 screens, auth, 1 backend integration", "Play listing assets, internal and closed test release", "3 rounds of revisions", "30 days of free fixes"],
-    pay: "40% / 30% / 30% by milestone",
-  },
-];
-
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
@@ -55,7 +25,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         <h2 className="text-title font-semibold tracking-[-0.03em]">Want something like this built?</h2>
         <p className="mt-3 max-w-[48ch] text-lead leading-[1.45] text-muted">Fixed price. Fixed timeline. You see working software every week.</p>
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
-          {PACKAGES.map((p) => (
+          {packages.map((p) => (
             <li key={p.id} className="glass flex min-w-0 flex-col rounded-[var(--radius-card)] p-8">
               <h3 className="text-lead font-semibold">{p.name}</h3>
               <p className="mt-1 text-small text-muted md:min-h-[2lh]">{p.for}</p>
@@ -80,18 +50,18 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             <p className="mt-3 text-small text-muted">
               A chat bubble on every page answers your common questions (prices, timings, location, booking) at any hour. When it can&apos;t answer, it takes the
               visitor&apos;s name and phone or email and sends the lead to you. Fixed answers we write with you: no monthly fee, no AI bill. Want it to answer from
-              your whole site using AI? We quote that per project, from $350.
+              your whole site using AI? We quote that per project, from {aiChat.quotedFrom}.
             </p>
           </div>
           <div className="shrink-0 md:text-right">
-            <p className="text-[clamp(2rem,2rem+1vw,2.5rem)] leading-none font-semibold tracking-[-0.04em]">+$200</p>
+            <p className="text-[clamp(2rem,2rem+1vw,2.5rem)] leading-none font-semibold tracking-[-0.04em]">+{aiChat.price}</p>
             <p className="mt-2 text-small text-faint">one-time, 2 working days</p>
             <Link href="/?package=ai-chat#contact" className={`${button} mt-4 rounded-full border border-[var(--glass-line)] font-medium`}>
               Ask about the chat
             </Link>
           </div>
         </div>
-        <p className="mt-6 text-small text-faint">Prices in USD. Final quote after a 20-minute call. 50% to start.</p>
+        <p className="mt-6 text-small text-faint">Prices in Indian rupees. Final quote after a 20-minute call.</p>
       </section>
     </>
   );

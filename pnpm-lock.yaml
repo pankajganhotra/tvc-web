@@ -10,6 +10,9 @@ importers:
 
   apps/brick-blocker:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^1.5.0
         version: 1.6.1(next@16.5.1(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -300,6 +303,9 @@ importers:
 
   apps/lifafa:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.1(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -429,6 +435,9 @@ importers:
 
   apps/pill:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -567,6 +576,9 @@ importers:
 
   apps/settle-up:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.1(@playwright/test@1.66.1)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -598,6 +610,9 @@ importers:
 
   apps/setup-lab:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.1(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -626,6 +641,9 @@ importers:
 
   apps/share-tools:
     dependencies:
+      '@tvc/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5

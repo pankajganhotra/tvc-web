@@ -78,7 +78,11 @@ export function SiteFooter() {
         <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-4 md:col-start-9 md:flex-col">
           <li><Link href="/#case-studies" className={textLink}>Case studies</Link></li>
           <li><Link href="/work" className={textLink}>Our work</Link></li>
+          <li><Link href="/about" className={textLink}>About</Link></li>
+          <li><Link href="/contact" className={textLink}>Contact</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
+          <li><Link href="/terms" className={textLink}>Terms</Link></li>
+          <li><Link href="/refunds" className={textLink}>Refunds</Link></li>
           <li><a href={`mailto:${developer.supportEmail}`} className={`${textLink} break-all`}>{developer.supportEmail}</a></li>
         </ul>
         <p className="text-small text-muted md:col-span-12">© {new Date().getFullYear()} {developer.displayName}</p>

@@ -12,8 +12,8 @@ describe("isValidVpa", () => {
 
 describe("upiLink", () => {
   it("builds the exact upi:// payload", () => {
-    expect(upiLink({ vpa: "kabir@okaxis", payeeName: "Kabir Mehta", amountPaise: 110000, note: "Shagun for Aisha & Kabir" }))
-      .toBe("upi://pay?pa=kabir%40okaxis&pn=Kabir%20Mehta&am=1100.00&tn=Shagun%20for%20Aisha%20%26%20Kabir&cu=INR");
+    expect(upiLink({ vpa: "kabir@okaxis", payeeName: "Kabir Mehta", amountPaise: 110000, note: "Gift for Aisha & Kabir" }))
+      .toBe("upi://pay?pa=kabir%40okaxis&pn=Kabir%20Mehta&am=1100.00&tn=Gift%20for%20Aisha%20%26%20Kabir&cu=INR");
   });
   it("trims the note to 50 characters", () => {
     const link = upiLink({ vpa: "ab@okaxis", payeeName: "A", amountPaise: 100, note: "x".repeat(80) });
@@ -25,23 +25,23 @@ describe("upiLink", () => {
 });
 
 describe("chips", () => {
-  it("are the shagun amounts ending in one", () => {
+  it("are the gift amounts ending in one", () => {
     expect(chipAmounts.map(rupeesLabel)).toEqual(["₹501", "₹1,100", "₹2,100", "₹5,100"]);
   });
 });
 
 describe("noteFor", () => {
   it("keeps today's text without a goal", () => {
-    expect(noteFor("", "Aisha & Kabir")).toBe("Shagun for Aisha & Kabir");
-    expect(noteFor("Rohit", "A & K", null)).toBe("Shagun from Rohit");
+    expect(noteFor("", "Aisha & Kabir")).toBe("Gift for Aisha & Kabir");
+    expect(noteFor("Rohit", "A & K", null)).toBe("Gift from Rohit");
   });
   it("adds the goal title", () => {
-    expect(noteFor("Rohit", "A & K", "Honeymoon")).toBe("Shagun from Rohit · Honeymoon");
+    expect(noteFor("Rohit", "A & K", "Honeymoon")).toBe("Gift from Rohit · Honeymoon");
   });
   it("never exceeds 50 chars and shortens the goal first", () => {
     const n = noteFor("Sunita Aunty", "A & K", "Honeymoon in Europe with a very long title");
     expect(n.length).toBeLessThanOrEqual(50);
-    expect(n.startsWith("Shagun from Sunita Aunty · Honeymoon")).toBe(true);
+    expect(n.startsWith("Gift from Sunita Aunty · Honeymoon")).toBe(true);
     expect(n.endsWith("…")).toBe(true);
     expect(noteFor("x".repeat(60), "c", "Goal").length).toBeLessThanOrEqual(50);
   });

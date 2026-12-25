@@ -6,7 +6,7 @@ export interface PublicGoal { id: string; title: string; icon: string; pctFunded
 export interface Snapshot {
   eventId?: string; shareCode: string; title: string; coupleNames: string; type: string; date: string;
   vpa: string; payeeName: string; status: string; thankYou: string; goals: PublicGoal[];
-  // Invite fields (TVC-132). Snapshots published before the merge lack all of them: absent = today's shagun-only page.
+  // Invite fields (TVC-132). Snapshots published before the merge lack all of them: absent = today's gift-only page.
   design?: string; inviteMessage?: string; families?: string; functions?: EventFunction[];
   rsvpOpen?: boolean; rsvpBy?: string; shagunOn?: boolean;
 }
@@ -31,7 +31,7 @@ const demo: Snapshot = {
   rsvpOpen: true, rsvpBy: "2027-01-31", shagunOn: true,
 };
 
-// Pre-merge fixture (no invite fields): proves the legacy shagun-only page. Demo mode only, like DEM0WED01.
+// Pre-merge fixture (no invite fields): proves the legacy gift-only page. Demo mode only, like DEM0WED01.
 export const LEGACY_DEMO_CODE = "DEM0RET01";
 const legacyDemo: Snapshot = {
   shareCode: LEGACY_DEMO_CODE, title: "Aisha & Kabir", coupleNames: "Aisha & Kabir", type: "wedding", date: "2027-02-14",
@@ -41,13 +41,13 @@ const legacyDemo: Snapshot = {
 // One demo per TVC-194 occasion design, filled with the hard cases: long names, Hindi lines, long messages.
 // Demo mode only (no Firestore, or LIFAFA_DEMO=1), like DEM0WED01. Codes DEM0ART01..DEM0ART08.
 const ART: [string, string, string, string?, string?][] = [
-  ["vivah", "wedding", "Aishwarya Lakshmi Venkataraman & Siddharth Raghunathan", "श्रीमती सुशीला एवं श्री रमेश वेंकटरमन के आशीर्वाद से"],
+  ["vivah", "wedding", "Aishwarya Lakshmi Venkataraman & Siddharth Raghunathan", "With the blessings of Mrs Susheela and Mr Ramesh Venkataraman"],
   ["haldi", "wedding", "Gurpreet & Harleen", "With love from the Sandhu and Grewal families", "Come in old clothes. You will be yellow by noon."],
-  ["mehndi", "wedding", "निधि और आर्यन", "शर्मा एवं अग्रवाल परिवार की ओर से", "हाथों में मेहंदी, दिल में खुशी। आप ज़रूर आइए।"],
+  ["mehndi", "wedding", "Nidhi & Aryan", "With love from the Sharma and Agarwal families", "Henna on our hands, joy in our hearts. Please come."],
   ["sangeet", "wedding", "Ananya Chattopadhyay & Rohan Deshpande", undefined, "One night of dholak, filmi songs and the aunties' dance-off. Bring your best steps."],
   ["chandni", "reception", "Fatima & Imran", "Mr and Mrs Qureshi request the pleasure of your company"],
   ["janamdin", "birthday", "Kabir turns 1", undefined, "Cake, balloons and a very sleepy guest of honour."],
-  ["griha", "housewarming", "The Raghavan family", "हमारे नए घर में आपका स्वागत है", "Join us for the puja, then lunch on the terrace."],
+  ["griha", "housewarming", "The Raghavan family", "Welcome to our new home", "Join us for the puja, then lunch on the terrace."],
   ["godh", "baby_shower", "Priya Venkatasubramanian", "With love from both families", "A morning of bangles, songs and blessings for the mother-to-be."],
 ];
 const art = Object.fromEntries(ART.map(([design, type, names, families, msg], i) => {

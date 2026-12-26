@@ -29,11 +29,18 @@ export function Collage() {
   // Sample prints so the page opens on a real collage, not an empty box.
   useEffect(() => {
     let live = true;
-    Promise.all(SAMPLES.map(async (u) => createImageBitmap(await (await fetch(u)).blob())))
-      .then((b) => { if (live) setPhotos((old) => (old.length ? (b.forEach((x) => x.close()), old) : b)); })
-      .catch(() => {});
-    document.fonts.load(`92px ${font}`).catch(() => {}).then(() => live && setFontReady(true));
-    return () => { live = false; };
+    const run = () => {
+      Promise.all(SAMPLES.map(async (u) => createImageBitmap(await (await fetch(u)).blob())))
+        .then((b) => { if (live) setPhotos((old) => (old.length ? (b.forEach((x) => x.close()), old) : b)); })
+        .catch(() => {});
+      document.fonts.load(`92px ${font}`).catch(() => {}).then(() => live && setFontReady(true));
+    };
+    // Start the sample after the page has loaded and gone idle, so it never competes with first paint.
+    const go = () => { t = window.setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 1500 }) : run()), 1200); };
+    let t = 0;
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => { live = false; clearTimeout(t); window.removeEventListener("load", go); };
   }, [font]);
 
   useEffect(() => {

@@ -86,7 +86,7 @@ test("an evening: tambola then draw and guess with one score", async ({ browser 
   await expect(host.locator(".pt-feed")).toContainText("definitely wrong");
   await guesser.getByTestId("guess").fill(word);
   await guesser.getByTestId("send-guess").click();
-  await expect(guesser.getByTestId("got-it")).toBeVisible();
+  await expect(guesser.getByTestId("draw-reveal")).toContainText("You got +"); // two players: the turn ends when the one guesser has it
   // everyone has it: reveal, then the next drawing begins after the pause; skip the rest from the host
   await expect(host.getByTestId("reveal")).toContainText("+");
   expect(errors).toEqual([]);

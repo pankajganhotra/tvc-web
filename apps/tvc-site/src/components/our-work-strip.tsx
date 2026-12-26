@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionHead } from "@/components/site-chrome";
-import { Stage } from "@/components/project-card";
+import { SiteLink, Stage } from "@/components/project-card";
 import { STATUS_UI } from "@/lib/project-status";
 import { getProjects } from "@/lib/projects";
 
@@ -23,6 +23,7 @@ export function OurWorkStrip() {
               <p className="mt-1 text-muted">{p.tagline}</p>
               <p className="mt-1 text-small text-faint">{STATUS_UI[p.status].label}</p>
             </Link>
+            <SiteLink project={p} />
           </li>
         ))}
       </ul>

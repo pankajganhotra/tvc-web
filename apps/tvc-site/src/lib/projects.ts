@@ -63,6 +63,8 @@ export type Project = {
   updatedAt?: string;
   order: number;
   detailHref: string;
+  /** The project's own website. */
+  site?: string;
 };
 
 /** Commit date of a file when the registry is a git checkout (local runs); undefined in the Vercel build, which strips .git. */
@@ -99,11 +101,11 @@ export function getFileProject(slug: string): FileProject | undefined {
 }
 
 export function getProjects(): Project[] {
-  const files = getFileProjects().map(({ slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order }): Project => ({
-    slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order, detailHref: `/work/${slug}`,
+  const files = getFileProjects().map(({ slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order, url }): Project => ({
+    slug, name, tagline, status, group, category, featured, cover, screenshots, icon, updatedAt, order, detailHref: `/work/${slug}`, site: url,
   }));
-  // An app that is also in projects.json (Reelfarm) shows once, as that product.
-  const apps = getPublicApps().filter((app) => !files.some((p) => p.slug === app.slug)).map((app): Project => {
+  // An app that is also in projects.json, by name (Reelfarm) or by website (Shagun Lifafa), shows once, as that product.
+  const apps = getPublicApps().filter((app) => !files.some((p) => p.slug === app.slug || (p.site && p.site === showcase[app.slug]?.site))).map((app): Project => {
     const show = showcase[app.slug] ?? {};
     return {
       slug: app.slug,
@@ -119,6 +121,7 @@ export function getProjects(): Project[] {
       updatedAt: gitDate(path.join(path.dirname(iconPath(app.slug)), "app.json")),
       order: 50,
       detailHref: `/apps/${app.slug}`,
+      site: app.homepageUrl ?? show.site,
     };
   });
   return sortProjects([...apps, ...files]);

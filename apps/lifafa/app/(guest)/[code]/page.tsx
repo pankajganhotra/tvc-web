@@ -6,7 +6,7 @@ import { GoalIcon } from "../goal-icon";
 import { isInvite } from "@/lib/invite";
 import { GiveForm } from "./give-form";
 import { FunctionsList, InviteCard } from "./invite";
-import { Blessing, Mandap, PaintedFunctions, PaintedHero } from "./painted";
+import { Blessing, Closing, Mandap, PaintedFunctions, PaintedHero } from "./painted";
 import { RsvpForm } from "./rsvp-form";
 import { Scene } from "./scene";
 import { themeOf, themeVars } from "@/lib/themes";
@@ -77,9 +77,14 @@ function InvitePage({ snap }: { snap: Snapshot }) {
   const theme = themeOf(snap.design), occasion = OCCASION[snap.type] ?? "celebration";
   const first = functions.filter((f) => f.date).sort((a, b) => `${a.date} ${a.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`))[0];
   const start = first ? `${first.date}T${/^\d{2}:\d{2}$/.test(first.time ?? "") ? first.time : "00:00"}:00+05:30` : snap.date ? `${snap.date}T00:00:00+05:30` : undefined;
+  const made = (
+    <footer className={`text-center text-base text-ink-soft ${theme ? "relative z-10 pb-24 pt-6" : "mt-16"}`}>
+      <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">Made with {BRAND}</a>
+    </footer>
+  );
   const body = (
     <main className={theme ? "" : "mx-auto max-w-2xl px-5 pt-10 pb-20 sm:pt-16"}>
-      {theme ? <><PaintedHero t={theme} names={snap.coupleNames} occasion={occasion} dateLabel={longDate(main)} /><Blessing t={theme} families={snap.families} message={snap.inviteMessage} start={start} /><PaintedFunctions functions={functions} names={snap.coupleNames} /><Mandap t={theme} /></>
+      {theme ? <><PaintedHero t={theme} names={snap.coupleNames} occasion={occasion} dateLabel={longDate(main)} /><Blessing t={theme} families={snap.families} message={snap.inviteMessage} /><PaintedFunctions functions={functions} names={snap.coupleNames} /><Mandap t={theme} /></>
         : <InviteCard design={snap.design ?? ""} coupleNames={snap.coupleNames} families={snap.families} inviteMessage={snap.inviteMessage}
         occasion={occasion} dateLabel={longDate(main)} />}
       <div className={theme ? "relative z-10 mx-auto max-w-2xl px-5 pb-28" : ""}>
@@ -98,10 +103,10 @@ function InvitePage({ snap }: { snap: Snapshot }) {
             goals={snap.goals.filter((g) => g.pctFunded < 100).map(({ id, title }) => ({ id, title }))} />
         </>
       ))}
-      <footer className="mt-16 text-center text-base text-ink-soft">
-        <a href="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">Made with {BRAND}</a>
-      </footer>
+      {!theme && made}
       </div>
+      {theme && <Closing t={theme} names={snap.coupleNames} start={start} />}
+      {theme && made}
     </main>
   );
   return theme ? <div className="iv-page" style={themeVars(theme)}><Scene names={snap.coupleNames} hi={theme.hi} cover={`/art/${theme.id}/cover.webp`} dateLabel={longDate(main)} fx={theme.fx} music={theme.music}>{body}</Scene></div> : body;

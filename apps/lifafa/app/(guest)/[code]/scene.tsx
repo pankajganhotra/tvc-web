@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Fx } from "@/lib/themes";
+import { initials, type Fx } from "@/lib/themes";
 
 /** The lifafa the guest opens. The tap starts the flowers and the music; nothing plays before it. */
 export function Scene({ names, hi, cover, dateLabel, fx, music, children }: { names: string; hi: string; cover: string; dateLabel: string; fx: Fx; music: string; children: React.ReactNode }) {
@@ -40,9 +40,9 @@ export function Scene({ names, hi, cover, dateLabel, fx, music, children }: { na
             <p className="lf-names">{names}</p>
             {dateLabel && <p className="font-semibold">{dateLabel}</p>}
             <button type="button" autoFocus onClick={open} disabled={state === "opening"} className="lf-seal" aria-label={`Open the invitation from ${names}`}>
-              <span>Open</span>
+              <span>{initials(names)}</span>
             </button>
-            <p>Tap the seal. Music will play.</p>
+            <p>Tap the seal to open, with music.</p>
           </div>
         </div>
       )}
@@ -84,12 +84,12 @@ function Falling({ fx }: { fx: Fx }) {
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-      const fade = petals ? 1 : Math.max(0, 1 - scrollY / (H * 0.7)); // sparks and stars belong to the painting
+      const fade = Math.max(0, 1 - Math.max(0, scrollY - (petals ? H * 0.5 : 0)) / (H * 0.7)); // all of it belongs to the painting, never over the words and forms
       for (const p of ps) {
         p.t += dt; p.life -= dt * (fx === "sparks" && p.vy > 0 ? 2.4 : 1);
         if (petals) {
           p.x += (p.vx + Math.sin(p.t * 1.6) * 24) * dt; p.y += p.vy * dt; p.r += p.w * dt;
-          x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(p.s, p.s * (0.55 + 0.45 * Math.abs(Math.cos(p.t * 1.7))));
+          x.globalAlpha = fade; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(p.s, p.s * (0.55 + 0.45 * Math.abs(Math.cos(p.t * 1.7))));
           if (fx === "genda" && p.k < 5 && blooms.complete && blooms.naturalWidth) x.drawImage(blooms, p.k * 96, 0, 96, 96, -17, -17, 34, 34);
           else {
             x.fillStyle = fx === "genda" ? ["#F59A0C", "#FFB627", "#E8740C"][p.k % 3] : ["#B3122F", "#D43A55", "#EE8FA0", "#8C0F26"][p.k % 4];

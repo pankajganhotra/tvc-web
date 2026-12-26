@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { calendarHref, DESIGNS } from "../lib/invite";
-import { functionArt, THEMES, themeDemoCode, themeOf, type ThemeId } from "../lib/themes";
+import { functionArt, initials, pairOf, THEMES, themeDemoCode, themeOf, type ThemeId } from "../lib/themes";
 
 const lum = (h: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -13,12 +13,18 @@ describe("painted themes", () => {
   it.each(Object.entries(THEMES))("%s is readable and has its files", (id, t) => {
     for (const on of [t.bg, t.card]) for (const fg of [t.ink, t.accent]) expect(ratio(fg, on), `${fg} on ${on}`).toBeGreaterThanOrEqual(4.5);
     for (const f of ["cover", "hero", "wide", "mandap"]) expect(existsSync(`public/art/${id}/${f}.webp`), f).toBe(true);
-    for (const f of [`couple-${t.couple}`, `floral-${t.floral}`]) expect(existsSync(`public/art/kit/${f}.webp`), f).toBe(true);
+    for (const f of [`couple-${t.couple}`, `floral-${t.floral}`, "door-left", "door-right", "door-frame", "lamp", "elephant", "peacock"]) expect(existsSync(`public/art/kit/${f}.webp`), f).toBe(true);
     expect(existsSync(`public/music/${t.music}.m4a`)).toBe(true);
     expect(id in DESIGNS).toBe(false);
     expect(themeDemoCode(id as ThemeId)).toMatch(/^[0-9A-HJKMNP-TV-Z]{9}$/);
   });
   it("ignores unknown and inherited names", () => { expect(themeOf("nope")).toBeNull(); expect(themeOf("constructor")).toBeNull(); });
+});
+
+describe("names", () => {
+  it.each([["Akash & Diya", ["Akash", "Diya"], "A&D"], ["Ravi and Anand Kumar", ["Ravi", "Anand Kumar"], "R&A"], ["Kabir turns 1", null, "K"], ["The Raghavan family", null, "R"], ["A & B & C", null, "A"]])("%s", (n, pair, seal) => {
+    expect(pairOf(n)).toEqual(pair); expect(initials(n)).toBe(seal);
+  });
 });
 
 describe("functionArt", () => {

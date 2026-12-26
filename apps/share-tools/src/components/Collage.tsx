@@ -3,7 +3,6 @@
 import { track } from "@vercel/analytics";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LAYOUTS, drawCollage, loadPhoto, type Layout } from "@/lib/collage";
-import { MotionConfig, motion } from "motion/react";
 import { Download, ImagePlus, Share2 } from "lucide-react";
 import { YEARS } from "@/lib/filters";
 import { serif } from "@/app/fonts";
@@ -95,7 +94,6 @@ export function Collage() {
   const n = photos.length;
 
   return (
-    <MotionConfig reducedMotion="user">
       <section className="lab" aria-label="Throwback collage maker">
         <div className="order">
           <div className="step">
@@ -116,7 +114,7 @@ export function Collage() {
             <ToggleGroup type="single" value={String(year)} onValueChange={(v) => v && setYear(Number(v))} aria-labelledby="yr" className="years">
               {YEARS.map((y) => (
                 <ToggleGroupItem key={y} value={String(y)} className="year" aria-label={String(y)}>
-                  {year === y && <motion.span layoutId="yearbg" className="bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                  {year === y && <span className="bg" />}
                   <span>{y}</span>
                 </ToggleGroupItem>
               ))}
@@ -138,18 +136,17 @@ export function Collage() {
             <Button size="lg" className="btn primary" onClick={() => inputRef.current?.click()}><ImagePlus aria-hidden="true" />Use my photos</Button>
           ) : (
             <div className="acts">
-              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" className="btn primary" onClick={onDownload}><Download aria-hidden="true" />{saved ? "Saved" : "Download PNG"}</Button></motion.div>
-              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" variant="outline" className="btn" onClick={share}><Share2 aria-hidden="true" />Share</Button></motion.div>
+              <div><Button size="lg" className="btn primary" onClick={onDownload}><Download aria-hidden="true" />{saved ? "Saved" : "Download PNG"}</Button></div>
+              <div><Button size="lg" variant="outline" className="btn" onClick={share}><Share2 aria-hidden="true" />Share</Button></div>
             </div>
           )}
         </div>
         <figure className={`print ${layout}`}>
-          <motion.div className="sheet" key={`${layout}-${year}`} initial={{ opacity: 0.55, filter: "saturate(0.2) brightness(1.15)" }} animate={{ opacity: 1, filter: "saturate(1) brightness(1)" }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="sheet" key={`${layout}-${year}`}>
             <canvas ref={canvasRef} width={1080} height={1080} aria-label={`Collage preview, ${year} look, ${LAYOUT_NAME[layout]}`} />
-          </motion.div>
+          </div>
           <figcaption>{sample ? "Sample photos from Unsplash. Add yours to make your own." : `Your ${year} print, ${LAYOUTS[layout].w} × ${LAYOUTS[layout].h} px.`}</figcaption>
         </figure>
       </section>
-    </MotionConfig>
   );
 }

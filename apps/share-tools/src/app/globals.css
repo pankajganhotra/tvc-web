@@ -67,6 +67,8 @@ h1 em{font-style:normal;color:var(--flash)}
 .print{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .sheet{background:var(--paper);padding:16px 16px 56px;box-shadow:0 2px 0 var(--shade-soft),0 30px 50px -24px var(--shade);transform:rotate(-1.5deg);width:min(100%,640px)}
 .print.story .sheet{width:min(100%,400px)}
+@keyframes develop{from{opacity:.55;filter:saturate(.2) brightness(1.15)}}
+.sheet{animation:develop .6s cubic-bezier(.22,1,.36,1)}
 .sheet canvas{display:block;width:100%;height:auto;background:var(--lab-deep)}
 .print figcaption{font-size:.9375rem;color:var(--soft);text-align:center;max-width:46ch}
 
@@ -86,7 +88,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .sheet{padding:10px 10px 36px}
   .order{padding:22px 18px;margin-right:6px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.sheet{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.sheet{transform:none;animation:none}}
 
 /* greeting maker */
 .tool{display:grid;gap:20px;max-width:640px}

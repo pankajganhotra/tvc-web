@@ -34,7 +34,7 @@ export function ProjectIcon({ project, size = 40 }: { project: Pick<Project, "na
 
 /**
  * The preview every card and detail page opens with: one 16:10 frame, whatever the project.
- * Web work shows its desktop screenshot; phone apps rise out of the frame; apps without screens show their icon.
+ * Anything with a website shows its landing page; other phone apps rise out of the frame; apps without screens show their icon.
  */
 export function Stage({ project, eager = false }: { project: Pick<Project, "name" | "icon" | "cover" | "screenshots">; eager?: boolean }) {
   const frame = "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-[var(--glass-line)] bg-surface-2";
@@ -82,6 +82,17 @@ export function Stage({ project, eager = false }: { project: Pick<Project, "name
   );
 }
 
+/** Straight to the project's own website, named by its address. */
+export function SiteLink({ project, className = "" }: { project: Pick<Project, "name" | "site">; className?: string }) {
+  if (!project.site) return null;
+  return (
+    <a href={project.site} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.name} website`} className={`inline-flex min-h-11 max-w-full items-center gap-1.5 text-accent-text underline-offset-[6px] hover:underline ${className}`}>
+      <span className="truncate">{new URL(project.site).host.replace(/^www\./, "")}</span>
+      <svg aria-hidden viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="M5 11 11 5M6 5h5v5" /></svg>
+    </a>
+  );
+}
+
 /** One structure for every project: preview, then icon, name and status, then one line on what it is. */
 export function ProjectCard({ project, eager = false }: { project: Project; eager?: boolean }) {
   const external = project.detailHref.startsWith("http");
@@ -101,9 +112,10 @@ export function ProjectCard({ project, eager = false }: { project: Project; eage
     </>
   );
   const cls = "group block rounded-[var(--radius-card)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text";
-  return external ? (
-    <a href={project.detailHref} className={cls}>{body}</a>
-  ) : (
-    <Link href={project.detailHref} className={cls}>{body}</Link>
+  return (
+    <>
+      {external ? <a href={project.detailHref} className={cls}>{body}</a> : <Link href={project.detailHref} className={cls}>{body}</Link>}
+      <SiteLink project={project} className="ml-[52px]" />
+    </>
   );
 }

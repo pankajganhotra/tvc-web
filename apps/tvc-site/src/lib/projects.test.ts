@@ -37,6 +37,7 @@ test("every project on /work has a preview, an icon and one card", { skip: getPu
     assert.ok(x.icon, `${x.slug}: no icon`);
   }
   for (const [slug, s] of Object.entries(showcase)) {
+    if (s.site) assert.equal(all.filter((x) => x.site === s.site).length, 1, `${slug}: one card links to its website`);
     for (const src of [s.cover, ...(s.screenshots ?? [])].filter(Boolean) as string[]) assert.ok(fs.existsSync(path.join("public", src)), `${slug}: missing ${src}`);
   }
 });

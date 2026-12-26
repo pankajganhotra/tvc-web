@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
 import { SectionHead, button, chip, textLink } from "@/components/site-chrome";
+import { showcase } from "@/content/showcase";
 import { appMedia, appScreens } from "@/content/media";
 import { appUrls, getApp, getReleases, isTesting, playStoreUrl, supportEmail, testPagePath } from "@/lib/registry";
 import { appStaticParams, loadApp } from "./shared";
@@ -36,6 +37,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const last = getReleases(app.slug).at(-1);
   const media = appMedia[app.slug];
   const screens = appScreens[app.slug] ?? [];
+  const site = app.homepageUrl ?? showcase[app.slug]?.site;
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
   const primary =
@@ -84,8 +86,8 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
                   Quick install
                 </a>
               )}
-              {app.homepageUrl && (
-                <a href={app.homepageUrl} {...ext} className={textLink}>
+              {site && (
+                <a href={site} {...ext} className={textLink}>
                   Product site
                 </a>
               )}

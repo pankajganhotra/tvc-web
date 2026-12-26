@@ -11,9 +11,11 @@
     "typecheck": "tsc --noEmit",
     "worker:dev": "wrangler dev --port 8787",
     "worker:deploy": "wrangler deploy",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:party": "playwright test -c playwright.party.config.ts"
   },
   "dependencies": {
+    "@supabase/realtime-js": "^2.121.0",
     "@tvc/seo": "workspace:*",
     "next": "16.5.1",
     "qrcode": "^1.5.4",

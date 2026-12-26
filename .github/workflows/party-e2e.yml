@@ -1,0 +1,21 @@
+# Host + 2 phones in a real browser for apps/party. Runs in CI only, never on the VM.
+name: party-e2e
+on:
+  pull_request:
+    paths: ["apps/party/**", ".github/workflows/party-e2e.yml"]
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter "party..."
+      - run: pnpm --filter party exec playwright install --with-deps chromium
+      - run: pnpm --filter party run test:e2e:party
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: party-e2e-report, path: apps/party/test-results }

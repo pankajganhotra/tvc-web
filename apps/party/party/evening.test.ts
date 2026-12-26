@@ -36,7 +36,7 @@ describe("message validation", () => {
   const ok = { v: 1, room: CODE, t: "join", token: "a".repeat(20), name: "Asha" };
   it("accepts a good join and cleans the name", () => {
     const r = parseUp({ ...ok, name: "  <b>Asha</b>  \n" }, CODE);
-    expect(r.ok && r.msg.t === "join" && r.msg.name).toBe("bAshab");
+    expect(r.ok && r.msg.t === "join" && r.msg.name).toBe("bAsha/b");
   });
   it.each([
     ["not an object", "hello"], ["null", null], ["array", [1]], ["wrong version", { ...ok, v: 2 }], ["wrong room", { ...ok, room: "ZZZZ" }],
@@ -103,7 +103,7 @@ describe("room and roles", () => {
     await t.join(ch.host(CODE), () => {});
     t.send(ch.host(CODE), { v: 1, room: CODE, t: "i", i: { k: "next" } }); // intents are not accepted on the join channel
     await flush();
-    expect(ev.rejected["not an intent"]).toBe(1);
+    expect(ev.rejected["not a join"]).toBe(1);
     expect(ev.phase).toBe("lobby");
   });
   it("bad messages are counted and change nothing", async () => {

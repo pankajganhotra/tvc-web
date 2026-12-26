@@ -65,7 +65,7 @@ test("an evening: tambola then draw and guess with one score", async ({ browser 
   await host.getByTestId("next").click();
 
   // whoever sees a word is the drawer
-  await expect(a.getByTestId("my-word").or(b.getByTestId("my-word"))).toBeVisible();
+  await expect.poll(async () => (await a.getByTestId("my-word").count()) + (await b.getByTestId("my-word").count())).toBe(1);
   const drawer = (await a.getByTestId("my-word").count()) ? a : b;
   const guesser = drawer === a ? b : a;
   await expect(drawer.getByTestId("my-word")).toBeVisible();
